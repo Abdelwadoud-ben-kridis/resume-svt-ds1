@@ -222,12 +222,12 @@ function drawFec(){
   o+=`<circle cx="${cx+40}" cy="${cy-98}" r="9" fill="#fff" stroke="#000"/><text x="${cx+54}" y="${cy-112}" font-size="12" fill="#000">1er GP</text>`;
   if(k<=5)o+=`<line x1="${cx-14}" y1="${cy-26}" x2="${cx+14}" y2="${cy-26}" stroke="#be185d" stroke-width="6" stroke-linecap="round"/><text x="${cx}" y="${cy-38}" font-size="12" text-anchor="middle" fill="#000">métaphase II</text>`;
   if(k>=5)o+=`<circle cx="${cx+18}" cy="${cy-100}" r="7" fill="#fff" stroke="#000"/><text x="${cx-36}" y="${cy-114}" font-size="12" fill="#000">2e GP</text>`;
-  const sp=(x,y,rot,acr)=>`<g transform="translate(${x},${y}) rotate(${rot})"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#fff" stroke="#0f766e" stroke-width="2"/>${acr?'':'<path d="M-12,-6 q-6,6 0,12" fill="#0f766e" opacity=".5"/>'}<path d="M12,0 q12,-8 24,0 t24,0 t24,0" fill="none" stroke="#0f766e" stroke-width="2"/></g>`;
+  const sp=(x,y,rot,acr)=>`<g transform="translate(${x},${y}) rotate(${rot})"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>${acr?'':'<path d="M-12,-6 q-6,6 0,12" fill="#1d4ed8" opacity=".5"/>'}<path d="M12,0 q12,-8 24,0 t24,0 t24,0" fill="none" stroke="#1d4ed8" stroke-width="2"/></g>`;
   const pos=[[60,70,30,0],[150,96,32,0],[166,112,32,1],[200,140,32,1]];
   if(k<=3)o+=sp(...pos[k]);
   if(k===2)o+=`<g stroke="#c2410c" stroke-width="2"><line x1="160" y1="106" x2="150" y2="98"/><line x1="158" y1="114" x2="146" y2="116"/><line x1="166" y1="102" x2="162" y2="90"/></g>`;
   if(k>=4)o+=sp(60,250,-30,0)+`<text x="40" y="290" font-size="13" fill="#c4161c" font-weight="700">bloqué</text>`;
-  if(k>=5&&k<=6)o+=`<circle cx="${cx-26}" cy="${cy+6}" r="${k===6?18:12}" fill="#e3f2f4" stroke="#0f766e" stroke-width="2"/>`;
+  if(k>=5&&k<=6)o+=`<circle cx="${cx-26}" cy="${cy+6}" r="${k===6?18:12}" fill="#e6edfd" stroke="#1d4ed8" stroke-width="2"/>`;
   if(k===6)o+=`<circle cx="${cx+26}" cy="${cy-4}" r="18" fill="#fbe4ee" stroke="#be185d" stroke-width="2"/><text x="${cx-26}" y="${cy+42}" font-size="12" text-anchor="middle" fill="#000">♂ n</text><text x="${cx+26}" y="${cy+32}" font-size="12" text-anchor="middle" fill="#000">♀ n</text>`;
   if(k===7)o+=`<circle cx="${cx}" cy="${cy}" r="26" fill="#f1e9fb" stroke="#7e22ce" stroke-width="2.5"/><text x="${cx}" y="${cy+5}" font-size="15" text-anchor="middle" fill="#000" font-weight="700">2n</text>`;
   o+=`<text x="16" y="24" font-size="16" font-weight="700" fill="#000">${k+1}. ${esc(FS[k][0])}</text>`;

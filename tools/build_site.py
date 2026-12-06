@@ -26,8 +26,8 @@ def rd(*p):
 
 
 # couleur de chaque fiche (version claire : les schémas sont toujours sur fond blanc)
-FC = {1: '#4338ca', 2: '#0f766e', 3: '#a16207', 4: '#be185d', 5: '#c2410c',
-      6: '#7e22ce', 7: '#15803d', 8: '#0369a1', 9: '#b91c1c'}
+FC = {1: '#4338ca', 2: '#0e7490', 3: '#a16207', 4: '#be185d', 5: '#c2410c',
+      6: '#7e22ce', 7: '#a21caf', 8: '#475569', 9: '#b91c1c'}
 
 ICONS = {
     'LOGO': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9M9 6h6M9 18h6"/></svg>',

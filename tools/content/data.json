@@ -9,7 +9,7 @@
   },
   {
    "n": 2,
-   "title": "Une même commande chez l’homme et la femme",
+   "title": "La commande hormonale",
    "minutes": 20,
    "icon": "<rect x=\"18\" y=\"6\" width=\"28\" height=\"12\" rx=\"4\"/><rect x=\"18\" y=\"26\" width=\"28\" height=\"12\" rx=\"4\"/><path d=\"M32 18v8M24 38l-10 12M40 38l10 12\"/><rect x=\"4\" y=\"50\" width=\"20\" height=\"10\" rx=\"3\"/><rect x=\"40\" y=\"50\" width=\"20\" height=\"10\" rx=\"3\"/>",
    "old_theme": "male"
