@@ -1,0 +1,66 @@
+{
+ "1": {
+  "src": "fec-img/fec1.webp",
+  "w": 780,
+  "h": 650,
+  "credit": "BruceBlaus (Blausen Medical)",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blausen_0404_Fertilization.png"
+ },
+ "2": {
+  "src": "fec-img/fec2.webp",
+  "w": 596,
+  "h": 533,
+  "credit": "OpenStax, Anatomy & Physiology",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2901_Sperm_Fertilization.jpg"
+ },
+ "3": {
+  "src": "fec-img/fec3.webp",
+  "w": 618,
+  "h": 457,
+  "credit": "OpenStax, Anatomy & Physiology",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2901_Sperm_Fertilization.jpg"
+ },
+ "4": {
+  "src": "fec-img/fec4.webp",
+  "w": 746,
+  "h": 461,
+  "credit": "OpenStax, Anatomy & Physiology",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2901_Sperm_Fertilization.jpg"
+ },
+ "6": {
+  "src": "fec-img/fec6.webp",
+  "w": 705,
+  "h": 382,
+  "credit": "H. V. Carter, Gray’s Anatomy (ovule de souris, d’après Sobotta)",
+  "license": "domaine public",
+  "url": "https://commons.wikimedia.org/wiki/File:Gray8.png"
+ },
+ "7": {
+  "src": "fec-img/fec7.webp",
+  "w": 816,
+  "h": 814,
+  "credit": "NinaSes, zygote humain au 1er jour (photo au microscope)",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BC%D0%B1%D1%80%D0%B8%D0%BE%D0%BD_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0_%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5_%D1%81%D1%83%D1%82%D0%BA%D0%B8_%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8F.png"
+ },
+ "8": {
+  "src": "fec-img/fec8.webp",
+  "w": 690,
+  "h": 466,
+  "credit": "H. V. Carter, Gray’s Anatomy (ovule de souris, d’après Sobotta)",
+  "license": "domaine public",
+  "url": "https://commons.wikimedia.org/wiki/File:Gray8.png"
+ },
+ "5": {
+  "src": "fec-img/fec5.svg",
+  "w": 900,
+  "h": 620,
+  "credit": "Schéma redessiné pour ce site",
+  "license": "",
+  "url": ""
+ }
+}

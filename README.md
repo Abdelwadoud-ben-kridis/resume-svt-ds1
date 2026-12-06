@@ -25,3 +25,15 @@ python tools/test_site.py             # tests Playwright (1440 / 768 / 390 px, c
 ```
 
 Dépendances : `pymupdf`, `pillow`, `playwright`.
+
+## Images de la fécondation (fiche 5)
+
+`fec-img/` est produit par `python tools/make_fec_img.py` (originaux dans `sources/fec/`, non publiés). Étiquettes traduites en français ; crédits affichés sous chaque image :
+
+- Blausen 0404 Fertilization — BruceBlaus, CC BY 3.0
+- 2901 Sperm Fertilization — OpenStax Anatomy & Physiology, CC BY 3.0
+- Gray8 — H. V. Carter, Gray's Anatomy, domaine public
+- Embryon humain, 1er jour — NinaSes, CC BY-SA 4.0 (l'image adaptée `fec7.webp` reste sous CC BY-SA 4.0)
+- `fec5.svg` (réaction corticale) — schéma original de ce site
+
+Le site contient aussi : entraînement aux arbres et à l'électrophorèse (vérifiés par `tools/check_train.py`) et la « Veille du DS » imprimable (2 pages A4).

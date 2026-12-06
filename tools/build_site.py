@@ -18,6 +18,8 @@ S = os.path.join(ROOT, 'tools', 'site')
 
 # fiche 7 est générée à partir de fiche7.src.html + figures du livre de génétique
 subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen_fiche7.py')], check=True)
+# les exercices (arbres, électrophorèses) doivent être justes avant toute publication
+subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'check_train.py')], check=True)
 
 
 def rd(*p):
@@ -36,6 +38,9 @@ ICONS = {
     'I_QCM': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><path d="M4.5 6.5l1 1 2-2"/><rect x="3" y="14" width="5" height="5" rx="1"/><path d="M11 6.5h10M11 16.5h10"/></svg>',
     'I_CARDS': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></svg>',
     'I_VF': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4 4 7-8"/><path d="M15 14l6 6M21 14l-6 6"/></svg>',
+    'I_TREE': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><circle cx="18" cy="6" r="3"/><path d="M9 6h6M12 6v6M6 12h12M6 12v4M18 12v4"/><circle cx="6" cy="19" r="3"/><rect x="15" y="16" width="6" height="6" rx="1"/></svg>',
+    'I_GEL': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M6.5 8h3M14.5 8h3M6.5 13h3M14.5 16h3M10 3v18" /></svg>',
+    'I_SHEET': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/></svg>',
     'I_CYCLE': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2.5"/></svg>',
 }
 
@@ -63,6 +68,7 @@ def recolor_map(svg):
 
 def main():
     data = json.loads(rd(C, 'data.json'))
+    data['fec_imgs'] = json.loads(rd(C, 'fec_imgs.json'))
     qcm = json.loads(rd(ROOT, 'qcm.json'))
     data['themes'] = qcm['themes']
     fiches = {f['n']: f for f in data['fiches']}
@@ -106,6 +112,7 @@ def main():
         'MAP': recolor_map(clean_svg(rd(C, 'carte.svg'))),
         'SIDE_FICHES': side,
         'DRAWER': drawer,
+        'VEILLE': rd(C, 'veille.html'),
         'HOME_CARDS': home,
         'FICHES': '\n'.join(secs),
         **ICONS,

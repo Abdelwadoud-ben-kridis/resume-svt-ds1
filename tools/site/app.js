@@ -28,8 +28,11 @@ const show=()=>{
   if(id==='f4')drawCycle();
   if(id==='f1')drawMei();
   if(id==='accueil')paintHome();
+  if(id==='arbres')pedEnter();
+  if(id==='electro')elEnter();
   const f=FICHES.find(x=>'f'+x.n===id);
-  document.title=f?`Fiche ${f.n} · ${f.title} · Résumé SVT DS1`:id==='qcm'?'QCM du bac · Résumé SVT DS1':'Résumé SVT DS1';
+  const TT={qcm:'QCM du bac',arbres:'Arbres généalogiques',electro:'Électrophorèse',veille:'Veille du DS',cartes:'Cartes-mémoire',vraifaux:'Vrai / faux'};
+  document.title=f?`Fiche ${f.n} · ${f.title} · Résumé SVT DS1`:TT[id]?TT[id]+' · Résumé SVT DS1':'Résumé SVT DS1';
 };
 window.addEventListener('hashchange',show);
 
@@ -209,29 +212,17 @@ function drawMei(){
 }
 
 /* ---------- fécondation en 8 étapes (fiche 5) ---------- */
-let fStep=0;const fw=$('#w-fec');
-if(fw){fw.innerHTML=`<h3>La fécondation en 8 images</h3><p class="wsub">Avance étape par étape et dis à voix haute ce qui se passe avant de lire.</p><div class="steps ctl" id="fSteps"></div><div class="mei"><div class="fig" style="min-height:0"><svg viewBox="0 0 460 300" id="fSvg" style="position:static;width:100%;height:auto;display:block" role="img" aria-label="Schéma de la fécondation"></svg></div><div><p class="stepTxt" id="fTxt"></p></div></div>`;drawFec()}
+let fStep=0;const fw=$('#w-fec'),FI=DATA.fec_imgs||{};
+if(fw){fw.innerHTML=`<h3>La fécondation en 8 images</h3><p class="wsub">Avance étape par étape et dis à voix haute ce qui se passe avant de lire.</p><div class="steps ctl" id="fSteps"></div><div class="mei fecw"><figure class="fecfig" id="fFig"></figure><div><p class="fecT" id="fTitle"></p><p class="stepTxt" id="fTxt"></p></div></div>`;drawFec();
+  FS.forEach((s,i)=>{const im=new Image();im.src=FI[i+1]?.src||''})}
 function drawFec(){
   $('#fSteps').innerHTML=FS.map((s,i)=>`<button type="button" data-i="${i}" class="${i===fStep?'pri':''}" aria-pressed="${i===fStep}">${i+1}. ${s[0]}</button>`).join('')+`<button type="button" id="fNext">Suivante →</button>`;
   $$('#fSteps [data-i]').forEach(b=>b.addEventListener('click',()=>{fStep=+b.dataset.i;drawFec()}));
   $('#fNext').addEventListener('click',()=>{fStep=(fStep+1)%FS.length;drawFec();$('#fNext').focus()});
-  const k=fStep,cx=250,cy=160;let o='';
-  if(k<=2)for(let a=0;a<360;a+=20){const r=112,x=cx+r*Math.cos(a*Math.PI/180),y=cy+r*Math.sin(a*Math.PI/180);o+=`<circle cx="${x}" cy="${y}" r="7" fill="#f3e2ea" stroke="#be185d"/>`}
-  o+=`<circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#be185d" stroke-width="12" opacity=".3"/><circle cx="${cx}" cy="${cy}" r="78" fill="#fff6f9" stroke="#be185d" stroke-width="2"/>`;
-  for(let a=0;a<360;a+=24){const r=k>=4?84:70,x=cx+r*Math.cos(a*Math.PI/180),y=cy+r*Math.sin(a*Math.PI/180);o+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#c2410c"/>`}
-  o+=`<circle cx="${cx+40}" cy="${cy-98}" r="9" fill="#fff" stroke="#000"/><text x="${cx+54}" y="${cy-112}" font-size="12" fill="#000">1er GP</text>`;
-  if(k<=5)o+=`<line x1="${cx-14}" y1="${cy-26}" x2="${cx+14}" y2="${cy-26}" stroke="#be185d" stroke-width="6" stroke-linecap="round"/><text x="${cx}" y="${cy-38}" font-size="12" text-anchor="middle" fill="#000">métaphase II</text>`;
-  if(k>=5)o+=`<circle cx="${cx+18}" cy="${cy-100}" r="7" fill="#fff" stroke="#000"/><text x="${cx-36}" y="${cy-114}" font-size="12" fill="#000">2e GP</text>`;
-  const sp=(x,y,rot,acr)=>`<g transform="translate(${x},${y}) rotate(${rot})"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>${acr?'':'<path d="M-12,-6 q-6,6 0,12" fill="#1d4ed8" opacity=".5"/>'}<path d="M12,0 q12,-8 24,0 t24,0 t24,0" fill="none" stroke="#1d4ed8" stroke-width="2"/></g>`;
-  const pos=[[60,70,30,0],[150,96,32,0],[166,112,32,1],[200,140,32,1]];
-  if(k<=3)o+=sp(...pos[k]);
-  if(k===2)o+=`<g stroke="#c2410c" stroke-width="2"><line x1="160" y1="106" x2="150" y2="98"/><line x1="158" y1="114" x2="146" y2="116"/><line x1="166" y1="102" x2="162" y2="90"/></g>`;
-  if(k>=4)o+=sp(60,250,-30,0)+`<text x="40" y="290" font-size="13" fill="#c4161c" font-weight="700">bloqué</text>`;
-  if(k>=5&&k<=6)o+=`<circle cx="${cx-26}" cy="${cy+6}" r="${k===6?18:12}" fill="#e6edfd" stroke="#1d4ed8" stroke-width="2"/>`;
-  if(k===6)o+=`<circle cx="${cx+26}" cy="${cy-4}" r="18" fill="#fbe4ee" stroke="#be185d" stroke-width="2"/><text x="${cx-26}" y="${cy+42}" font-size="12" text-anchor="middle" fill="#000">♂ n</text><text x="${cx+26}" y="${cy+32}" font-size="12" text-anchor="middle" fill="#000">♀ n</text>`;
-  if(k===7)o+=`<circle cx="${cx}" cy="${cy}" r="26" fill="#f1e9fb" stroke="#7e22ce" stroke-width="2.5"/><text x="${cx}" y="${cy+5}" font-size="15" text-anchor="middle" fill="#000" font-weight="700">2n</text>`;
-  o+=`<text x="16" y="24" font-size="16" font-weight="700" fill="#000">${k+1}. ${esc(FS[k][0])}</text>`;
-  $('#fSvg').innerHTML=o;$('#fTxt').textContent=FS[k][1];
+  const k=fStep,m=FI[k+1]||{};
+  const cr=m.url?`<a href="${m.url}" target="_blank" rel="noopener">${esc(m.credit)}</a>, ${esc(m.license)}`:esc(m.credit||'');
+  $('#fFig').innerHTML=`<button type="button" class="fecimg" data-zoom="${m.src}" aria-label="Agrandir l’image"><img src="${m.src}" width="${m.w}" height="${m.h}" alt="Étape ${k+1} : ${esc(FS[k][0])}"></button><figcaption>Image : ${cr}</figcaption>`;
+  $('#fTitle').textContent=`${k+1}. ${FS[k][0]}`;$('#fTxt').textContent=FS[k][1];
 }
 
 /* ---------- frises ---------- */
@@ -406,6 +397,142 @@ $$('.fiche').forEach(sec=>{
   sec.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
   sec.addEventListener('touchend',e=>{if(e.target.closest('.widget,.tw,.frise,input,.mapscroll,.paper'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>80&&Math.abs(dy)<50){const n=+sec.id.slice(1)+(dx<0?1:-1);if(n>=1&&n<=9)location.hash='f'+n}},{passive:true});
 });
+/* ---------- entraînement : arbres généalogiques ---------- */
+const HYP=[['RA','Récessive autosomale'],['DA','Dominante autosomale'],['RX','Récessive liée à X'],['DX','Dominante liée à X'],['Y','Liée à Y']];
+const PEDS=DATA.peds,ELS=DATA.electro;
+const jget=(k,d)=>{try{return JSON.parse(store.get(k))||d}catch(e){return d}};
+let ped={i:0,pick:{},done:false,hl:null};
+function pedSVG(p,hl){
+  const X=x=>54+x*74,Yy=g=>34+(g-1)*100,S=13;
+  const I=Object.fromEntries(p.ind.map(i=>[i.id,i]));
+  const maxx=Math.max(...p.ind.map(i=>i.x)),maxg=Math.max(...p.ind.map(i=>i.g));
+  const W=X(maxx)+50,H=Yy(maxg)+48;let o='';
+  const roman=['I','II','III','IV'];
+  for(let g=1;g<=maxg;g++)o+=`<text x="12" y="${Yy(g)+5}" class="pg">${roman[g-1]}</text>`;
+  p.cp.forEach(c=>{
+    const [a,b]=c.p.map(k=>I[k]).sort((u,v)=>u.x-v.x),y=Yy(a.g);
+    o+=`<line x1="${X(a.x)+S}" y1="${y}" x2="${X(b.x)-S}" y2="${y}"/>`;
+    const mid=(X(a.x)+X(b.x))/2,ys=y+50,xs=c.c.map(k=>X(I[k].x));
+    o+=`<line x1="${mid}" y1="${y}" x2="${mid}" y2="${ys}"/><line x1="${Math.min(mid,...xs)}" y1="${ys}" x2="${Math.max(mid,...xs)}" y2="${ys}"/>`;
+    xs.forEach(x=>o+=`<line x1="${x}" y1="${ys}" x2="${x}" y2="${Yy(a.g+1)-S}"/>`);
+  });
+  p.ind.forEach(i=>{
+    const x=X(i.x),y=Yy(i.g),f=i.a?'#000':'#fff';
+    o+=i.s==='m'?`<rect x="${x-S}" y="${y-S}" width="${2*S}" height="${2*S}" fill="${f}"/>`:`<circle cx="${x}" cy="${y}" r="${S}" fill="${f}"/>`;
+    o+=`<text x="${x}" y="${y+S+24}" class="pn2">${i.id.replace(/^[IV]+/,'')}</text>`;
+    if(i.na)o+=`<text x="${x+S+11}" y="${y-S-3}" class="pna">∅</text>`;
+    if(hl&&hl.includes(i.id))o+=`<circle cx="${x}" cy="${y}" r="${S+8}" class="phl"/>`;
+  });
+  return `<svg class="pedsvg" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Arbre généalogique : ${esc(p.t)}">${o}</svg>`;
+}
+function pedRender(){
+  const p=PEDS[ped.i],best=jget('svt-ped',{});
+  const dots=PEDS.map((_,k)=>`<button type="button" class="dot${k===ped.i?' on':''}${best[k]===5?' full':''}" data-pi="${k}" aria-label="Arbre ${k+1}${best[k]!=null?', meilleur score '+best[k]+' sur 5':''}">${k+1}</button>`).join('');
+  const rows=HYP.map(([h,lab])=>{
+    const r=p.r[h],v=ped.pick[h],good=ped.done&&(v===(r.ok?'p':'r'));
+    const st=ped.done?(good?' good':' bad'):'';
+    return `<div class="hrow${st}"><div class="hl1"><b>${lab}</b><span class="seg2"><button type="button" data-h="${h}" data-v="p" aria-pressed="${v==='p'}" ${ped.done?'disabled':''}>Possible</button><button type="button" data-h="${h}" data-v="r" aria-pressed="${v==='r'}" ${ped.done?'disabled':''}>Rejetée</button></span></div>${ped.done?`<p class="why"><b>${r.ok?'Possible':'Rejetée'}${good?' ✓':' · ta réponse : '+(v==='p'?'possible':'rejetée')}</b> — ${esc(r.t)}${r.hl?` <button type="button" class="lk" data-show="${h}">Voir sur l’arbre</button>`:''}</p>`:''}</div>`}).join('');
+  const n=HYP.filter(([h])=>ped.pick[h]===(p.r[h].ok?'p':'r')).length;
+  $('#pedApp').innerHTML=`<div class="dots" role="group" aria-label="Choisir un arbre">${dots}</div>
+  <div class="card tcard2"><p class="kick">Arbre ${ped.i+1} / ${PEDS.length}</p><h3>${esc(p.t)}</h3>
+  <div class="pedwrap">${pedSVG(p,ped.hl)}</div>
+  <p class="leg2"><span><i class="sq"></i>homme</span><span><i class="ci"></i>femme</span><span><i class="sq f"></i><i class="ci f"></i>atteints</span>${p.info?`<span class="info">Donnée : ${esc(p.info)}</span>`:''}</p>
+  <div class="hyps">${rows}</div>
+  ${ped.done?`<p class="fb ${n===5?'good':'bad'}">${n} / 5 hypothèses justes.</p>`:''}</div>
+  <div class="row">${ped.done?`<button class="bt" type="button" id="pedAgain">Recommencer cet arbre</button>${ped.i<PEDS.length-1?'<button class="bt pri" type="button" id="pedNext">Arbre suivant →</button>':''}`:`<button class="bt pri" type="button" id="pedCheck" ${HYP.every(([h])=>ped.pick[h])?'':'disabled'}>Vérifier</button>`}</div>`;
+}
+function pedEnter(){if(!$('#pedApp').innerHTML)pedRender()}
+$('#pedApp').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pi){ped={i:+b.dataset.pi,pick:{},done:false,hl:null};pedRender();return}
+  if(b.dataset.h){ped.pick[b.dataset.h]=b.dataset.v;pedRender();return}
+  if(b.dataset.show){ped.hl=PEDS[ped.i].r[b.dataset.show].hl;pedRender();$('#pedApp .pedwrap').scrollIntoView({block:'nearest'});return}
+  if(b.id==='pedCheck'){
+    const p=PEDS[ped.i];ped.done=true;const n=HYP.filter(([h])=>ped.pick[h]===(p.r[h].ok?'p':'r')).length;
+    const first=HYP.find(([h])=>!p.r[h].ok&&p.r[h].hl);ped.hl=first?p.r[first[0]].hl:null;
+    const best=jget('svt-ped',{});best[ped.i]=Math.max(best[ped.i]??0,n);store.set('svt-ped',JSON.stringify(best));pedRender();return}
+  if(b.id==='pedAgain'){ped={i:ped.i,pick:{},done:false,hl:null};pedRender();return}
+  if(b.id==='pedNext'){ped={i:ped.i+1,pick:{},done:false,hl:null};pedRender();window.scrollTo(0,0)}
+});
+
+/* ---------- entraînement : électrophorèse ---------- */
+const STEPQ={allele:'Quel est l’allèle de la maladie ?',dom:'L’allèle de la maladie est-il dominant ou récessif ?',loc:'Où est situé le gène ?',fetus:'Le fœtus sera…',geno:'Écris le génotype de chacun.'};
+const LOC={A:'Autosome',X:'Chromosome X',Y:'Chromosome Y'};
+const gkey=g=>g==='-'?'-':g.split('/').filter(x=>x!=='Y').sort().join('/')+(g.includes('Y')?'/Y':'');
+function gfmt(g,loc){
+  if(g==='-')return 'X//X';
+  const a=g.split('/');
+  if(loc==='A')return `${a[0]}//${a[1]}`;
+  if(loc==='X')return a[1]==='Y'?`X<sup>${a[0]}</sup>//Y`:`X<sup>${a[0]}</sup>//X<sup>${a[1]}</sup>`;
+  return `X//Y<sup>${a[0]}</sup>`;
+}
+function genoOpts(e,m){
+  const al=e.al.slice().sort(),loc=e.ans.loc;
+  if(loc==='A'||(loc==='X'&&m.s==='f'))return [al[0]+'/'+al[0],al[0]+'/'+al[1],al[1]+'/'+al[1]];
+  if(m.s==='m')return al.map(a=>a+'/Y');
+  return ['-'];
+}
+function gelSVG(e){
+  const n=e.mem.length,W=90+n*84,H=60+e.al.length*46+18;let o='';
+  e.mem.forEach((m,k)=>{
+    const x=90+k*84+42;
+    const sym=m.a==null?`<path d="M${x} 6l11 11-11 11-11-11z" fill="#fff"/>`:m.s==='m'?`<rect x="${x-10}" y="7" width="20" height="20" fill="${m.a?'#000':'#fff'}"/>`:`<circle cx="${x}" cy="17" r="10" fill="${m.a?'#000':'#fff'}"/>`;
+    o+=sym+`<text x="${x}" y="44" class="gl">${esc(m.n)}</text><rect x="${x-30}" y="54" width="60" height="${e.al.length*46+8}" rx="4" class="lane"/>`;
+    e.al.forEach((a,j)=>{if(m.b.includes(a))o+=`<rect x="${x-24}" y="${70+j*46}" width="48" height="9" rx="2" fill="#000"/>`});
+  });
+  e.al.forEach((a,j)=>o+=`<text x="78" y="${80+j*46}" class="ga">${esc(a)}</text>`);
+  return `<svg class="gelsvg" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Électrophorèse : ${esc(e.mem.map(m=>m.n+' '+(m.b.join(', ')||'aucune bande')).join(' ; '))}">${o}</svg>`;
+}
+let el={i:0,k:0,res:[],pick:null,gp:{},gdone:false};
+const elSteps=e=>['allele','dom','loc','fetus'].filter(s=>e.ans[s]).concat('geno');
+function elOpts(e,s){
+  if(s==='allele')return e.al.map(a=>[a,a]);
+  if(s==='dom')return [['R','Récessif'],['D','Dominant']];
+  if(s==='loc')return Object.entries(LOC);
+  if(s==='fetus')return [['sain','Sain (non porteur)'],['porteur','Porteur sain'],['malade','Malade']];
+}
+const optLab=(e,s,v)=>(elOpts(e,s).find(o=>o[0]===v)||[v,v])[1];
+function elRender(){
+  const e=ELS[el.i],steps=elSteps(e),best=jget('svt-el',{});
+  const dots=ELS.map((_,k)=>`<button type="button" class="dot${k===el.i?' on':''}${best[k]===1?' full':''}" data-ei="${k}" aria-label="Gel ${k+1}">${k+1}</button>`).join('');
+  let body='';
+  steps.forEach((s,k)=>{
+    if(k>el.k)return;
+    const cur=k===el.k&&el.res[k]==null;
+    if(s==='geno'){
+      body+=`<div class="estep"><p class="eq">${k+1}. ${STEPQ.geno}</p><div class="genos">${e.mem.map((m,j)=>{const opts=genoOpts(e,m);const v=el.gp[j]||(opts.length===1?opts[0]:undefined);const ok=el.gdone&&gkey(v||'')===gkey(e.geno[j]);
+        return `<div class="gi${el.gdone?(ok?' good':' bad'):''}"><b>${esc(m.n)}</b><span class="seg2">${opts.map(g=>`<button type="button" data-gj="${j}" data-g="${g}" aria-pressed="${v===g||opts.length===1}" ${el.gdone||opts.length===1?'disabled':''}>${gfmt(g,e.ans.loc)}</button>`).join('')}</span>${el.gdone&&!ok?`<span class="corr">→ ${gfmt(e.geno[j],e.ans.loc)}</span>`:''}</div>`}).join('')}</div>
+        ${el.gdone?'':`<div class="row"><button class="bt pri" type="button" id="elG" ${e.mem.every((m,j)=>el.gp[j]||genoOpts(e,m).length===1)?'':'disabled'}>Vérifier les génotypes</button></div>`}</div>`;
+      return}
+    const ans=e.ans[s],r=el.res[k];
+    body+=`<div class="estep"><p class="eq">${k+1}. ${STEPQ[s]}</p>${cur?`<div class="row">${elOpts(e,s).map(([v,l])=>`<button class="bt" type="button" data-es="${v}">${esc(l)}</button>`).join('')}</div>`:
+      `<p class="fb ${r.ok?'good':'bad'}"><b>${r.ok?'Juste':'Non'} : ${esc(optLab(e,s,ans))}.</b>${r.ok?'':' Tu as répondu '+esc(optLab(e,s,r.v))+'.'} ${esc(e.why[s])}</p>`}</div>`;
+  });
+  const fin=el.gdone;
+  let score='';
+  if(fin){const g=e.mem.filter((m,j)=>gkey(el.gp[j]||genoOpts(e,m)[0])===gkey(e.geno[j])).length;const s=el.res.filter(r=>r&&r.ok).length;score=`<p class="fb ${s===steps.length-1&&g===e.mem.length?'good':'bad'}">Étapes justes : ${s} / ${steps.length-1} · génotypes : ${g} / ${e.mem.length}.</p>`}
+  $('#elApp').innerHTML=`<div class="dots" role="group" aria-label="Choisir un gel">${dots}</div>
+  <div class="card tcard2"><p class="kick">Gel ${el.i+1} / ${ELS.length}</p><h3>${esc(e.t)}</h3>${e.intro?`<p>${esc(e.intro)}</p>`:''}
+  <div class="pedwrap">${gelSVG(e)}</div><p class="leg2"><span><i class="sq"></i>homme</span><span><i class="ci"></i>femme</span><span><i class="sq f"></i><i class="ci f"></i>atteints</span><span><i class="di"></i>fœtus</span></p>
+  ${body}${score}</div>
+  <div class="row">${fin?`<button class="bt" type="button" id="elAgain">Recommencer ce gel</button>${el.i<ELS.length-1?'<button class="bt pri" type="button" id="elNext">Gel suivant →</button>':''}`:(el.res[el.k]!=null?'<button class="bt pri" type="button" id="elStep">Étape suivante →</button>':'')}</div>`;
+}
+function elEnter(){if(!$('#elApp').innerHTML)elRender()}
+$('#elApp').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const E=ELS[el.i],steps=elSteps(E);
+  if(b.dataset.ei){el={i:+b.dataset.ei,k:0,res:[],gp:{},gdone:false};elRender();return}
+  if(b.dataset.es){const s=steps[el.k];el.res[el.k]={v:b.dataset.es,ok:b.dataset.es===E.ans[s]};elRender();return}
+  if(b.id==='elStep'){el.k++;elRender();$('#elApp .estep:last-of-type')?.scrollIntoView({block:'nearest'});return}
+  if(b.dataset.gj){el.gp[b.dataset.gj]=b.dataset.g;elRender();return}
+  if(b.id==='elG'){el.gdone=true;const ok=E.mem.every((m,j)=>gkey(el.gp[j]||genoOpts(E,m)[0])===gkey(E.geno[j]))&&el.res.every(r=>r.ok);const best=jget('svt-el',{});best[el.i]=Math.max(best[el.i]??0,ok?1:0);store.set('svt-el',JSON.stringify(best));elRender();return}
+  if(b.id==='elAgain'){el={i:el.i,k:0,res:[],gp:{},gdone:false};elRender();return}
+  if(b.id==='elNext'){el={i:el.i+1,k:0,res:[],gp:{},gdone:false};elRender();window.scrollTo(0,0)}
+});
+
+/* ---------- veille du DS : impression des 2 pages seules ---------- */
+$('#printVeille').addEventListener('click',()=>window.print());
+window.addEventListener('beforeprint',()=>document.body.classList.toggle('pv',current==='veille'));
+window.addEventListener('afterprint',()=>document.body.classList.remove('pv'));
 window.addEventListener('beforeprint',()=>{$$('details.case').forEach(d=>d.open=true);$$('.bac.holes .trous-btn').forEach(b=>b.click())});
 paint();show();
 }

@@ -954,5 +954,1117 @@
   7,
   8,
   9
+ ],
+ "peds": [
+  {
+   "t": "Deux parents sains, un fils atteint",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 0,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 2,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "II3",
+     "g": 2,
+     "x": 2,
+     "s": "f",
+     "a": 0
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II1",
+      "II2",
+      "II3"
+     ]
+    }
+   ],
+   "r": {
+    "RA": {
+     "ok": 1,
+     "t": "I1 et I2 sains sont hétérozygotes N//m : ils donnent chacun m à II2 malade m//m."
+    },
+    "DA": {
+     "ok": 0,
+     "t": "II2 malade aurait reçu l’allèle dominant de la maladie d’un parent, qui serait malade ; or I1 et I2 sont sains.",
+     "hl": [
+      "I1",
+      "I2",
+      "II2"
+     ]
+    },
+    "RX": {
+     "ok": 1,
+     "t": "I2 saine est conductrice Xᴺ//Xᵐ : elle donne Xᵐ à II2 (Xᵐ//Y) ; le père I1 donne Y."
+    },
+    "DX": {
+     "ok": 0,
+     "t": "II2 malade Xᴹ//Y aurait reçu Xᴹ de sa mère I2, qui serait malade ; or elle est saine.",
+     "hl": [
+      "I2",
+      "II2"
+     ]
+    },
+    "Y": {
+     "ok": 0,
+     "t": "II2 malade aurait reçu le Y de son père I1, qui serait malade ; or I1 est sain.",
+     "hl": [
+      "I1",
+      "II2"
+     ]
+    }
+   }
+  },
+  {
+   "t": "Une fille atteinte, un père sain",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 0,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 2,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "f",
+     "a": 1
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "II3",
+     "g": 2,
+     "x": 2,
+     "s": "m",
+     "a": 1
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II1",
+      "II2",
+      "II3"
+     ]
+    }
+   ],
+   "r": {
+    "RA": {
+     "ok": 1,
+     "t": "I1 et I2 sains sont hétérozygotes N//m : II1 et II3 malades sont m//m."
+    },
+    "DA": {
+     "ok": 0,
+     "t": "Parents I1 et I2 sains, enfants malades : l’allèle de la maladie, s’il était dominant, s’exprimerait chez un parent.",
+     "hl": [
+      "I1",
+      "I2",
+      "II1"
+     ]
+    },
+    "RX": {
+     "ok": 0,
+     "t": "II1 malade Xᵐ//Xᵐ aurait reçu Xᵐ de son père I1, qui serait Xᵐ//Y donc malade ; or il est sain.",
+     "hl": [
+      "I1",
+      "II1"
+     ]
+    },
+    "DX": {
+     "ok": 0,
+     "t": "II3 malade Xᴹ//Y aurait reçu Xᴹ de sa mère I2, qui serait malade ; or elle est saine.",
+     "hl": [
+      "I2",
+      "II3"
+     ]
+    },
+    "Y": {
+     "ok": 0,
+     "t": "Une femme est atteinte (II1) : un gène porté par Y n’existe pas chez la femme.",
+     "hl": [
+      "II1"
+     ]
+    }
+   }
+  },
+  {
+   "t": "Trois générations, plusieurs hypothèses",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 1,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 3,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "f",
+     "a": 1
+    },
+    {
+     "id": "II3",
+     "g": 2,
+     "x": 3,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "III1",
+     "g": 3,
+     "x": 0,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "III2",
+     "g": 3,
+     "x": 1,
+     "s": "f",
+     "a": 0
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II2",
+      "II3"
+     ]
+    },
+    {
+     "p": [
+      "II1",
+      "II2"
+     ],
+     "c": [
+      "III1",
+      "III2"
+     ]
+    }
+   ],
+   "r": {
+    "RA": {
+     "ok": 1,
+     "t": "I1 m//m × I2 N//m → II2 m//m, II3 N//m ; II1 N//m × II2 m//m → III1 m//m, III2 N//m."
+    },
+    "DA": {
+     "ok": 1,
+     "t": "I1 et II2 malades sont M//s : ils donnent s à leurs enfants sains II3 et III2."
+    },
+    "RX": {
+     "ok": 1,
+     "t": "I2 conductrice Xᴺ//Xᵐ : II2 Xᵐ//Xᵐ (Xᵐ du père et de la mère), II3 Xᴺ//Y ; III1 Xᵐ//Y reçoit Xᵐ de sa mère."
+    },
+    "DX": {
+     "ok": 1,
+     "t": "I1 Xᴹ//Y donne Xᴹ à sa fille II2 (malade) et Y à son fils II3 (sain) ; II2 Xᴹ//Xˢ donne Xᴹ à III1, Xˢ à III2."
+    },
+    "Y": {
+     "ok": 0,
+     "t": "Une femme est atteinte (II2) : un gène porté par Y n’existe pas chez la femme.",
+     "hl": [
+      "II2"
+     ]
+    }
+   }
+  },
+  {
+   "t": "Deux parents atteints, une fille saine",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 0,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 2,
+     "s": "f",
+     "a": 1
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "II3",
+     "g": 2,
+     "x": 2,
+     "s": "f",
+     "a": 1
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II1",
+      "II2",
+      "II3"
+     ]
+    }
+   ],
+   "r": {
+    "RA": {
+     "ok": 0,
+     "t": "II1 saine a reçu l’allèle normal de parents malades, qui l’ont à l’état masqué : l’allèle normal est récessif, la maladie ne peut pas être récessive.",
+     "hl": [
+      "I1",
+      "I2",
+      "II1"
+     ]
+    },
+    "DA": {
+     "ok": 1,
+     "t": "I1 et I2 malades sont hétérozygotes M//s : chacun donne s à II1 saine s//s."
+    },
+    "RX": {
+     "ok": 0,
+     "t": "Parents malades : I1 Xᵐ//Y donne Xᵐ à sa fille et I2 Xᵐ//Xᵐ aussi : II1 serait malade ; or elle est saine.",
+     "hl": [
+      "I1",
+      "I2",
+      "II1"
+     ]
+    },
+    "DX": {
+     "ok": 0,
+     "t": "I1 malade Xᴹ//Y donne Xᴹ à toutes ses filles, qui seraient malades ; or II1 est saine.",
+     "hl": [
+      "I1",
+      "II1"
+     ]
+    },
+    "Y": {
+     "ok": 0,
+     "t": "Des femmes sont atteintes (I2, II3) : impossible pour un gène porté par Y.",
+     "hl": [
+      "I2"
+     ]
+    }
+   }
+  },
+  {
+   "t": "Un père atteint, des filles atteintes",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 0,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 3,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "f",
+     "a": 1
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "II3",
+     "g": 2,
+     "x": 2,
+     "s": "f",
+     "a": 1
+    },
+    {
+     "id": "II4",
+     "g": 2,
+     "x": 3,
+     "s": "m",
+     "a": 0
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II1",
+      "II2",
+      "II3",
+      "II4"
+     ]
+    }
+   ],
+   "r": {
+    "RA": {
+     "ok": 1,
+     "t": "I1 m//m × I2 N//m : II1, II3 m//m malades ; II2, II4 N//m sains. Possible, même si les filles seules sont atteintes."
+    },
+    "DA": {
+     "ok": 1,
+     "t": "I1 M//s × I2 s//s : chaque enfant a ½ de risque ; II1, II3 M//s, II2, II4 s//s."
+    },
+    "RX": {
+     "ok": 1,
+     "t": "I1 Xᵐ//Y × I2 conductrice Xᴺ//Xᵐ : filles Xᵐ//Xᵐ malades, fils Xᴺ//Y sains."
+    },
+    "DX": {
+     "ok": 1,
+     "t": "La signature de DX : I1 Xᴹ//Y donne Xᴹ à toutes ses filles (malades) et Y à tous ses fils (sains)."
+    },
+    "Y": {
+     "ok": 0,
+     "t": "Des femmes sont atteintes (II1, II3) : impossible pour un gène porté par Y.",
+     "hl": [
+      "II1",
+      "II3"
+     ]
+    }
+   }
+  },
+  {
+   "t": "De père en fils",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 1,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 3,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "II3",
+     "g": 2,
+     "x": 2,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II4",
+     "g": 2,
+     "x": 3,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "III1",
+     "g": 3,
+     "x": 0,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "III2",
+     "g": 3,
+     "x": 1,
+     "s": "f",
+     "a": 0
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II2",
+      "II3",
+      "II4"
+     ]
+    },
+    {
+     "p": [
+      "II1",
+      "II2"
+     ],
+     "c": [
+      "III1",
+      "III2"
+     ]
+    }
+   ],
+   "r": {
+    "RA": {
+     "ok": 1,
+     "t": "I1 m//m × I2 N//m → II2, II4 m//m, II3 N//m ; II1 N//m × II2 m//m → III1 m//m, III2 N//m."
+    },
+    "DA": {
+     "ok": 1,
+     "t": "I1 et II2 malades M//s donnent s à leurs enfants sains II3 et III2."
+    },
+    "RX": {
+     "ok": 1,
+     "t": "I2 et II1 conductrices Xᴺ//Xᵐ donnent Xᵐ à leurs fils malades ; II3 et III2 Xᴺ//Xᵐ saines."
+    },
+    "DX": {
+     "ok": 0,
+     "t": "I1 malade Xᴹ//Y donne Xᴹ à toutes ses filles, qui seraient malades ; or II3 est saine.",
+     "hl": [
+      "I1",
+      "II3"
+     ]
+    },
+    "Y": {
+     "ok": 1,
+     "t": "Seuls des hommes sont atteints et tous les fils d’un père atteint sont atteints : I1 → II2, II4 → III1."
+    }
+   }
+  },
+  {
+   "t": "Une mère atteinte, un fils sain",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 0,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 1,
+     "s": "f",
+     "a": 1
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "f",
+     "a": 0
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II1",
+      "II2"
+     ]
+    }
+   ],
+   "r": {
+    "RA": {
+     "ok": 1,
+     "t": "I2 m//m × I1 N//m ou N//N : II1 et II2 reçoivent N de leur père, ils sont N//m sains."
+    },
+    "DA": {
+     "ok": 1,
+     "t": "I2 M//s donne s à ses enfants sains II1 et II2 (s//s)."
+    },
+    "RX": {
+     "ok": 0,
+     "t": "La mère malade Xᵐ//Xᵐ donne Xᵐ à tous ses fils, qui seraient malades ; or II1 est sain.",
+     "hl": [
+      "I2",
+      "II1"
+     ]
+    },
+    "DX": {
+     "ok": 1,
+     "t": "I2 Xᴹ//Xˢ donne Xˢ à II1 (Xˢ//Y sain) et à II2 (Xˢ//Xˢ saine)."
+    },
+    "Y": {
+     "ok": 0,
+     "t": "Une femme est atteinte (I2) : impossible pour un gène porté par Y.",
+     "hl": [
+      "I2"
+     ]
+    }
+   }
+  },
+  {
+   "t": "Avec une donnée : « II3 ne possède pas l’allèle de la maladie »",
+   "ind": [
+    {
+     "id": "I1",
+     "g": 1,
+     "x": 0,
+     "s": "m",
+     "a": 0
+    },
+    {
+     "id": "I2",
+     "g": 1,
+     "x": 1,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II1",
+     "g": 2,
+     "x": 0,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "II2",
+     "g": 2,
+     "x": 1,
+     "s": "f",
+     "a": 0
+    },
+    {
+     "id": "II3",
+     "g": 2,
+     "x": 2,
+     "s": "m",
+     "a": 0,
+     "na": 1
+    },
+    {
+     "id": "III1",
+     "g": 3,
+     "x": 1,
+     "s": "m",
+     "a": 1
+    },
+    {
+     "id": "III2",
+     "g": 3,
+     "x": 2,
+     "s": "f",
+     "a": 0
+    }
+   ],
+   "cp": [
+    {
+     "p": [
+      "I1",
+      "I2"
+     ],
+     "c": [
+      "II1",
+      "II2"
+     ]
+    },
+    {
+     "p": [
+      "II2",
+      "II3"
+     ],
+     "c": [
+      "III1",
+      "III2"
+     ]
+    }
+   ],
+   "info": "II3 ne possède pas l’allèle de la maladie.",
+   "r": {
+    "RA": {
+     "ok": 0,
+     "t": "III1 malade m//m devrait recevoir un m de son père II3 ; or II3 ne possède pas l’allèle de la maladie.",
+     "hl": [
+      "II3",
+      "III1"
+     ]
+    },
+    "DA": {
+     "ok": 0,
+     "t": "II1 malade a des parents I1 et I2 sains : un allèle dominant se serait exprimé chez l’un d’eux.",
+     "hl": [
+      "I1",
+      "I2",
+      "II1"
+     ]
+    },
+    "RX": {
+     "ok": 1,
+     "t": "I2 et II2 conductrices Xᴺ//Xᵐ donnent Xᵐ à II1 et III1 (Xᵐ//Y) ; II3 Xᴺ//Y ne possède pas m : cohérent."
+    },
+    "DX": {
+     "ok": 0,
+     "t": "II1 malade Xᴹ//Y aurait reçu Xᴹ de sa mère I2, qui serait malade ; or elle est saine.",
+     "hl": [
+      "I2",
+      "II1"
+     ]
+    },
+    "Y": {
+     "ok": 0,
+     "t": "II1 malade aurait reçu le Y de son père I1, qui serait malade ; or I1 est sain.",
+     "hl": [
+      "I1",
+      "II1"
+     ]
+    }
+   }
+  }
+ ],
+ "electro": [
+  {
+   "t": "Famille 1",
+   "al": [
+    "A1",
+    "A2"
+   ],
+   "mem": [
+    {
+     "n": "père",
+     "s": "m",
+     "a": 0,
+     "b": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "n": "mère",
+     "s": "f",
+     "a": 0,
+     "b": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "n": "fils",
+     "s": "m",
+     "a": 1,
+     "b": [
+      "A2"
+     ]
+    },
+    {
+     "n": "fille",
+     "s": "f",
+     "a": 0,
+     "b": [
+      "A1"
+     ]
+    }
+   ],
+   "ans": {
+    "allele": "A2",
+    "dom": "R",
+    "loc": "A"
+   },
+   "why": {
+    "allele": "Le fils malade ne possède que A2 : A2 est l’allèle de la maladie.",
+    "dom": "Le père est hétérozygote et sain : l’allèle de la maladie est récessif.",
+    "loc": "Le père, un homme, possède deux allèles différents : le gène est autosomal."
+   },
+   "geno": [
+    "A1/A2",
+    "A1/A2",
+    "A2/A2",
+    "A1/A1"
+   ]
+  },
+  {
+   "t": "Famille 2",
+   "al": [
+    "A1",
+    "A2"
+   ],
+   "mem": [
+    {
+     "n": "père",
+     "s": "m",
+     "a": 0,
+     "b": [
+      "A1"
+     ]
+    },
+    {
+     "n": "mère",
+     "s": "f",
+     "a": 0,
+     "b": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "n": "fils",
+     "s": "m",
+     "a": 1,
+     "b": [
+      "A2"
+     ]
+    },
+    {
+     "n": "fille",
+     "s": "f",
+     "a": 0,
+     "b": [
+      "A1",
+      "A2"
+     ]
+    }
+   ],
+   "ans": {
+    "allele": "A2",
+    "dom": "R",
+    "loc": "X"
+   },
+   "why": {
+    "allele": "Le fils malade ne possède que A2 : A2 est l’allèle de la maladie.",
+    "dom": "La mère est hétérozygote et saine : l’allèle de la maladie est récessif.",
+    "loc": "Le père n’a que A1 ; son fils ne l’a pas reçu : il a reçu le Y. Autosomal, le père A1//A1 lui aurait donné A1. Le gène est porté par X."
+   },
+   "geno": [
+    "A1/Y",
+    "A1/A2",
+    "A2/Y",
+    "A1/A2"
+   ]
+  },
+  {
+   "t": "Famille 3",
+   "al": [
+    "A1",
+    "A2"
+   ],
+   "mem": [
+    {
+     "n": "père",
+     "s": "m",
+     "a": 1,
+     "b": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "n": "mère",
+     "s": "f",
+     "a": 0,
+     "b": [
+      "A2"
+     ]
+    },
+    {
+     "n": "fille",
+     "s": "f",
+     "a": 1,
+     "b": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "n": "fils",
+     "s": "m",
+     "a": 0,
+     "b": [
+      "A2"
+     ]
+    }
+   ],
+   "ans": {
+    "allele": "A1",
+    "dom": "D",
+    "loc": "A"
+   },
+   "why": {
+    "allele": "La mère saine ne possède que A2 : A2 est l’allèle normal, donc A1 est l’allèle de la maladie.",
+    "dom": "Le père et la fille sont hétérozygotes et malades : l’allèle de la maladie est dominant.",
+    "loc": "Le père possède deux allèles différents : chez un homme, le gène est autosomal."
+   },
+   "geno": [
+    "A1/A2",
+    "A2/A2",
+    "A1/A2",
+    "A2/A2"
+   ]
+  },
+  {
+   "t": "Famille 4",
+   "al": [
+    "A1",
+    "A2"
+   ],
+   "mem": [
+    {
+     "n": "père",
+     "s": "m",
+     "a": 1,
+     "b": [
+      "A2"
+     ]
+    },
+    {
+     "n": "mère",
+     "s": "f",
+     "a": 0,
+     "b": [
+      "A1"
+     ]
+    },
+    {
+     "n": "fille",
+     "s": "f",
+     "a": 1,
+     "b": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "n": "fils",
+     "s": "m",
+     "a": 0,
+     "b": [
+      "A1"
+     ]
+    }
+   ],
+   "ans": {
+    "allele": "A2",
+    "dom": "D",
+    "loc": "X"
+   },
+   "why": {
+    "allele": "La mère saine ne possède que A1 : A1 est l’allèle normal, A2 celui de la maladie.",
+    "dom": "La fille hétérozygote est malade : l’allèle de la maladie est dominant.",
+    "loc": "Le père n’a que A2 et son fils ne l’a pas : le fils a reçu son Y. Le gène est porté par X (dominante liée à X)."
+   },
+   "geno": [
+    "A2/Y",
+    "A1/A1",
+    "A1/A2",
+    "A1/Y"
+   ]
+  },
+  {
+   "t": "Famille 5",
+   "al": [
+    "A1",
+    "A2"
+   ],
+   "mem": [
+    {
+     "n": "père",
+     "s": "m",
+     "a": 1,
+     "b": [
+      "A1"
+     ]
+    },
+    {
+     "n": "mère",
+     "s": "f",
+     "a": 0,
+     "b": []
+    },
+    {
+     "n": "fils",
+     "s": "m",
+     "a": 1,
+     "b": [
+      "A1"
+     ]
+    },
+    {
+     "n": "fille",
+     "s": "f",
+     "a": 0,
+     "b": []
+    }
+   ],
+   "ans": {
+    "allele": "A1",
+    "loc": "Y"
+   },
+   "why": {
+    "allele": "Le père malade ne possède que A1 : A1 est l’allèle de la maladie.",
+    "loc": "La mère et la fille n’ont aucun exemplaire du gène : seul un gène porté par Y l’explique. Le père le transmet à son fils."
+   },
+   "geno": [
+    "A1/Y",
+    "-",
+    "A1/Y",
+    "-"
+   ]
+  },
+  {
+   "t": "Drépanocytose : le fœtus",
+   "al": [
+    "HbS",
+    "HbA"
+   ],
+   "intro": "Électrophorèse de l’hémoglobine. HbA, plus électronégative, migre plus loin que HbS.",
+   "mem": [
+    {
+     "n": "père",
+     "s": "m",
+     "a": 0,
+     "b": [
+      "HbA",
+      "HbS"
+     ]
+    },
+    {
+     "n": "mère",
+     "s": "f",
+     "a": 0,
+     "b": [
+      "HbA",
+      "HbS"
+     ]
+    },
+    {
+     "n": "1er enfant",
+     "s": "m",
+     "a": 1,
+     "b": [
+      "HbS"
+     ]
+    },
+    {
+     "n": "fœtus",
+     "s": "f",
+     "a": null,
+     "b": [
+      "HbA"
+     ]
+    }
+   ],
+   "ans": {
+    "allele": "HbS",
+    "dom": "R",
+    "loc": "A",
+    "fetus": "sain"
+   },
+   "why": {
+    "allele": "Le 1er enfant, malade, ne possède que HbS : c’est l’allèle de la maladie.",
+    "dom": "Les parents possèdent HbA et HbS et sont sains : la maladie est récessive.",
+    "loc": "Le père possède deux allèles : le gène est autosomal.",
+    "fetus": "Le fœtus ne possède que HbA : il est homozygote HbA//HbA, sain et non porteur."
+   },
+   "geno": [
+    "HbA/HbS",
+    "HbA/HbS",
+    "HbS/HbS",
+    "HbA/HbA"
+   ]
+  }
  ]
 }

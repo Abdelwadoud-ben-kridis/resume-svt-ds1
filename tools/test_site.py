@@ -90,7 +90,8 @@ def run(pw, base, w, theme):
     pg.evaluate('location.hash="f5"'); pg.wait_for_timeout(300)
     for _ in range(7):
         pg.click('#fNext')
-    check('Caryogamie' in pg.text_content('#fSvg'), f'{tag} fécondation étape 8')
+    check('Caryogamie' in pg.text_content('#fTitle'), f'{tag} fécondation étape 8')
+    check(pg.evaluate("(()=>{const i=document.querySelector('#fFig img');return i.complete&&i.naturalWidth>0})()"), f'{tag} fécondation : image chargée')
     # frises
     check(pg.locator('.frise li').count() == 16, f'{tag} frises : {pg.locator(".frise li").count()} étapes')
     # rédaction à trous
@@ -144,6 +145,34 @@ def run(pw, base, w, theme):
     for _ in range(nvf):
         pg.locator('#vfRow [data-v]').first.click(); pg.click('#vfN')
     check(f'/ {nvf}' in pg.text_content('#vf'), f'{tag} vrai/faux : pas de score final')
+    # arbres généalogiques : chaque arbre résolu avec la clé doit donner 5 / 5
+    pg.evaluate('location.hash="arbres"'); pg.wait_for_timeout(200)
+    for k, pd in enumerate(pg.evaluate('DATA.peds')):
+        pg.click(f'[data-pi="{k}"]')
+        for h in ('RA', 'DA', 'RX', 'DX', 'Y'):
+            pg.click(f'#pedApp [data-h="{h}"][data-v="{"p" if pd["r"][h]["ok"] else "r"}"]')
+        pg.click('#pedCheck')
+        check('5 / 5' in pg.text_content('#pedApp .fb'), f'{tag} arbre {k + 1} : la clé ne donne pas 5 / 5')
+        check(pg.locator('#pedApp .phl').count() > 0, f'{tag} arbre {k + 1} : aucun contre-exemple entouré')
+    check(pg.evaluate('document.documentElement.scrollWidth - innerWidth') <= 1, f'{tag} arbres : débordement')
+    # électrophorèse : chaque gel résolu avec la clé, sans case rouge
+    pg.evaluate('location.hash="electro"'); pg.wait_for_timeout(200)
+    for k, e in enumerate(pg.evaluate('DATA.electro')):
+        pg.click(f'[data-ei="{k}"]')
+        for st in ('allele', 'dom', 'loc', 'fetus'):
+            if st in e['ans']:
+                pg.click(f'#elApp [data-es="{e["ans"][st]}"]'); pg.click('#elStep')
+        for j, g in enumerate(e['geno']):
+            b = pg.locator(f'#elApp [data-gj="{j}"][data-g="{g}"]')
+            if b.count() and b.is_enabled():
+                b.click()
+        pg.click('#elG')
+        check(pg.locator('#elApp .bad').count() == 0, f'{tag} gel {k + 1} : la clé est marquée fausse')
+    check(pg.evaluate('document.documentElement.scrollWidth - innerWidth') <= 1, f'{tag} électrophorèse : débordement')
+    # veille du DS
+    pg.evaluate('location.hash="veille"'); pg.wait_for_timeout(200)
+    check(pg.locator('#veille .a4').count() == 2 and pg.locator('#veille').is_visible(), f'{tag} veille du DS')
+    check(pg.evaluate('document.documentElement.scrollWidth - innerWidth') <= 1, f'{tag} veille : débordement')
     # téléphone : tiroir + glisser
     if w < 1100:
         pg.evaluate('location.hash="f2"'); pg.wait_for_timeout(200)

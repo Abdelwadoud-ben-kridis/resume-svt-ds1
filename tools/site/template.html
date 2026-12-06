@@ -21,10 +21,13 @@
   <a class="brand" href="#accueil"><span class="logo">{{LOGO}}</span><span>Résumé SVT<small>DS 1 · 4e Sc. exp.</small></span></a>
   <p class="navgrp">Chapitre</p>
   <a class="tab cq" href="#accueil" data-nav="accueil"><span class="ic">{{I_MAP}}</span><span class="lbl">Carte du chapitre</span></a>
+  <a class="tab cq" href="#veille" data-nav="veille"><span class="ic">{{I_SHEET}}</span><span class="lbl">Veille du DS</span></a>
   <p class="navgrp">Fiches</p>
   {{SIDE_FICHES}}
   <p class="navgrp">S’entraîner</p>
   <a class="tab cq" href="#qcm" data-nav="qcm"><span class="ic">{{I_QCM}}</span><span class="lbl">QCM du bac</span><span class="cnt" data-errcount hidden></span></a>
+  <a class="tab cq" href="#arbres" data-nav="arbres"><span class="ic">{{I_TREE}}</span><span class="lbl">Arbres généalogiques</span></a>
+  <a class="tab cq" href="#electro" data-nav="electro"><span class="ic">{{I_GEL}}</span><span class="lbl">Électrophorèse</span></a>
   <a class="tab cq" href="#cartes" data-nav="cartes"><span class="ic">{{I_CARDS}}</span><span class="lbl">Cartes-mémoire</span></a>
   <a class="tab cq" href="#vraifaux" data-nav="vraifaux"><span class="ic">{{I_VF}}</span><span class="lbl">Vrai / faux</span></a>
   <div class="sideprog"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Fiches maîtrisées</span><b data-progtxt>0 / 9</b></div><div class="meter"><i data-progbar></i></div></div>
@@ -69,6 +72,9 @@
       <a class="tcard" href="#qcm">{{I_QCM}}<span><b>QCM du bac</b><span>321 QCM corrigées, par thème</span></span></a>
       <a class="tcard" href="#cartes">{{I_CARDS}}<span><b>Cartes-mémoire</b><span>Questions de cours, pile « à revoir »</span></span></a>
       <a class="tcard" href="#vraifaux">{{I_VF}}<span><b>Vrai / faux</b><span>Les pièges classiques du DS</span></span></a>
+      <a class="tcard" href="#arbres">{{I_TREE}}<span><b>Arbres généalogiques</b><span>8 arbres : rejeter ou retenir chaque hypothèse</span></span></a>
+      <a class="tcard" href="#electro">{{I_GEL}}<span><b>Électrophorèse</b><span>6 gels : allèle, dominance, localisation, génotypes</span></span></a>
+      <a class="tcard" href="#veille">{{I_SHEET}}<span><b>Veille du DS</b><span>Tout le chapitre sur 2 pages à imprimer</span></span></a>
       <a class="tcard" href="#f4">{{I_CYCLE}}<span><b>Curseur du cycle</b><span>J1 → J28 : hormones, ovaire, utérus</span></span></a>
     </div>
   </div>
@@ -80,6 +86,27 @@
   <div class="tool">
     <div class="thead"><h2>QCM du bac</h2><p>QCM des sessions 2008 → 2026, corrigées avec explications et pièges. Une ou deux réponses justes par question.</p></div>
     <div id="qcmApp"><p>Chargement des QCM…</p></div>
+  </div>
+</section>
+
+<section class="view" id="arbres" hidden>
+  <div class="tool">
+    <div class="thead"><h2>Arbres généalogiques</h2><p>Pour chaque hypothèse, décide si l’arbre la rejette ou la laisse possible, puis vérifie : le contre-exemple s’entoure sur l’arbre.</p></div>
+    <div id="pedApp"></div>
+  </div>
+</section>
+
+<section class="view" id="electro" hidden>
+  <div class="tool">
+    <div class="thead"><h2>Électrophorèse</h2><p>Lis le gel étape par étape : l’allèle de la maladie, la dominance, la localisation, puis les génotypes.</p></div>
+    <div id="elApp"></div>
+  </div>
+</section>
+
+<section class="view" id="veille" hidden>
+  <div class="tool wide">
+    <div class="thead"><h2>Veille du DS</h2><p>Tout le chapitre sur deux pages A4. À relire la veille, ou à imprimer recto verso.</p><div class="row"><button class="bt pri" type="button" id="printVeille">Imprimer les 2 pages</button></div></div>
+    <div class="a4s">{{VEILLE}}</div>
   </div>
 </section>
 
@@ -111,7 +138,7 @@
   <a href="#cartes" data-tab="cartes">{{I_CARDS}}Cartes</a>
   <a href="#vraifaux" data-tab="vraifaux">{{I_VF}}Vrai/faux</a>
 </nav>
-<div class="drawer" id="drawer" hidden><div class="dl" role="dialog" aria-label="Fiches"><div class="grab"></div><h2>Fiches</h2>{{DRAWER}}</div></div>
+<div class="drawer" id="drawer" hidden><div class="dl" role="dialog" aria-label="Fiches"><div class="grab"></div><h2>Fiches</h2>{{DRAWER}}<h2>Aussi</h2><a class="tab cq" href="#veille" data-nav="veille"><span class="ic">{{I_SHEET}}</span><span class="lbl">Veille du DS</span></a><a class="tab cq" href="#arbres" data-nav="arbres"><span class="ic">{{I_TREE}}</span><span class="lbl">Arbres généalogiques</span></a><a class="tab cq" href="#electro" data-nav="electro"><span class="ic">{{I_GEL}}</span><span class="lbl">Électrophorèse</span></a></div></div>
 
 <script>
 const DATA={{DATA}};
