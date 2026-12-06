@@ -1,0 +1,744 @@
+[
+ {
+  "id": "1.1",
+  "page": 9,
+  "rect": [
+   59.8,
+   354.7,
+   311.6,
+   536.9
+  ],
+  "cap": "Fig. 1.1 Symboles conventionnels des arbres généalogiques. C’est le « document 1 page 118 » auquel renvoie le cours. [manuel, doc. p. 118]",
+  "src": "gen-img/fig1-1.webp",
+  "w": 700,
+  "h": 507
+ },
+ {
+  "id": "1.2",
+  "page": 10,
+  "rect": [
+   41.4,
+   504.9,
+   474.6,
+   706.6
+  ],
+  "cap": "Fig. 1.2 Ce qu’il faut déterminer pour une maladie héréditaire. [cours, p. 1 — redessiné (SVG) à l’identique]",
+  "src": "gen-img/fig1-2.webp",
+  "w": 1204,
+  "h": 561
+ },
+ {
+  "id": "1.3",
+  "page": 11,
+  "rect": [
+   52.7,
+   47.0,
+   514.2,
+   224.9
+  ],
+  "cap": "Fig. 1.3 Écriture des génotypes selon la localisation du gène (exemple du couple d’allèles A, a ; A domine a). [cours, p. 2 — encadrés redessi-",
+  "src": "gen-img/fig1-3.webp",
+  "w": 1283,
+  "h": 495
+ },
+ {
+  "id": "1.4",
+  "page": 12,
+  "rect": [
+   28,
+   425,
+   300,
+   572
+  ],
+  "cap": "Fig. 1.4 Arbre généalogique d’une famille dont certains membres sont albinos (document de l’activité 1). II1 et II2 sont unis par un ma- riage consanguin. [manuel, doc. 1, p. 119]",
+  "src": "gen-img/fig1-4.webp",
+  "w": 757,
+  "h": 409
+ },
+ {
+  "id": "1.5",
+  "page": 13,
+  "rect": [
+   52.7,
+   64.1,
+   247.8,
+   179.4
+  ],
+  "cap": "Fig. 1.5 Act. 1, dominance. Parents sains II1, II2 ; en- fant atteint III2. [schéma créé (SVG), d’après manuel doc.",
+  "src": "gen-img/fig1-5.webp",
+  "w": 543,
+  "h": 321
+ },
+ {
+  "id": "1.6",
+  "page": 13,
+  "rect": [
+   52.7,
+   332.1,
+   247.8,
+   447.4
+  ],
+  "cap": "Fig. 1.6 Gène porté par Y : rejeté. III3 est une femme atteinte. [schéma créé (SVG), d’après manuel doc. 1, p. 119",
+  "src": "gen-img/fig1-6.webp",
+  "w": 543,
+  "h": 321
+ },
+ {
+  "id": "1.7",
+  "page": 13,
+  "rect": [
+   52.7,
+   491.5,
+   247.8,
+   606.8
+  ],
+  "cap": "Fig. 1.7 Gène porté par X : rejeté. Fille atteinte III3, père sain II2. [schéma créé (SVG), d’après manuel doc. 1,",
+  "src": "gen-img/fig1-7.webp",
+  "w": 543,
+  "h": 321
+ },
+ {
+  "id": "1.8",
+  "page": 14,
+  "rect": [
+   41.4,
+   52.7,
+   236.4,
+   213.4
+  ],
+  "cap": "Fig. 1.8 Gène autosomal : retenu. Parents hétérozy- gotes, enfants malades homozygotes. [schéma créé",
+  "src": "gen-img/fig1-8.webp",
+  "w": 542,
+  "h": 447
+ },
+ {
+  "id": "1.9",
+  "page": 14,
+  "rect": [
+   31.5,
+   257.4,
+   247.8,
+   385.8
+  ],
+  "cap": "Fig. 1.9 Échiquier de croisement II1 × II2. Il complète la 2e méthode du cours, qui s’arrête aux gamètes. [schéma créé (SVG), d’après cours p. 2]",
+  "src": "gen-img/fig1-9.webp",
+  "w": 602,
+  "h": 357
+ },
+ {
+  "id": "1.10",
+  "page": 14,
+  "rect": [
+   45.1,
+   507.9,
+   229.0,
+   613.2
+  ],
+  "cap": "Fig. 1.10 Arbre généalogique d’une famille dont certains membres sont myopathes (document de l’activité 2). [manuel, doc. 2, p. 120]",
+  "src": "gen-img/fig1-10.webp",
+  "w": 512,
+  "h": 294
+ },
+ {
+  "id": "1.11",
+  "page": 15,
+  "rect": [
+   52.7,
+   52.7,
+   247.8,
+   160.2
+  ],
+  "cap": "Fig. 1.11 Dominance. Parents sains I1, I2 ; fils atteint II3. [schéma créé (SVG), d’après manuel doc. 2, p. 120 et",
+  "src": "gen-img/fig1-11.webp",
+  "w": 543,
+  "h": 299
+ },
+ {
+  "id": "1.12",
+  "page": 15,
+  "rect": [
+   52.7,
+   204.3,
+   247.8,
+   311.7
+  ],
+  "cap": "Fig. 1.12 Y : rejeté. Fils atteint II3, père sain I2. [sché-",
+  "src": "gen-img/fig1-12.webp",
+  "w": 543,
+  "h": 299
+ },
+ {
+  "id": "1.13",
+  "page": 15,
+  "rect": [
+   52.7,
+   344.8,
+   247.8,
+   452.3
+  ],
+  "cap": "Fig. 1.13 Autosome : rejeté grâce à la donnée sur II5. II5 ne porte pas m, ses fils III4 et III6 sont malades.",
+  "src": "gen-img/fig1-13.webp",
+  "w": 543,
+  "h": 300
+ },
+ {
+  "id": "1.14",
+  "page": 15,
+  "rect": [
+   52.7,
+   512.9,
+   247.8,
+   662.5
+  ],
+  "cap": "Fig. 1.14 X : retenu. Mères conductrices I1 et II4 ; fils",
+  "src": "gen-img/fig1-14.webp",
+  "w": 543,
+  "h": 417
+ },
+ {
+  "id": "1.15",
+  "page": 16,
+  "rect": [
+   45,
+   146,
+   462,
+   320
+  ],
+  "cap": "Fig. 1.15 La polydactylie : mains polydactyles et arbre de la famille (document de l’activité 3). [manuel, doc. 3, p. 121]",
+  "src": "gen-img/fig1-15.webp",
+  "w": 1159,
+  "h": 484
+ },
+ {
+  "id": "1.16",
+  "page": 16,
+  "rect": [
+   45,
+   343,
+   236,
+   458
+  ],
+  "cap": "Fig. 1.16 Dominance. Parents atteints II1, II2 ; enfant sain III1. [schéma créé (SVG), d’après manuel doc. 3, p. 121",
+  "src": "gen-img/fig1-16.webp",
+  "w": 531,
+  "h": 321
+ },
+ {
+  "id": "1.17",
+  "page": 16,
+  "rect": [
+   45,
+   500,
+   236,
+   612
+  ],
+  "cap": "Fig. 1.17 Y : rejeté. III8 est une fille atteinte. [schéma",
+  "src": "gen-img/fig1-17.webp",
+  "w": 531,
+  "h": 312
+ },
+ {
+  "id": "1.18",
+  "page": 17,
+  "rect": [
+   52.7,
+   52.7,
+   247.8,
+   164.7
+  ],
+  "cap": "Fig. 1.18 X : rejeté. Fils atteint II2, mère saine I2.",
+  "src": "gen-img/fig1-18.webp",
+  "w": 543,
+  "h": 312
+ },
+ {
+  "id": "1.19",
+  "page": 17,
+  "rect": [
+   52.7,
+   208.8,
+   247.8,
+   364.8
+  ],
+  "cap": "Fig. 1.19 Autosome : retenu. Les malades issus d’un parent sain sont hétérozygotes. [schéma créé (SVG),",
+  "src": "gen-img/fig1-19.webp",
+  "w": 543,
+  "h": 434
+ },
+ {
+  "id": "1.20",
+  "page": 17,
+  "rect": [
+   38,
+   528,
+   300,
+   682
+  ],
+  "cap": "Fig. 1.20 Arbre d’une famille atteinte d’hypophosphatémie (rachi- tisme résistant à la vitamine D). [manuel, doc. 4, p. 122]",
+  "src": "gen-img/fig1-20.webp",
+  "w": 729,
+  "h": 429
+ },
+ {
+  "id": "1.21",
+  "page": 19,
+  "rect": [
+   45,
+   193,
+   556,
+   372
+  ],
+  "cap": "Fig. 1.21 Arbre généalogique d’une famille dont certains membres sont atteints de phénylcétonurie. III3 et III4 sont cousins germains (double trait d’union). [manuel, doc. 5, p. 123]",
+  "src": "gen-img/fig1-21.webp",
+  "w": 1420,
+  "h": 498
+ },
+ {
+  "id": "1.22",
+  "page": 20,
+  "rect": [
+   38,
+   46,
+   292,
+   196
+  ],
+  "cap": "Fig. 1.22 Deux cousins III2 et III3 ayant un oncle II3 atteint. [manuel,",
+  "src": "gen-img/fig1-22.webp",
+  "w": 707,
+  "h": 418
+ },
+ {
+  "id": "1.23",
+  "page": 20,
+  "rect": [
+   298,
+   46,
+   472,
+   183
+  ],
+  "cap": "Fig. 1.23 Échiquier du couple I1 × I2. Parmi les enfants sains, 2 sur 3 sont hétérozygotes. [manuel, p. 124]",
+  "src": "gen-img/fig1-23.webp",
+  "w": 485,
+  "h": 382
+ },
+ {
+  "id": "1.24",
+  "page": 21,
+  "rect": [
+   52,
+   56,
+   292,
+   224
+  ],
+  "cap": "Fig. 1.24 L’amniocentèse. [manuel, p. 125]",
+  "src": "gen-img/fig1-24.webp",
+  "w": 668,
+  "h": 468
+ },
+ {
+  "id": "1.25",
+  "page": 21,
+  "rect": [
+   52,
+   468,
+   302,
+   576
+  ],
+  "cap": "Fig. 1.25 Caryotypes d’un garçon normal et d’un garçon triso- mique 21 (flèche : trois chromosomes 21). [manuel, doc. 7, p. 127]",
+  "src": "gen-img/fig1-25.webp",
+  "w": 695,
+  "h": 300
+ },
+ {
+  "id": "1.26",
+  "page": 21,
+  "rect": [
+   303,
+   463,
+   527,
+   664
+  ],
+  "cap": "Fig. 1.26 Origine de la trisomie 21. Non-disjonction à la division réductionnelle (à gauche) ou équationnelle (à droite). [manuel,",
+  "src": "gen-img/fig1-26.webp",
+  "w": 623,
+  "h": 559
+ },
+ {
+  "id": "1.27",
+  "page": 22,
+  "rect": [
+   38,
+   134,
+   292,
+   287
+  ],
+  "cap": "Fig. 1.27 Famille touchée par la drépanocytose. [manuel, doc. 8,",
+  "src": "gen-img/fig1-27.webp",
+  "w": 707,
+  "h": 426
+ },
+ {
+  "id": "1.28",
+  "page": 22,
+  "rect": [
+   298,
+   134,
+   547,
+   287
+  ],
+  "cap": "Fig. 1.28 Électrophorèse de l’hémoglobine des parents, du pre- mier enfant et du fœtus (10 semaines). [manuel, doc. 9, p. 129]",
+  "src": "gen-img/fig1-28.webp",
+  "w": 693,
+  "h": 426
+ },
+ {
+  "id": "1.29",
+  "page": 22,
+  "rect": [
+   38,
+   452,
+   297,
+   692
+  ],
+  "cap": "Fig. 1.29 Recherche d’un gène défectueux par la sonde molécu- laire. [manuel, doc. 10, p. 129]",
+  "src": "gen-img/fig1-29.webp",
+  "w": 720,
+  "h": 668
+ },
+ {
+  "id": "M.1",
+  "page": 26,
+  "rect": [
+   44,
+   343.5,
+   321.5,
+   499.9
+  ],
+  "cap": "Fig. M.1 L’arbre. Cercles rouges : II4 saine et son fils III3 malade (rejet de H4). [série 1, ex. 1 — redessiné (SVG)]",
+  "src": "gen-img/figm-1.webp",
+  "w": 772,
+  "h": 435
+ },
+ {
+  "id": "M.2",
+  "page": 26,
+  "rect": [
+   41.4,
+   524.5,
+   179.7,
+   622.7
+  ],
+  "cap": "Fig. M.2 Électrophorèse de I1 et III2. [série 1, ex. 1, doc. 1 — redessiné (SVG)]",
+  "src": "gen-img/figm-2.webp",
+  "w": 385,
+  "h": 274
+ },
+ {
+  "id": "M.3",
+  "page": 28,
+  "rect": [
+   41.4,
+   47.0,
+   321.5,
+   203.3
+  ],
+  "cap": "Fig. M.3 L’arbre. Cercles bleus : II1, saine et homozygote, et sa fille III2 malade. [série 1, ex. 2 — redessiné (SVG)]",
+  "src": "gen-img/figm-3.webp",
+  "w": 779,
+  "h": 435
+ },
+ {
+  "id": "M.4",
+  "page": 28,
+  "rect": [
+   41.4,
+   227.9,
+   179.7,
+   326.2
+  ],
+  "cap": "Fig. M.4 Électrophorèse de II2 et III3. Caryotype du fœtus : XY. [série 1, ex. 2, doc. 4 — redessiné (SVG)]",
+  "src": "gen-img/figm-4.webp",
+  "w": 385,
+  "h": 274
+ },
+ {
+  "id": "M.5",
+  "page": 29,
+  "rect": [
+   52.7,
+   47.0,
+   480.2,
+   185.2
+  ],
+  "cap": "Fig. M.5 Électrophorèse. F1 (forme A) : mère, fille 1, fille 2 ; le père, sain, n’est pas analysé. F2 (forme B) : père, fils 1, fils 2 ; la mère, saine, n’est pas analysée. [série 2, ex. 1, doc. 1 — redessiné (SVG)]",
+  "src": "gen-img/figm-5.webp",
+  "w": 1188,
+  "h": 385
+ },
+ {
+  "id": "M.6",
+  "page": 29,
+  "rect": [
+   52.7,
+   335.7,
+   298.8,
+   496.3
+  ],
+  "cap": "Fig. M.6 Famille F3. II2, sain, ne possède que S2 (doc. 3) ; son fils III1 est malade. [série 2, ex. 1, doc. 2 — redessiné (SVG)]",
+  "src": "gen-img/figm-6.webp",
+  "w": 684,
+  "h": 447
+ },
+ {
+  "id": "M.7",
+  "page": 30,
+  "rect": [
+   41.4,
+   47.0,
+   298.8,
+   206.1
+  ],
+  "cap": "Fig. M.7 L’arbre. Cercles bleus : parents malades I3, I4 et leur fils sain II4. [série 2, ex. 2 — redessiné (SVG)]",
+  "src": "gen-img/figm-7.webp",
+  "w": 715,
+  "h": 443
+ },
+ {
+  "id": "M.8",
+  "page": 30,
+  "rect": [
+   41.4,
+   230.7,
+   193.9,
+   331.6
+  ],
+  "cap": "Fig. M.8 Électrophorèse de la mère II3 et du fœtus. [série 2, ex. 2, doc. 2 — redessiné (SVG)]",
+  "src": "gen-img/figm-8.webp",
+  "w": 424,
+  "h": 282
+ },
+ {
+  "id": "M.9",
+  "page": 31,
+  "rect": [
+   52.7,
+   47.0,
+   247.8,
+   147.2
+  ],
+  "cap": "Fig. M.9 Famille A (maladie M1). Cercles rouges : I1 malade et sa fille II3 saine. [série 2, ex. 4, doc. 1 — redessiné (SVG)]",
+  "src": "gen-img/figm-9.webp",
+  "w": 543,
+  "h": 279
+ },
+ {
+  "id": "M.10",
+  "page": 31,
+  "rect": [
+   52.7,
+   171.8,
+   145.7,
+   264.9
+  ],
+  "cap": "Fig. M.10 II4. [série 2, ex. 4, doc. 2 — redessiné (SVG)]",
+  "src": "gen-img/figm-10.webp",
+  "w": 259,
+  "h": 259
+ },
+ {
+  "id": "M.11",
+  "page": 31,
+  "rect": [
+   52.7,
+   467.5,
+   213.8,
+   556.5
+  ],
+  "cap": "Fig. M.11 Famille B (maladie M2) : trois membres sont atteints. [série 2, ex. 4, doc. 3 (famille B) — redessiné (SVG)]",
+  "src": "gen-img/figm-11.webp",
+  "w": 448,
+  "h": 248
+ },
+ {
+  "id": "M.12",
+  "page": 32,
+  "rect": [
+   41.4,
+   93.1,
+   236.4,
+   181.3
+  ],
+  "cap": "Fig. M.12 Série 1, ex. 3. Niveaux 1 et 2 ; seul le père est connu (malade). [série 1, ex. 3 — redessiné (SVG)]",
+  "src": "gen-img/figm-12.webp",
+  "w": 542,
+  "h": 246
+ },
+ {
+  "id": "M.13",
+  "page": 32,
+  "rect": [
+   41.4,
+   225.3,
+   236.4,
+   290.3
+  ],
+  "cap": "Fig. M.13 Série 1, ex. 5. Tous les enfants sont sains.",
+  "src": "gen-img/figm-13.webp",
+  "w": 542,
+  "h": 182
+ },
+ {
+  "id": "M.14",
+  "page": 32,
+  "rect": [
+   44,
+   354.2,
+   236.4,
+   461.8
+  ],
+  "cap": "Fig. M.14 Série 2, ex. 3 (famille B). [série 2, ex. 3 — re-",
+  "src": "gen-img/figm-14.webp",
+  "w": 535,
+  "h": 300
+ },
+ {
+  "id": "M.15",
+  "page": 32,
+  "rect": [
+   41.4,
+   508.1,
+   236.4,
+   580.2
+  ],
+  "cap": "Fig. M.15 Série 2, ex. 5. Un parent et deux enfants sont atteints. [série 2, ex. 5 — redessiné (SVG)]",
+  "src": "gen-img/figm-15.webp",
+  "w": 542,
+  "h": 201
+ },
+ {
+  "id": "M.16",
+  "page": 33,
+  "rect": [
+   52.7,
+   93.1,
+   236.4,
+   238.0
+  ],
+  "cap": "Fig. M.16 L’arbre. [série 2, ex. 6, doc. 1 — redessiné (SVG)]",
+  "src": "gen-img/figm-16.webp",
+  "w": 511,
+  "h": 404
+ },
+ {
+  "id": "M.17",
+  "page": 34,
+  "rect": [
+   41.4,
+   47.0,
+   253.4,
+   228.8
+  ],
+  "cap": "Fig. M.17 L’arbre. Cercles bleus : III1 (ne possède pas l’allèle normal) et III2 (ne possède pas l’allèle de l’anomalie) ; cercle rouge : leur fils sain IV3. [série 1, ex. 6 — redessiné (SVG)]",
+  "src": "gen-img/figm-17.webp",
+  "w": 589,
+  "h": 506
+ },
+ {
+  "id": "M.18",
+  "page": 34,
+  "rect": [
+   38,
+   553,
+   214,
+   644
+  ],
+  "cap": "Fig. M.18 F1 [bac sport 2019, doc. 6a — redessiné (SVG)] Fig. M.19 F2 [bac sport 2019, doc. 6a — redessiné (SVG)]",
+  "src": "gen-img/figm-18.webp",
+  "w": 490,
+  "h": 253
+ },
+ {
+  "id": "M.19",
+  "page": 34,
+  "rect": [
+   214,
+   553,
+   377,
+   644
+  ],
+  "cap": "Fig. M.19 F2 [bac sport 2019, doc. 6a — redessiné (SVG)]",
+  "src": "gen-img/figm-19.webp",
+  "w": 454,
+  "h": 253
+ },
+ {
+  "id": "M.20",
+  "page": 34,
+  "rect": [
+   41.4,
+   666.5,
+   174.1,
+   753.1
+  ],
+  "cap": "Fig. M.20 F3 ; les losanges sont des fœtus. [bac sport 2019, doc. 6a — redessiné (SVG)] Modes proposés : M1 récessif lié à X ; M2 dominant autosomal ; M3 lié à Y.",
+  "src": "gen-img/figm-20.webp",
+  "w": 369,
+  "h": 241
+ },
+ {
+  "id": "M.21",
+  "page": 35,
+  "rect": [
+   52.7,
+   370.3,
+   213.8,
+   466.3
+  ],
+  "cap": "Fig. M.21 Session principale. Cercles rouges : I2 saine, fils II2 malade (rejet de H4). [bac sport 2018 principale, doc. 5 — redessiné (SVG)]",
+  "src": "gen-img/figm-21.webp",
+  "w": 448,
+  "h": 268
+ },
+ {
+  "id": "M.22",
+  "page": 36,
+  "rect": [
+   41.4,
+   47.0,
+   216.6,
+   143.6
+  ],
+  "cap": "Fig. M.22 Session de contrôle. La mère, saine, n’est pas analysée. [bac sport 2018 contrôle, doc. 4 — redessiné (SVG)]",
+  "src": "gen-img/figm-22.webp",
+  "w": 487,
+  "h": 269
+ },
+ {
+  "id": "M.23",
+  "page": 36,
+  "rect": [
+   41.4,
+   503.2,
+   236.4,
+   591.3
+  ],
+  "cap": "Fig. M.23 Bac sport 2022, famille F1 : enfants E1 et E2 sains. [bac sport 2022, doc. 7 — redessiné (SVG)]",
+  "src": "gen-img/figm-23.webp",
+  "w": 542,
+  "h": 246
+ },
+ {
+  "id": "M.24",
+  "page": 37,
+  "rect": [
+   52.7,
+   52.7,
+   247.8,
+   206.4
+  ],
+  "cap": "Fig. M.24 Bac math 2022. Contre-exemples : I2 ma- lade et son fils sain II2 (rejet de H2) ; II4 malade et sa fille saine III1 (rejet de H4). [bac math 2022, doc. 2 —",
+  "src": "gen-img/figm-24.webp",
+  "w": 543,
+  "h": 428
+ }
+]

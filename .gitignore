@@ -1,0 +1,8 @@
+# Livres de QCM (droits d'auteur) et fichiers de travail : jamais publiés
+sources/
+*.pdf
+work/
+current-site/
+PROMPT.md
+__pycache__/
+*.pyc

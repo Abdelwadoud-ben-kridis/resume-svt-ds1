@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Résumé SVT DS1</title>
+<meta name="description" content="Révision du DS 1 de SVT (bac tunisien, 4e Sciences expérimentales) : reproduction humaine et génétique humaine. 9 fiches, carte du chapitre, outils interactifs et 321 QCM du bac.">
+<meta name="theme-color" content="#0b6b4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('svt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Aller au contenu</a>
+
+<aside class="rail" aria-label="Navigation">
+  <a class="brand" href="#accueil"><span class="logo">{{LOGO}}</span><span>Résumé SVT<small>DS 1 · 4e Sc. exp.</small></span></a>
+  <p class="navgrp">Chapitre</p>
+  <a class="tab cq" href="#accueil" data-nav="accueil"><span class="ic">{{I_MAP}}</span><span class="lbl">Carte du chapitre</span></a>
+  <p class="navgrp">Fiches</p>
+  {{SIDE_FICHES}}
+  <p class="navgrp">S’entraîner</p>
+  <a class="tab cq" href="#qcm" data-nav="qcm"><span class="ic">{{I_QCM}}</span><span class="lbl">QCM du bac</span><span class="cnt" data-errcount hidden></span></a>
+  <a class="tab cq" href="#cartes" data-nav="cartes"><span class="ic">{{I_CARDS}}</span><span class="lbl">Cartes-mémoire</span></a>
+  <a class="tab cq" href="#vraifaux" data-nav="vraifaux"><span class="ic">{{I_VF}}</span><span class="lbl">Vrai / faux</span></a>
+  <div class="sideprog"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Fiches maîtrisées</span><b data-progtxt>0 / 9</b></div><div class="meter"><i data-progbar></i></div></div>
+</aside>
+
+<header class="top"><div class="top-in">
+  <a class="brand" href="#accueil"><span class="logo">{{LOGO}}</span><span>Résumé SVT<small>DS 1</small></span></a>
+  <div class="srch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Chercher : inhibine, capacitation…" aria-label="Chercher dans les fiches" autocomplete="off"><div class="res" id="res" hidden></div></div>
+  <button class="tbtn" id="revBtn" type="button" aria-pressed="false" title="Mode révision : le texte clé est flouté, clique pour le révéler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg><span class="t">Révision</span></button>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Changer de thème"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><span class="t" id="themeTxt">Auto</span></button>
+</div></header>
+
+<main id="main">
+<section class="view" id="accueil">
+  <div class="hero">
+    <div>
+      <p class="kicker"><span>SVT · Bac tunisien</span><span>4e Sciences expérimentales</span><span>DS 1</span></p>
+      <h1>Reproduction humaine <em>&amp;</em> génétique humaine</h1>
+      <p class="lede">Une seule histoire : l’hypothalamus commande les gonades, les gonades fabriquent les gamètes par méiose, les gamètes se rejoignent, l’œuf entretient la grossesse, et la génétique relit la même méiose.</p>
+    </div>
+    <div class="tonight" aria-label="Ce soir">
+      <h2>Ce soir</h2>
+      <a class="next" id="nextFiche" href="#f1"></a>
+      <div class="stats3">
+        <a class="stat" href="#qcm"><b data-errcount-n>0</b><span>QCM à revoir</span></a>
+        <a class="stat" href="#cartes"><b id="revoirN">0</b><span>cartes à revoir</span></a>
+        <a class="stat" href="#qcm"><b>321</b><span>QCM du bac</span></a>
+      </div>
+      <div class="prog"><span data-progtxt>0 / 9</span><div class="meter"><i data-progbar></i></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="blockhead"><h2>La carte qui relie tout</h2><p>Survole un bloc : ses liens s’allument. Clique : sa fiche s’ouvre.</p></div>
+    <div class="mapsheet" id="sheet">
+      <div class="maptools"><span class="key"><span><i></i>commande</span><span><i class="d"></i>rétrocontrôles</span></span><button type="button" id="bigBtn">Agrandir</button></div>
+      <div class="mapscroll">{{MAP}}</div>
+    </div>
+    <div class="blockhead"><h2>Les 9 fiches</h2><p>Dans l’ordre de révision conseillé · ≈ 2 h 50 en tout.</p></div>
+    <div class="cards9">{{HOME_CARDS}}</div>
+    <div class="blockhead"><h2>S’entraîner</h2><p>Progression enregistrée dans ce navigateur.</p></div>
+    <div class="tools3">
+      <a class="tcard" href="#qcm">{{I_QCM}}<span><b>QCM du bac</b><span>321 QCM corrigées, par thème</span></span></a>
+      <a class="tcard" href="#cartes">{{I_CARDS}}<span><b>Cartes-mémoire</b><span>Questions de cours, pile « à revoir »</span></span></a>
+      <a class="tcard" href="#vraifaux">{{I_VF}}<span><b>Vrai / faux</b><span>Les pièges classiques du DS</span></span></a>
+      <a class="tcard" href="#f4">{{I_CYCLE}}<span><b>Curseur du cycle</b><span>J1 → J28 : hormones, ovaire, utérus</span></span></a>
+    </div>
+  </div>
+</section>
+
+{{FICHES}}
+
+<section class="view" id="qcm" hidden>
+  <div class="tool">
+    <div class="thead"><h2>QCM du bac</h2><p>QCM des sessions 2008 → 2026, corrigées avec explications et pièges. Une ou deux réponses justes par question.</p></div>
+    <div id="qcmApp"><p>Chargement des QCM…</p></div>
+  </div>
+</section>
+
+<section class="view" id="cartes" hidden>
+  <div class="tool">
+    <div class="thead"><h2>Cartes-mémoire</h2><p>Lis la question, réponds de tête, retourne la carte. Les cartes « à revoir » reviennent en premier la prochaine fois.</p></div>
+    <div class="card" id="fc"></div>
+    <div class="row" id="fcRow"></div>
+    <div class="stats" id="fcStats"></div>
+  </div>
+</section>
+
+<section class="view" id="vraifaux" hidden>
+  <div class="tool">
+    <div class="thead"><h2>Vrai ou faux</h2><p>Les pièges classiques du DS. Réponds, lis l’explication, passe à la suivante.</p></div>
+    <div class="card" id="vf"></div>
+    <div class="row" id="vfRow"></div>
+    <div class="stats" id="vfStats"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div>Résumé construit à partir de mes cours « Reproduction humaine et santé » et « Génétique humaine » · QCM : Collection complète de QCM SVT (Tomes I et II) · Abdelwadoud Ben Kridis</div></footer>
+
+<nav class="tabbar" aria-label="Navigation">
+  <a href="#accueil" data-tab="accueil">{{I_MAP}}Carte</a>
+  <button type="button" id="tabF" data-tab="fiche">{{I_FICHES}}Fiches</button>
+  <a href="#qcm" data-tab="qcm">{{I_QCM}}QCM</a>
+  <a href="#cartes" data-tab="cartes">{{I_CARDS}}Cartes</a>
+  <a href="#vraifaux" data-tab="vraifaux">{{I_VF}}Vrai/faux</a>
+</nav>
+<div class="drawer" id="drawer" hidden><div class="dl" role="dialog" aria-label="Fiches"><div class="grab"></div><h2>Fiches</h2>{{DRAWER}}</div></div>
+
+<script>
+const DATA={{DATA}};
+{{JS}}
+</script>
+</body>
+</html>

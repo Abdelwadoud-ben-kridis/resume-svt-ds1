@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé SVT DS1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, dense, precise, a tool used every evening
+   IDEA a biology revision binder: one map of the chapter, then one fiche per screen, with live models to play with
+   PICTURE the clickable concept map on a white sheet over the berry band; inside fiches, the cycle slider and step-by-step models
+   COLOUR berry #8c1d4f band, white ground, one colour per fiche, coral for answers to check
+   TYPE Fraunces for titles, Inter for text
+   LAYOUT laptop: title, tools and fiche list left, map right; phone: title, map, list; fiches read in one column under a sticky bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a10);--ink:light-dark(#141014,#f2e8ee);--soft:light-dark(#5d5058,#bfaeb8);--line:light-dark(#e6dde2,#3a2731);--panel:light-dark(#faf6f8,#1e1018);--berry:light-dark(#8c1d4f,#5a1233);--coral:light-dark(#c73a24,#ff8a6a);--ok:light-dark(#1d7a45,#6fd39a);--ko:light-dark(#b3261e,#ff8a85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+a{color:inherit}img{max-width:100%}
+button{font-family:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:8px max(4vw,12px);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 420px}
+.pill{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px 0 6px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600;background:var(--bg)}
+.pill.home{padding-left:12px}
+.pill.on{border-color:var(--c,var(--berry));box-shadow:inset 0 0 0 1px var(--c,var(--berry))}
+.pill .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:13px;font-weight:700}
+.pill .lbl{display:none}
+.pill.on .lbl{display:inline}
+.pill i{font-style:normal;color:var(--ok);font-weight:700}
+.pill i.ok::after{content:"✓"}
+.srch{position:relative;flex:0 1 240px}
+.srch input{width:100%;font:16px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.srch input:focus-visible,.tog:focus-visible,.pill:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.res{position:absolute;right:0;top:46px;width:min(440px,92vw);max-height:60vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:6px}
+.res button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+.res button:hover,.res button:focus{background:var(--panel)}
+.res b{color:var(--berry)}
+.res mark{background:#ffe08a;color:#141014}
+.tog{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--berry);background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--berry);color:#fff}
+@media(max-width:700px){.srch{flex:1 1 100%;order:3}.pills{flex-basis:100%}}
+</style>
+<div class="bar"><div class="bar-in">
+<nav class="pills" aria-label="Fiches"><a class="pill home" href="#accueil" data-nav="accueil">Carte</a>{{NAV}}<a class="pill home" href="#cartes" data-nav="cartes">Cartes</a><a class="pill home" href="#vraifaux" data-nav="vraifaux">Vrai / faux</a><a class="pill home" href="#ds" data-nav="ds">DS blanc</a></nav>
+<div class="srch"><input id="q" type="search" placeholder="Chercher : inhibine, capacitation…" aria-label="Chercher dans les fiches" autocomplete="off"><div class="res" id="res" hidden></div></div>
+<button class="tog" id="revBtn" type="button" aria-pressed="false">Révision</button>
+<button class="tog" id="themeBtn" type="button" aria-label="Changer de thème">Thème : auto</button>
+</div></div>
+
+<style>
+.hero{background:var(--berry);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.hero h1{font-size:clamp(34px,4.4vw,52px);margin:0 0 14px;font-weight:650}
+.lede{font-size:17px;line-height:1.55;margin:0 0 10px;max-width:34em;color:#fbe9f1}
+.who{font-size:14px;color:#f6cfe0;margin:0 0 20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tools a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #fff;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.tools a:hover{background:#fff;color:#8c1d4f}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:#fbe9f1;margin-bottom:12px}
+.pbar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;max-width:260px}
+.pbar i{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+.order{font-size:14px;color:#f6cfe0;margin:0 0 8px}
+.list{display:grid;gap:6px}
+.list a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);text-decoration:none;font-weight:600;font-size:15px}
+.list a:hover{background:rgba(255,255,255,.2)}
+.list .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#fff;color:#8c1d4f}
+.list .tm{margin-left:auto;font-weight:400;font-size:13px;color:#f6cfe0;white-space:nowrap}
+.list i{font-style:normal;width:16px}.list i.ok::after{content:"✓"}
+.sheet{background:#fff;color:#141014;border-radius:14px;padding:clamp(10px,1.6vw,18px);box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.sheet .mapscroll{overflow:auto}
+.sheet a.node rect{transition:stroke-width .15s}
+.sheet svg.hl a.node{opacity:.22;transition:opacity .2s}
+.sheet svg.hl a.node.on{opacity:1}
+.sheet svg.hl a.node.on rect{stroke-width:2.6}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 4px 6px;font-size:13px;color:#5d5058}
+.maphead button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #d9ccd3;background:#fff;color:#141014;font-weight:600;cursor:pointer}
+.sheet.big{position:fixed;inset:12px;z-index:50;overflow:auto;box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+.sheet.big .mapscroll svg{min-width:1000px}
+@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}.hero .side{display:contents}.hero .top{order:1}.hero .map{order:2}.hero .bottom{order:3}}
+@media(max-width:600px){.sheet .mapscroll svg{min-width:620px}}
+</style>
+<section class="view" id="accueil">
+<header class="hero"><div class="hero-in">
+<div class="side">
+<div class="top">
+<h1>Reproduction humaine et génétique humaine</h1>
+<p class="lede">Une seule histoire : l’hypothalamus commande les gonades, les gonades fabriquent les gamètes par méiose, les gamètes se rejoignent, l’œuf entretient la grossesse, et la génétique relit la même méiose. Survole un bloc de la carte pour voir à quoi il est relié ; clique pour ouvrir sa fiche.</p>
+<p class="who">Abdelwadoud Ben Kridis · SVT 4e Sciences expérimentales · DS 1</p>
+</div>
+<div class="bottom">
+<div class="tools"><a href="#f4">Curseur du cycle</a><a href="#cartes">Cartes-mémoire</a><a href="#vraifaux">Vrai / faux</a><a href="#ds">DS blanc</a></div>
+<div class="prog"><span id="progTxt">0 / 9 fiches maîtrisées</span><div class="pbar"><i id="progBar"></i></div></div>
+<p class="order">Ordre de révision conseillé (≈ 2 h 35 en tout) :</p>
+<nav class="list" aria-label="Fiches dans l’ordre de révision">{{HOMELIST}}</nav>
+</div>
+</div>
+<div class="map"><div class="sheet" id="sheet"><div class="maphead"><span>Pleins : commande · tirets : rétrocontrôles</span><button type="button" id="bigBtn">Agrandir</button></div><div class="mapscroll">{{MAP}}</div></div></div>
+</div></header>
+</section>
+
+<style>
+.fiche{max-width:1040px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+.th{--c:var(--berry);--t:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.fond{--c:light-dark(#3d4fa3,#8f9cf0)}.male{--c:light-dark(#1b7a8c,#5cc8d8)}.fem{--c:light-dark(#b0386b,#f07aaa)}.fec{--c:light-dark(#d0532c,#ff8a63)}.gro{--c:light-dark(#7a4fb0,#b896f0)}.gen{--c:light-dark(#2f8a57,#6fd39a)}.rev{--c:light-dark(#b5780f,#f0b54a)}
+.fhead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 calc(-1*max(5vw,16px)) 20px;padding:28px max(5vw,16px) 22px;background:var(--t);border-bottom:2px solid var(--c)}
+.ico{flex:none;width:64px;height:64px;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fht{flex:1 1 260px}
+.fmeta{margin:0 0 4px;font-size:14px;color:var(--soft);font-weight:600}
+.fhead h2{font-size:clamp(28px,3.6vw,40px);margin:0;font-weight:650}
+.done{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer;padding:0 14px;border-radius:999px;border:1.5px solid var(--c);background:var(--bg)}
+.done input{width:20px;height:20px;accent-color:var(--c)}
+.lead{font-size:18px;line-height:1.55;margin:0 0 16px;padding-left:16px;border-left:3px solid var(--c)}
+.fbody h3{font-size:21px;margin:26px 0 8px;color:var(--c)}
+p,li{max-width:74ch}
+ul,ol{padding-left:22px}li{margin:4px 0}li::marker{color:var(--c);font-weight:700}
+.chain{border:1.5px dashed var(--c);border-radius:12px;padding:12px 16px;margin:14px 0;font-weight:600;text-align:center}
+.tw{overflow-x:auto;margin:14px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+th{text-align:left;font-size:13px;font-weight:700;color:var(--c);border-bottom:2px solid var(--c);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td:first-child{font-weight:600}
+tbody tr:hover{background:var(--panel)}
+.bac,.box,.trap,.lien{position:relative;border-radius:14px;padding:20px 18px 12px;margin:22px 0 14px}
+.bac{border:2px solid light-dark(#c8902a,#e0b05a);background:light-dark(#fffaf0,#21170a)}
+.box{border:1.5px solid var(--c)}.trap{border:1.5px solid var(--ko)}
+.lien{border:1.5px dashed var(--c);background:var(--panel)}
+.bac .t,.box .t,.trap .t,.lien .t{position:absolute;top:-11px;left:14px;padding:0 8px;background:var(--bg);font-size:13px;font-weight:700;border-radius:6px}
+.bac .t{color:light-dark(#9a6716,#f0c06a)}.box .t,.lien .t{color:var(--c)}.trap .t{color:var(--ko)}
+.bac p{font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.75;margin:0 0 8px;max-width:none}
+.trous-btn,.chk{font:600 14px Inter,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid light-dark(#c8902a,#e0b05a);background:transparent;color:var(--ink);cursor:pointer;margin:4px 8px 0 0}
+.bac input,.legend input{font:16px Inter,sans-serif;border:0;border-bottom:2px solid var(--coral);background:transparent;color:var(--ink);padding:0 2px;margin:0 2px}
+.bac input.ok,.legend input.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.bac input.ko,.legend input.ko{border-color:var(--ko);color:var(--ko)}
+.lien ul{margin:0}
+.ref{color:var(--c);font-weight:700;text-decoration:none;white-space:nowrap}
+.small{font-size:14px;color:var(--soft)}
+figure{margin:18px 0}
+.paper{background:#fff;border-radius:12px;padding:12px;border:1px solid var(--line)}
+.paper figcaption{color:#5d5058;font-size:13px;margin-top:6px}
+.paper svg{max-width:760px;display:block;margin:0 auto}
+.paper.wide svg{max-width:none}
+.figwrap{margin:22px 0}
+.figleg.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.figleg .fi{background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line)}
+.figleg h3{margin-top:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-size:15px}
+.legend div{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.legend b{flex:none;min-width:24px;color:var(--c)}
+.legend input{width:100%}
+.lq{font:600 13px Inter,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}
+.lscore{font:600 14px Inter,sans-serif;color:var(--c)}
+.cap{font-size:13px;color:var(--soft);margin:6px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.two .legend{grid-template-columns:minmax(0,1fr)}
+.g{border-bottom:1.5px dotted var(--c);cursor:help;position:relative}
+.g:hover::after,.g:focus::after{content:attr(data-d);position:absolute;left:0;top:calc(100% + 6px);z-index:15;width:min(300px,80vw);background:var(--ink);color:var(--bg);font:500 14px/1.45 Inter,sans-serif;padding:10px 12px;border-radius:10px;white-space:normal}
+.flash{animation:fl 1.6s}
+@keyframes fl{0%,40%{background:#ffe08a}100%{background:transparent}}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--c);text-decoration:none;font-weight:600}
+.pn a:hover{background:var(--c);color:#fff}
+body.revise .rv{filter:blur(6px);cursor:pointer;user-select:none;transition:filter .2s}
+body.revise .rv.shown{filter:none}
+@media(max-width:700px){.figleg.side,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--c)}.stack td:first-child::before{display:none}.lead{font-size:17px}.bac p{font-size:16px}.legend{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.widget{border:1.5px solid var(--c);border-radius:16px;padding:18px;margin:20px 0 26px;background:var(--panel)}
+.widget h3{margin:0 0 4px!important}
+.wsub{margin:0 0 14px;color:var(--soft);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.ctl button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--c);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true],.ctl button.pri{background:var(--c);color:#fff}
+.ctl button:focus-visible,.widget input[type=range]:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.day{font:650 clamp(34px,5vw,48px)/1 Fraunces,Georgia,serif;color:var(--c);min-width:3.2em}
+input[type=range]{flex:1 1 240px;accent-color:var(--c);height:32px}
+.cyc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.fig{position:relative;min-height:300px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;gap:6px;align-content:start}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt,.facts span:first-child{color:var(--soft);font-weight:600;font-size:14px}
+.facts b{font-weight:600}
+.rc{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;border:1.5px solid}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.endo{height:22px;border-radius:6px;background:light-dark(#f6dbe6,#3a1726);overflow:hidden;border:1px solid var(--line)}
+.endo i{display:block;height:100%;background:var(--c);transition:width .3s}
+.mei{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px}
+.steps button{min-width:40px}
+.stepTxt{font-size:16px;margin:10px 0 0}
+.frise{margin:20px 0 26px;overflow-x:auto;padding-bottom:6px}
+.frise ol{list-style:none;padding:0;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(130px,1fr);position:relative}
+.frise ol::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px solid var(--c)}
+.frise li{position:relative;padding:34px 10px 0 0;margin:0;max-width:none}
+.frise li::before{content:"";position:absolute;top:6px;left:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.frise b{display:block;font:650 18px/1.2 Fraunces,Georgia,serif;color:var(--c);margin-bottom:4px;white-space:nowrap}
+.frise span{font-size:14px;line-height:1.4;display:block}
+@media(max-width:760px){.cyc,.mei{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="fiches">
+{{FICHES}}
+</main>
+
+<style>
+.tool{max-width:900px;margin:0 auto;padding:28px max(5vw,16px) 48px}
+.tool h2{font-size:clamp(30px,4vw,44px);margin:0 0 6px}
+.tool .sub{color:var(--soft);margin:0 0 20px}
+.card{border:2px solid var(--berry);border-radius:20px;padding:clamp(20px,4vw,40px);min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--panel)}
+.card .q{font:600 clamp(21px,2.6vw,28px)/1.3 Fraunces,Georgia,serif;margin:0}
+.card .a{font-size:18px;line-height:1.55;margin:0;color:light-dark(#0e5e68,#7fd8e0);font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.bt{font:600 16px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--berry);background:var(--bg);color:var(--ink);cursor:pointer}
+.bt.pri{background:var(--berry);color:#fff}
+.bt.okb{border-color:var(--ok)}.bt.kob{border-color:var(--ko)}
+.bt:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--soft);margin:14px 0 0}
+.stats b{color:var(--ink);font-size:18px}
+.fb{font-size:17px;padding:12px 16px;border-radius:12px;margin:0;border:1.5px solid}
+.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--ko)}
+.timer{font:650 28px Fraunces,Georgia,serif;color:var(--berry)}
+.big{font:650 clamp(56px,10vw,96px)/1 Fraunces,Georgia,serif;color:var(--berry);margin:0}
+.miss{padding-left:20px}
+footer{background:var(--berry);color:#fbe9f1;padding:24px max(5vw,16px);font-size:14px}
+footer div{max-width:1040px;margin:0 auto}
+@media print{.bar,.tools,.prog,.done,.pn,.trous-btn,.lq,.ctl,.widget,.frise{display:none!important}.hero{background:none;color:#000}.view[hidden]{display:block!important}body.revise .rv{filter:none}}
+</style>
+<section class="view tool" id="cartes" hidden>
+<h2>Cartes-mémoire</h2>
+<p class="sub">Lis la question, réponds de tête, retourne la carte. Les cartes « à revoir » reviennent en premier la prochaine fois.</p>
+<div class="card" id="fc"></div>
+<div class="row" id="fcRow"></div>
+<div class="stats" id="fcStats"></div>
+</section>
+<section class="view tool" id="vraifaux" hidden>
+<h2>Vrai ou faux</h2>
+<p class="sub">Les pièges classiques du DS. Réponds, lis l’explication, passe à la suivante.</p>
+<div class="card" id="vf"></div>
+<div class="row" id="vfRow"></div>
+<div class="stats" id="vfStats"></div>
+</section>
+<section class="view tool" id="ds" hidden>
+<h2>DS blanc</h2>
+<p class="sub">10 questions tirées au hasard, chronométrées. Tu te corriges honnêtement ; les erreurs passent dans les cartes « à revoir ».</p>
+<div class="card" id="dsCard"></div>
+<div class="row" id="dsRow"></div>
+<div class="stats" id="dsStats"></div>
+</section>
+
+<style>
+.tabbar{display:none}
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}
+.drawer .dl{width:100%;max-height:80vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.drawer h2{font-size:24px;margin:0 0 10px}
+.drawer .list a{background:var(--panel);color:var(--ink)}
+.drawer .list .n{background:var(--c,var(--berry));color:#fff}
+.drawer .list .tm{color:var(--soft)}
+@media(min-width:1180px){
+ body{padding-left:250px}
+ .bar{backdrop-filter:none;background:var(--bg)}
+ .pills{position:fixed;left:0;top:0;bottom:0;width:250px;flex-direction:column;overflow-y:auto;padding:16px 12px;border-right:1px solid var(--line);background:var(--bg);z-index:30;gap:4px}
+ .pill{width:100%;border-color:transparent;min-height:42px}
+ .pill .lbl{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pill i{margin-left:auto}
+ .pill.on{background:var(--t,var(--panel));box-shadow:none;border-color:var(--c,var(--berry))}
+ .bar-in{justify-content:flex-end}
+ .srch{flex:0 1 340px}
+}
+@media(max-width:700px){
+ .pills{display:none}
+ .bar-in{flex-wrap:nowrap;gap:6px;padding:8px 10px}
+ .srch{flex:1 1 auto;order:0}
+ .tog{padding:0 10px;font-size:13px;white-space:nowrap}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--soft);font:600 12px Inter,sans-serif;text-decoration:none;border-radius:12px;cursor:pointer}
+ .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .tabbar .on{color:var(--berry);background:var(--panel)}
+ .fhead{padding-top:18px;padding-bottom:16px;gap:12px}
+ .ico{width:44px;height:44px}
+ .done{min-height:40px}
+}
+</style>
+<nav class="tabbar" aria-label="Navigation mobile">
+<a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Carte</a>
+<button type="button" id="tabF" data-tab="fiche"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fiches</button>
+<a href="#cartes" data-tab="cartes"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg>Cartes</a>
+<a href="#vraifaux" data-tab="vraifaux"><svg viewBox="0 0 24 24"><path d="M4 12l4 4 8-9"/><path d="M15 15l5 5M20 15l-5 5"/></svg>Vrai/faux</a>
+<a href="#ds" data-tab="ds"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>DS blanc</a>
+</nav>
+<div class="drawer" id="drawer" hidden><div class="dl"><h2>Fiches</h2><nav class="list">{{HOMELIST}}</nav></div></div>
+<footer><div>Résumé construit à partir de mes cours « Reproduction humaine et santé » et « Génétique humaine » · Abdelwadoud Ben Kridis</div></footer>
+
+<script>
+{
+const CARDS={{CARDS}};
+const VF={{VF}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’']/g,"'").trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- router ---------- */
+const views=$$('.view');
+const show=()=>{
+  let id=(location.hash||'#accueil').slice(1);
+  if(!document.getElementById(id)||!document.getElementById(id).classList.contains('view'))id='accueil';
+  views.forEach(v=>v.hidden=v.id!==id);
+  $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===id));
+  const on=$('.pill.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  window.scrollTo(0,0);
+  if(id==='cartes')fcRender();if(id==='vraifaux'&&!vfState.order)vfStart();if(id==='ds'&&!dsState.started)dsIntro();
+  if(id==='f4')drawCycle();if(id==='f1')drawMei();
+};
+window.addEventListener('hashchange',show);
+
+/* ---------- theme ---------- */
+const themeBtn=$('#themeBtn'),TH=['auto','light','dark'],THL={auto:'auto',light:'clair',dark:'sombre'};
+let theme=store.get('svt-theme')||'auto';
+const applyTheme=()=>{if(theme==='auto'){if(document.documentElement.dataset.mine)delete document.documentElement.dataset.theme;delete document.documentElement.dataset.mine}else{document.documentElement.dataset.theme=theme;document.documentElement.dataset.mine='1'}themeBtn.textContent=(innerWidth<700?'':'Thème : ')+THL[theme]};
+themeBtn.addEventListener('click',()=>{theme=TH[(TH.indexOf(theme)+1)%3];store.set('svt-theme',theme);applyTheme()});
+applyTheme();
+/* ---------- progress ---------- */
+const done=new Set((store.get('svt-done')||'').split(',').filter(Boolean));
+const paint=()=>{
+  $$('[data-ok]').forEach(i=>i.classList.toggle('ok',done.has(i.dataset.ok)));
+  $$('.done input').forEach(b=>b.checked=done.has(b.dataset.f));
+  $('#progTxt').textContent=done.size+' / 9 fiches maîtrisées';$('#progBar').style.width=(done.size/9*100)+'%';
+};
+$$('.done input').forEach(b=>b.addEventListener('change',()=>{b.checked?done.add(b.dataset.f):done.delete(b.dataset.f);store.set('svt-done',[...done].join(','));paint()}));
+paint();
+
+/* ---------- revision blur ---------- */
+const revBtn=$('#revBtn');
+const setRev=on=>{document.body.classList.toggle('revise',on);revBtn.setAttribute('aria-pressed',on);$$('.rv.shown').forEach(e=>e.classList.remove('shown'));store.set('svt-rev',on?'1':'0')};
+revBtn.addEventListener('click',()=>setRev(!document.body.classList.contains('revise')));
+setRev(store.get('svt-rev')==='1');
+document.addEventListener('click',e=>{const r=e.target.closest('.rv');if(r&&document.body.classList.contains('revise')&&!e.target.closest('input'))r.classList.toggle('shown')});
+
+/* ---------- map highlight + enlarge ---------- */
+const ADJ={hyt:['hyp','tes','ova','pil'],hyp:['hyt','tes','ova','pil'],tes:['hyp','hyt','spg'],spg:['tes','epi','gmei'],epi:['spg','fec','cond'],ova:['hyp','hyt','ovo','ute','hcg','pil','fiv'],ovo:['ova','fec'],fec:['epi','ovo','oeuf','cond','fiv'],cond:['fec','epi'],oeuf:['fec','seg','gfec'],seg:['oeuf','ute','hcg'],ute:['ova','seg'],hcg:['seg','pla','ova'],pla:['hcg'],pil:['hyt','hyp','ova'],fiv:['fec','ova'],gmei:['gfec','spg'],gfec:['gmei','garb','oeuf'],garb:['gfec','gdpn'],gdpn:['garb']};
+const msvg=$('#sheet svg');
+$$('#sheet a.node').forEach(n=>{
+  const on=()=>{msvg.classList.add('hl');const k=n.dataset.k;$$('#sheet a.node').forEach(m=>m.classList.toggle('on',m===n||(ADJ[k]||[]).includes(m.dataset.k)))};
+  const off=()=>msvg.classList.remove('hl');
+  n.addEventListener('mouseenter',on);n.addEventListener('focus',on);n.addEventListener('mouseleave',off);n.addEventListener('blur',off);
+});
+const sheet=$('#sheet'),bigBtn=$('#bigBtn');
+bigBtn.addEventListener('click',()=>{const b=sheet.classList.toggle('big');bigBtn.textContent=b?'Fermer':'Agrandir'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('big'))bigBtn.click()});
+sheet.addEventListener('click',e=>{if(e.target.closest('a.node')&&sheet.classList.contains('big'))bigBtn.click()});
+
+/* ---------- glossary ---------- */
+const GL={'rétrocontrôle négatif':'Le taux élevé d’une hormone freine la glande qui la commande : le taux se stabilise.','rétrocontrôle positif':'Le taux élevé d’une hormone stimule la glande qui la commande : pic.','capacitation':'Acquisition du pouvoir fécondant dans l’épididyme : mobilité + antigène de reconnaissance.','décapacitation':'Dans l’urètre, un facteur des glandes annexes masque l’antigène ; levée en traversant la glaire.','corps jaune':'Follicule rompu transformé (cellules lutéiniques) qui sécrète E2 + P en phase lutéale.','atrésie':'Dégénérescence des follicules recrutés non dominants, par manque de FSH.','monospermie':'Un seul spermatozoïde pénètre : la réaction corticale bloque les autres.','caryogamie':'Fusion des pronucléi mâle et femelle : l’œuf devient 2n.','pronucléus':'Noyau gonflé du spermatozoïde ou de l’ovocyte, juste avant la caryogamie.','HCG':'Hormone du trophoblaste, voisine de la LH : maintient le corps jaune gestatif.','GnRH':'Neurohormone hypothalamique, pulsatile (≈ 1 pulse / 90 min), qui stimule FSH et LH.','inhibine':'Hormone des cellules de Sertoli : rétrocontrôle négatif sur la FSH seulement.','ABP':'Protéine des cellules de Sertoli qui fixe et concentre la testostérone dans le tube.','glande mixte':'Glande à la fois exocrine (gamètes) et endocrine (hormones).','dentelle utérine':'Endomètre épais (≈ 7 mm), vaisseaux spiralés, glandes sinueuses : prêt pour la nidation.','nidation':'Implantation du blastocyste dans la dentelle utérine, vers le 7e jour.','non-disjonction':'Deux homologues (ou chromatides) ne se séparent pas en méiose : gamète à un chromosome en trop.','sonde':'Séquence d’ADN radioactive, complémentaire du gène recherché.','hétérozygote':'Individu qui porte deux allèles différents d’un gène.','diploïde':'Cellule à chromosomes par paires (2n = 46).','haploïde':'Cellule à un chromosome de chaque paire (n = 23).','amniocentèse':'Prélèvement de liquide amniotique (17e semaine) pour cultiver des cellules fœtales.','granules corticaux':'Vésicules sous la membrane de l’ovocyte ; leurs enzymes détruisent les récepteurs de la zone pellucide.','zone pellucide':'Enveloppe glycoprotéique de l’ovocyte, porteuse des récepteurs aux spermatozoïdes.'};
+const terms=Object.keys(GL).sort((a,b)=>b.length-a.length);
+$$('.fiche').forEach(sec=>{
+  const used=new Set();
+  const walker=document.createTreeWalker(sec.querySelector('.fbody'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.bac,svg,th,h2,h3,.legend,a,.g,.widget,.frise,button')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    for(const t of terms){
+      if(used.has(t))continue;
+      const i=node.nodeValue.indexOf(t);if(i<0)continue;
+      used.add(t);
+      const after=node.splitText(i);after.splitText(t.length);
+      const sp=document.createElement('span');sp.className='g';sp.tabIndex=0;sp.dataset.d=GL[t];sp.textContent=t;
+      after.replaceWith(sp);node=sp.nextSibling;if(!node)break;
+    }
+  });
+});
+
+/* ---------- rédactions à trous ---------- */
+const KW=['rétrocontrôle positif','rétrocontrôle négatif','complexe hypothalamo-hypophysaire','décharge ovulatoire','pic de LH','36 h','follicule mûr','ovocyte II','œstradiol','progestérone','corps jaune','GnRH','LH','FSH','cellules de Leydig','cellules de Sertoli','ABP','inhibine','testostérone','dentelle utérine','vaisseaux spiralés','glandes sinueuses','épididyme','glaire cervicale','zone pellucide','acrosome','réaction corticale','monospermie','2e globule polaire','caryogamie','pronucléi','HCG','11e semaine','placenta','trophoblaste','anti-ovulatoire','anti-nidatoire','hémorragie de privation','hétérozygotes','atrésie','capacités','diploïde'];
+$$('.trous-btn').forEach(btn=>{
+  const bacEl=btn.closest('.bac');const ps=[...bacEl.querySelectorAll('p')];
+  btn.addEventListener('click',()=>{
+    if(bacEl.classList.toggle('holes')){
+      ps.forEach(p=>{p.dataset.o=p.innerHTML;let h=p.innerHTML,c=0;
+        for(const k of KW){if(c>=9)break;const re=new RegExp('(^|[^\\wÀ-ÿ])('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?=[^\\wÀ-ÿ]|$)');
+          if(re.test(h)&&!h.includes('data-a="'+k+'"')){h=h.replace(re,(m,a,b)=>a+'<input data-a="'+esc(b)+'" size="'+Math.max(4,b.length)+'" aria-label="mot manquant">');c++}}
+        p.innerHTML=h;p.classList.remove('rv')});
+      btn.textContent='Texte complet';
+      const chk=document.createElement('button');chk.type='button';chk.className='chk';chk.textContent='Vérifier';btn.after(chk);
+      chk.addEventListener('click',()=>{let ok=0,all=0;bacEl.querySelectorAll('input').forEach(i=>{all++;const g=norm(i.value)===norm(i.dataset.a);i.classList.toggle('ok',g);i.classList.toggle('ko',!g);if(g)ok++;else{i.placeholder=i.dataset.a;if(i.value)i.title='Réponse : '+i.dataset.a}});chk.textContent='Vérifier · '+ok+' / '+all});
+    }else{ps.forEach(p=>{p.innerHTML=p.dataset.o;p.classList.add('rv')});btn.textContent='À trous';const c=bacEl.querySelector('.chk');if(c)c.remove()}
+  });
+});
+
+/* ---------- legend quiz ---------- */
+$$('#f8 .legend').forEach(lg=>{
+  const h=lg.closest('.fl,.two>div')?.querySelector('h3');if(!h)return;
+  const b=document.createElement('button');b.type='button';b.className='lq';b.textContent='Quiz';h.append(b);
+  const sc=document.createElement('span');sc.className='lscore';h.append(sc);
+  let on=false;
+  b.addEventListener('click',()=>{
+    on=!on;
+    lg.querySelectorAll('div').forEach(d=>{const s=d.querySelector('span');
+      if(on){s.hidden=true;const i=document.createElement('input');i.setAttribute('aria-label','Légende '+d.querySelector('b').textContent);i.dataset.a=s.dataset.a;d.append(i)}
+      else{s.hidden=false;d.querySelector('input')?.remove()}});
+    b.textContent=on?'Afficher les noms':'Quiz';sc.textContent='';
+    if(!on)return;
+    b.onclick=null;
+  });
+  lg.addEventListener('keydown',e=>{if(e.key==='Enter'){const ins=[...lg.querySelectorAll('input')];const k=ins.indexOf(e.target);if(ins[k+1])ins[k+1].focus()}});
+  const grade=()=>{let ok=0,all=0;lg.querySelectorAll('input').forEach(i=>{all++;const a=norm(i.value),r=norm(i.dataset.a);const key=r.split(/[ (:,·]/).find(w=>w.length>3)||r;const g=a.length>2&&(r.includes(a)||a.includes(key));i.classList.toggle('ok',g);i.classList.toggle('ko',!g);if(g)ok++;else i.placeholder=i.dataset.a});sc.textContent=ok+' / '+all};
+  const sub=document.createElement('button');sub.type='button';sub.className='lq';sub.textContent='Vérifier';sub.hidden=true;h.append(sub);
+  b.addEventListener('click',()=>{sub.hidden=!lg.querySelector('input')});
+  sub.addEventListener('click',grade);
+});
+
+/* ---------- cycle slider (fiche 4) ---------- */
+const lerp=(pts,d)=>{for(let i=0;i<pts.length-1;i++){const[a,va]=pts[i],[b,vb]=pts[i+1];if(d>=a&&d<=b)return va+(vb-va)*(d-a)/(b-a)}return pts[pts.length-1][1]};
+const LH=[[1,5],[5,5],[9,5.5],[11,7],[12.5,14],[13.5,25],[14.5,12],[16,6],[21,4.5],[26,4],[28,5]],FSH=[[1,6],[3,8],[5,7.5],[7,5.5],[10,5.5],[12.5,8],[13.5,11],[14.5,6.5],[18,4],[24,3.5],[26.5,5],[28,7]],E2=[[1,30],[5,40],[8,60],[10,120],[12,230],[12.7,250],[13.6,160],[14.5,60],[16,80],[19,135],[21,150],[24,120],[27,40],[28,30]],P=[[1,.3],[13,.3],[14.5,1],[17,7],[21,15],[24,11],[27,1.5],[28,.3]];
+const endo=d=>d<=5?7-6*(d-1)/4:d<=14?1+2*(d-5)/9:d<=21?3+4*(d-14)/7:7;
+const cyc=$('#w-cycle');let day=+(store.get('svt-day')||14),playT=null;
+if(cyc){cyc.innerHTML=`<h3>Le cycle en direct</h3><p class="wsub">Fais glisser le jour : ovaire, hormones, rétrocontrôle et utérus changent ensemble.</p>
+<div class="ctl"><span class="day" id="cDay">J14</span><input type="range" id="cR" min="1" max="28" step="1" aria-label="Jour du cycle"><button type="button" id="cPlay">Lecture</button><button type="button" data-j="3">Règles</button><button type="button" data-j="13">Pic de LH</button><button type="button" data-j="21">Corps jaune</button></div>
+<div class="cyc"><div class="fig" id="cFig"><svg></svg></div><dl class="facts" id="cFacts"></dl></div>
+<div class="mini"><span class="small">Endomètre</span><div class="endo"><i id="cEndo"></i></div></div>`;
+  const r=$('#cR');r.value=day;
+  r.addEventListener('input',()=>{day=+r.value;store.set('svt-day',day);drawCycle()});
+  cyc.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{day=+b.dataset.j;r.value=day;drawCycle()}));
+  $('#cPlay').addEventListener('click',e=>{if(playT){clearInterval(playT);playT=null;e.target.textContent='Lecture';return}e.target.textContent='Pause';playT=setInterval(()=>{day=day%28+1;r.value=day;drawCycle()},450)});
+  new ResizeObserver(()=>drawCycle()).observe($('#cFig'));
+}
+function drawCycle(){
+  const f=$('#cFig');if(!f||!f.clientWidth)return;const s=f.querySelector('svg');const W=f.clientWidth,H=f.clientHeight;
+  const L=46,Rr=W<520?54:84,T=18,Bm=34,ph=(H-T-Bm-40)/2;
+  const X=d=>L+(d-1)/27*(W-L-Rr);
+  const line=(pts,mx,y0,col,dash)=>{let p='';for(let d=1;d<=28;d+=.25)p+=(p?'L':'M')+X(d).toFixed(1)+','+(y0+ph-lerp(pts,d)/mx*ph).toFixed(1);return `<path d="${p}" fill="none" stroke="${col}" stroke-width="${dash?2:2.6}" ${dash?'stroke-dasharray="6 4"':''}/>`};
+  const y1=T,y2=T+ph+40;
+  let o=`<text x="${L}" y="${y1-4}" font-size="12" fill="#5d5058">Hypophyse</text><text x="${L}" y="${y2-4}" font-size="12" fill="#5d5058">Ovaire</text>`;
+  o+=`<line x1="${L}" y1="${y1+ph}" x2="${W-Rr}" y2="${y1+ph}" stroke="#ccc"/><line x1="${L}" y1="${y2+ph}" x2="${W-Rr}" y2="${y2+ph}" stroke="#ccc"/>`;
+  o+=line(LH,27,y1,'#2c5d8f')+line(FSH,27,y1,'#2c5d8f',1)+line(E2,260,y2,'#b0662a')+line(P,16,y2,'#b0662a',1);
+  o+=`<text x="${W-Rr+6}" y="${y1+ph-lerp(LH,28)/27*ph-4}" font-size="12" fill="#2c5d8f" font-weight="700">LH</text><text x="${W-Rr+6}" y="${y1+ph-lerp(FSH,28)/27*ph+12}" font-size="12" fill="#2c5d8f">FSH</text><text x="${W-Rr+6}" y="${y2+ph-lerp(E2,28)/260*ph-6}" font-size="12" fill="#b0662a" font-weight="700">E2</text><text x="${W-Rr+6}" y="${y2+ph-lerp(P,28)/16*ph+12}" font-size="12" fill="#b0662a">P</text>`;
+  [1,7,14,21,28].forEach(d=>o+=`<text x="${X(d)}" y="${H-12}" font-size="12" text-anchor="middle" fill="#5d5058">J${d}</text>`);
+  o+=`<line x1="${X(day)}" y1="${T-6}" x2="${X(day)}" y2="${H-28}" stroke="#141014" stroke-width="1.5"/><circle cx="${X(day)}" cy="${y1+ph-lerp(LH,day)/27*ph}" r="5" fill="#2c5d8f"/><circle cx="${X(day)}" cy="${y2+ph-lerp(E2,day)/260*ph}" r="5" fill="#b0662a"/><circle cx="${X(day)}" cy="${y2+ph-lerp(P,day)/16*ph}" r="4" fill="#fff" stroke="#b0662a" stroke-width="2"/>`;
+  s.innerHTML=o;
+  const d=day;
+  const phase=d<=5?'Menstruelle (début de la phase folliculaire)':d<14?'Folliculaire':d===14?'Ovulation':'Lutéale';
+  const ova=d<=5?'≈ 10 follicules tertiaires recrutés':d<=11?'Un follicule dominant grossit ; les autres s’atrésient':d<=13?'Follicule mûr de De Graaf ; la DR s’achève → ovocyte II':d===14?'Rupture du follicule : expulsion de l’ovocyte II':d<=26?'Corps jaune'+(d>=20&&d<=22?' (maximal)':''):'Le corps jaune régresse';
+  const rc=d<=5?['Levée du RC : FSH ↑','#2c5d8f']:d<=11?['RC (−) : FSH ↓','#b0662a']:d<=13?['RC (+) : pic de LH','#c73a24']:d===14?['Pic de LH → ovulation','#c73a24']:d<=26?['RC (−) E2 + P ; P bloque le RC (+)','#b0662a']:['Levée du RC : FSH ↑','#2c5d8f'];
+  const ute=d<=5?'Règles : destruction des 2/3, couche basale conservée':d<=14?'Régénération, glandes en tubes droites':d<=26?'Dentelle utérine, silence utérin':'Nécrose → règles à J1';
+  $('#cDay').textContent='J'+d;
+  $('#cFacts').innerHTML=[['Phase',phase],['Ovaire',ova],['Hormones','E2 ≈ '+Math.round(lerp(E2,d))+' pg·mL⁻¹ · P ≈ '+lerp(P,d).toFixed(1)+' ng·mL⁻¹ · LH ≈ '+Math.round(lerp(LH,d))+' ng·mL⁻¹'],['Rétrocontrôle',`<span class="rc" style="color:${rc[1]};border-color:${rc[1]}">${rc[0]}</span>`],['Utérus',ute+' · ≈ '+endo(d).toFixed(1)+' mm'],['Glaire',d>=11&&d<=15?'Filante, perméable':'Dense, imperméable'],['Température',d<=14?'< 37 °C':'> 37 °C (effet de P)']].map(([a,b])=>`<div><dt>${a}</dt><dd style="margin:0">${b}</dd></div>`).join('');
+  $('#cEndo').style.width=(endo(d)/7*100)+'%';
+}
+
+/* ---------- meiosis (fiche 1) ---------- */
+const MEI={m:[['Spermatogonie','2n = 46 chromosomes simples','2q',1,'s2'],['Spermatocyte I','Réplication : 2n = 46 chromosomes doubles','4q',1,'d2'],['Spermatocytes II','DR : les homologues se séparent → n = 23 doubles','2q',2,'d1'],['Spermatides','DE : les chromatides se séparent → n = 23 simples','q',4,'s1'],['Spermatozoïdes','Différenciation, sans division : acrosome, flagelle','q',4,'z']],
+ f:[['Ovogonie','2n = 46 simples (vie fœtale)','2q',1,'s2'],['Ovocyte I','Réplication puis blocage en prophase I jusqu’à la puberté','4q',1,'d2'],['Ovocyte II + 1er GP','Pic de LH : DR achevée avant l’ovulation ; blocage en métaphase II','2q',2,'d1g'],['Ovotide + 2e GP','DE achevée seulement à la fécondation','q',2,'s1g']]};
+let meiSex='m',meiStep=0;
+const mw=$('#w-meiose');
+if(mw){mw.innerHTML=`<h3>La méiose pas à pas</h3><p class="wsub">Deux paires d’homologues suffisent pour voir le principe (bleu : paternel, rouge : maternel).</p>
+<div class="ctl"><button type="button" id="mM" aria-pressed="true">Lignée mâle</button><button type="button" id="mF" aria-pressed="false">Lignée femelle</button></div>
+<div class="steps ctl" id="mSteps"></div><div class="mei"><div class="fig" id="mFig" style="min-height:260px"><svg></svg></div><div><dl class="facts" id="mFacts"></dl><p class="stepTxt" id="mTxt"></p></div></div>`;
+  const setSex=s=>{meiSex=s;meiStep=0;$('#mM').setAttribute('aria-pressed',s==='m');$('#mF').setAttribute('aria-pressed',s==='f');drawMei()};
+  $('#mM').addEventListener('click',()=>setSex('m'));$('#mF').addEventListener('click',()=>setSex('f'));
+  new ResizeObserver(()=>drawMei()).observe($('#mFig'));
+}
+function chromo(x,y,h,col,dbl){const c=`stroke="${col}" stroke-width="5" stroke-linecap="round"`;return dbl?`<line x1="${x-4}" y1="${y-h/2}" x2="${x-4}" y2="${y+h/2}" ${c}/><line x1="${x+4}" y1="${y-h/2}" x2="${x+4}" y2="${y+h/2}" ${c}/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/>`:`<line x1="${x}" y1="${y-h/2}" x2="${x}" y2="${y+h/2}" ${c}/>`}
+function drawMei(){
+  const f=$('#mFig');if(!f||!f.clientWidth)return;const W=f.clientWidth,H=f.clientHeight;const steps=MEI[meiSex];const st=steps[meiStep];
+  $('#mSteps').innerHTML=steps.map((s,i)=>`<button type="button" data-i="${i}" class="${i===meiStep?'pri':''}">${i+1}. ${s[0]}</button>`).join('')+`<button type="button" id="mNext">Étape suivante →</button>`;
+  $$('#mSteps [data-i]').forEach(b=>b.addEventListener('click',()=>{meiStep=+b.dataset.i;drawMei()}));
+  $('#mNext').addEventListener('click',()=>{meiStep=(meiStep+1)%steps.length;drawMei()});
+  const kind=st[4],n=st[3];const B='#2c5d8f',Rd='#c73a24';
+  let o='';const cw=Math.min(150,(W-20)/Math.max(n,2));const big=kind.endsWith('g');
+  const cells=big?[{x:W*.38,r:Math.min(86,H*.36)},{x:W*.78,r:24}]:Array.from({length:n},(_,i)=>({x:W/2+(i-(n-1)/2)*(cw+10),r:Math.min(cw/2,70)}));
+  cells.forEach((c,i)=>{const cy=H/2-14;
+    if(kind==='z'){o+=`<ellipse cx="${c.x}" cy="${cy}" rx="16" ry="11" fill="#fff" stroke="#141014" stroke-width="2"/><path d="M${c.x+16},${cy} q14,-10 26,0 t26,0" fill="none" stroke="#141014" stroke-width="2"/>`;o+=chromo(c.x-4,cy,10,i%2?Rd:B,0)+chromo(c.x+5,cy,6,i<2?B:Rd,0);return}
+    o+=`<circle cx="${c.x}" cy="${cy}" r="${c.r}" fill="#fff" stroke="#141014" stroke-width="2"/>`;
+    const dbl=kind[0]==='d';const s=c.r/70;
+    if(kind.startsWith('s2')||kind.startsWith('d2')){o+=chromo(c.x-26*s,cy,40*s,B,dbl)+chromo(c.x-10*s,cy,40*s,Rd,dbl)+chromo(c.x+10*s,cy,24*s,B,dbl)+chromo(c.x+26*s,cy,24*s,Rd,dbl)}
+    else{const a=i%2===0;o+=chromo(c.x-10*s,cy,40*s,a?B:Rd,dbl)+chromo(c.x+12*s,cy,24*s,a?Rd:B,dbl)}
+    if(big&&i===1)o+=`<text x="${c.x}" y="${cy+c.r+16}" font-size="12" text-anchor="middle" fill="#5d5058">globule polaire</text>`;
+  });
+  o+=`<text x="${W/2}" y="${H-12}" font-size="14" text-anchor="middle" fill="#141014" font-weight="600">${esc(st[0])}</text>`;
+  f.querySelector('svg').innerHTML=o;
+  $('#mFacts').innerHTML=[['Cellule',st[0]],['Chromosomes',st[1].split(':').pop().trim()],['Q d’ADN',st[2]]].map(([a,b])=>`<div><dt>${a}</dt><dd style="margin:0"><b>${esc(b)}</b></dd></div>`).join('');
+  $('#mTxt').textContent=st[1];
+}
+
+/* ---------- fertilisation (fiche 5) ---------- */
+const FS=[['Rencontre','L’ovocyte II descend la trompe ; les spermatozoïdes remontent et se prennent dans la corona radiata.'],['Reconnaissance','L’antigène du spermatozoïde (acquis à la capacitation) se fixe sur les récepteurs de la zone pellucide.'],['Réaction acrosomique','Les enzymes de l’acrosome perforent la zone pellucide.'],['Fusion','Les membranes fusionnent : noyau et centriole du spermatozoïde entrent dans l’ovocyte.'],['Réaction corticale','Les granules corticaux libèrent leurs enzymes : récepteurs détruits, les autres spermatozoïdes restent dehors (monospermie).'],['Fin de la méiose','L’ovocyte se réveille, achève la DE et expulse le 2e globule polaire.'],['Pronucléi','Pronucléus mâle et femelle (n chacun) ; réplication de l’ADN ; rapprochement.'],['Caryogamie','Les pronucléi fusionnent : œuf 2n = 46, prêt pour la 1re mitose.']];
+let fStep=0;const fw=$('#w-fec');
+if(fw){fw.innerHTML=`<h3>La fécondation en 8 images</h3><p class="wsub">Avance étape par étape et dis à voix haute ce qui se passe avant de lire.</p><div class="steps ctl" id="fSteps"></div><div class="mei"><div class="fig" style="min-height:300px"><svg viewBox="0 0 460 300" id="fSvg" style="position:static;width:100%;height:auto"></svg></div><div><p class="stepTxt" id="fTxt"></p></div></div>`;drawFec()}
+function drawFec(){
+  $('#fSteps').innerHTML=FS.map((s,i)=>`<button type="button" data-i="${i}" class="${i===fStep?'pri':''}">${i+1}. ${s[0]}</button>`).join('')+`<button type="button" id="fNext">Suivante →</button>`;
+  $$('#fSteps [data-i]').forEach(b=>b.addEventListener('click',()=>{fStep=+b.dataset.i;drawFec()}));
+  $('#fNext').addEventListener('click',()=>{fStep=(fStep+1)%FS.length;drawFec()});
+  const k=fStep,cx=250,cy=160;let o='';
+  if(k<=2)for(let a=0;a<360;a+=20){const r=112,x=cx+r*Math.cos(a*Math.PI/180),y=cy+r*Math.sin(a*Math.PI/180);o+=`<circle cx="${x}" cy="${y}" r="7" fill="#f3e2ea" stroke="#b0386b"/>`}
+  o+=`<circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="#b0386b" stroke-width="12" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="78" fill="#fff6f9" stroke="#b0386b" stroke-width="2"/>`;
+  for(let a=0;a<360;a+=24){const r=k>=4?84:70,x=cx+r*Math.cos(a*Math.PI/180),y=cy+r*Math.sin(a*Math.PI/180);o+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#d0532c"/>`}
+  o+=`<circle cx="${cx+40}" cy="${cy-98}" r="9" fill="#fff" stroke="#141014"/><text x="${cx+56}" y="${cy-104}" font-size="11" fill="#5d5058">1er GP</text>`;
+  if(k<=5)o+=`<line x1="${cx-14}" y1="${cy-40}" x2="${cx+14}" y2="${cy-40}" stroke="#b0386b" stroke-width="6" stroke-linecap="round"/><text x="${cx}" y="${cy-52}" font-size="11" text-anchor="middle" fill="#5d5058">métaphase II</text>`;
+  if(k>=5)o+=`<circle cx="${cx+18}" cy="${cy-100}" r="7" fill="#fff" stroke="#141014"/><text x="${cx-30}" y="${cy-112}" font-size="11" fill="#5d5058">2e GP</text>`;
+  const sp=(x,y,rot,acr)=>`<g transform="translate(${x},${y}) rotate(${rot})"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#fff" stroke="#1b7a8c" stroke-width="2"/>${acr?'':'<path d="M-12,-6 q-6,6 0,12" fill="#1b7a8c" opacity=".5"/>'}<path d="M12,0 q12,-8 24,0 t24,0 t24,0" fill="none" stroke="#1b7a8c" stroke-width="2"/></g>`;
+  const pos=[[60,70,30,0],[150,96,32,0],[166,112,32,1],[200,140,32,1]];
+  if(k<=3)o+=sp(...pos[k]);
+  if(k===2)o+=`<g stroke="#d0532c" stroke-width="2"><line x1="160" y1="106" x2="150" y2="98"/><line x1="158" y1="114" x2="146" y2="116"/><line x1="166" y1="102" x2="162" y2="90"/></g>`;
+  if(k>=4)o+=sp(60,250,-30,0)+`<text x="40" y="290" font-size="12" fill="#c73a24" font-weight="700">bloqué</text>`;
+  if(k===6||k===4||k===5){if(k>=5)o+=`<circle cx="${cx-26}" cy="${cy+6}" r="${k===6?18:12}" fill="#e3f2f4" stroke="#1b7a8c" stroke-width="2"/>`}
+  if(k===6)o+=`<circle cx="${cx+26}" cy="${cy-4}" r="18" fill="#fbe4ee" stroke="#b0386b" stroke-width="2"/><text x="${cx-26}" y="${cy+42}" font-size="11" text-anchor="middle" fill="#5d5058">♂ n</text><text x="${cx+26}" y="${cy+32}" font-size="11" text-anchor="middle" fill="#5d5058">♀ n</text>`;
+  if(k===7)o+=`<circle cx="${cx}" cy="${cy}" r="26" fill="#f1e9fb" stroke="#7a4fb0" stroke-width="2.5"/><text x="${cx}" y="${cy+5}" font-size="14" text-anchor="middle" fill="#7a4fb0" font-weight="700">2n</text>`;
+  o+=`<text x="20" y="24" font-size="15" font-weight="700" fill="#141014">${k+1}. ${esc(FS[k][0])}</text>`;
+  $('#fSvg').innerHTML=o;$('#fTxt').textContent=FS[k][1];
+}
+
+/* ---------- frises ---------- */
+const FR={ovo:[['7e mois fœtal','≈ 7 millions d’ovocytes I, bloqués en prophase I'],['Naissance','≈ 1 million'],['Puberté','≈ 40 000 ; début des cycles'],['Chaque cycle','Pic de LH → DR finie → ovocyte II bloqué en métaphase II'],['Fécondation','Fin de la DE → 2e globule polaire'],['Ménopause ≈ 50 ans','Stock épuisé (≈ 400 ovulations)']],
+gro:[['12–24 h','Fécondation dans la trompe'],['36 h → 60 h','2, 4, puis 8 cellules'],['J4','Morula ≈ 64 cellules'],['J5','Blastocyste'],['J7','Nidation ; HCG → corps jaune gestatif'],['11e semaine','Le placenta sécrète E2 + P']],
+dpn:[['8–10 sem.','Villosités choriales (le plus tôt)'],['11e sem.','Relais placentaire'],['17 sem.','Amniocentèse (résultat 3 sem. après)'],['18–20 sem.','Sang fœtal']]};
+$$('.frise').forEach(f=>{f.innerHTML='<ol>'+FR[f.dataset.frise].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')+'</ol>'});
+
+/* ---------- search ---------- */
+const q=$('#q'),res=$('#res');
+const idx=[];$$('.fiche').forEach(sec=>{const t=sec.querySelector('h2').textContent;sec.querySelectorAll('.fbody p, .fbody li, .fbody tr, .fbody h3, .legend div').forEach(el=>{const tx=el.cells?[...el.cells].map(c=>c.textContent).join(' · '):el.textContent;idx.push({sec:sec.id,t,el,txt:tx,n:norm(tx)})})});
+q.addEventListener('input',()=>{
+  const v=norm(q.value);if(v.length<2){res.hidden=true;return}
+  const hits=idx.filter(x=>x.n.includes(v)).slice(0,14);
+  res.innerHTML=hits.length?hits.map((h,i)=>{const p=h.n.indexOf(v),a=Math.max(0,p-40);const sn=h.txt.slice(a,p+v.length+60);return `<button type="button" data-i="${idx.indexOf(h)}"><b>${esc(h.t)}</b><br>${a?'…':''}${esc(sn.slice(0,p-a))}<mark>${esc(sn.slice(p-a,p-a+v.length))}</mark>${esc(sn.slice(p-a+v.length))}…</button>`}).join(''):'<button type="button" disabled>Aucun résultat</button>';
+  res.hidden=false;
+});
+res.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const h=idx[+b.dataset.i];res.hidden=true;location.hash=h.sec;setTimeout(()=>{h.el.scrollIntoView({block:'center'});h.el.classList.remove('flash');void h.el.offsetWidth;h.el.classList.add('flash')},60)});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.hidden=true});
+
+/* ---------- flashcards ---------- */
+let revoir=new Set((store.get('svt-revoir')||'').split(',').filter(Boolean).map(Number));
+const saveRev=()=>store.set('svt-revoir',[...revoir].join(','));
+let fcOrder=null,fcI=0,fcFlip=false,fcKnown=0;
+function fcRender(){
+  if(!fcOrder){const r=[...revoir].filter(i=>CARDS[i]),o=shuffle(CARDS.map((_,i)=>i).filter(i=>!revoir.has(i)));fcOrder=shuffle(r).concat(o);fcI=0;fcKnown=0}
+  const done_=fcI>=fcOrder.length;
+  if(done_){$('#fc').innerHTML=`<p class="q">Paquet terminé.</p><p class="a">${fcKnown} sues sur ${fcOrder.length} · ${revoir.size} à revoir.</p>`;$('#fcRow').innerHTML='<button class="bt pri" type="button" id="fcAgain">Recommencer</button>';$('#fcAgain').onclick=()=>{fcOrder=null;fcRender()};}
+  else{const c=CARDS[fcOrder[fcI]];
+    $('#fc').innerHTML=`<p class="q">${esc(c.q)}</p>${fcFlip?`<p class="a">${esc(c.a)}</p>`:''}`;
+    $('#fcRow').innerHTML=fcFlip?'<button class="bt okb" type="button" id="fcY">Je savais</button><button class="bt kob" type="button" id="fcN">À revoir</button>':'<button class="bt pri" type="button" id="fcF">Retourner</button>';
+    if(fcFlip){$('#fcY').onclick=()=>{revoir.delete(fcOrder[fcI]);fcKnown++;next()};$('#fcN').onclick=()=>{revoir.add(fcOrder[fcI]);next()}}else $('#fcF').onclick=()=>{fcFlip=true;fcRender()};
+  }
+  $('#fcStats').innerHTML=`<span><b>${Math.min(fcI+1,fcOrder.length)}</b> / ${fcOrder.length}</span><span><b>${revoir.size}</b> à revoir</span><span>Espace : retourner · ← à revoir · → je savais</span>`;
+  function next(){saveRev();fcI++;fcFlip=false;fcRender()}
+}
+document.addEventListener('keydown',e=>{if($('#cartes').hidden||e.target.closest('input'))return;if(e.key===' '){e.preventDefault();($('#fcF')||{}).click?.()}if(e.key==='ArrowRight')($('#fcY')||{}).click?.();if(e.key==='ArrowLeft')($('#fcN')||{}).click?.()});
+
+/* ---------- vrai / faux ---------- */
+const vfState={};
+function vfStart(){vfState.order=shuffle(VF.map((_,i)=>i));vfState.i=0;vfState.ok=0;vfState.ans=null;vfRender()}
+function vfRender(){
+  const s=vfState;if(s.i>=s.order.length){$('#vf').innerHTML=`<p class="big">${s.ok} / ${s.order.length}</p><p class="a">bonnes réponses</p>`;$('#vfRow').innerHTML='<button class="bt pri" type="button" id="vfA">Rejouer</button>';$('#vfA').onclick=vfStart;$('#vfStats').innerHTML='';return}
+  const c=VF[s.order[s.i]];
+  $('#vf').innerHTML=`<p class="q">${esc(c.s)}</p>`+(s.ans===null?'':`<p class="fb ${s.ans===c.v?'good':'bad'}">${s.ans===c.v?'Bien vu. ':'Raté. '}${esc(c.e)}</p>`);
+  $('#vfRow').innerHTML=s.ans===null?'<button class="bt okb" type="button" data-v="1">Vrai</button><button class="bt kob" type="button" data-v="0">Faux</button>':'<button class="bt pri" type="button" id="vfN">Suivante</button>';
+  if(s.ans===null)$$('#vfRow [data-v]').forEach(b=>b.onclick=()=>{s.ans=+b.dataset.v;if(s.ans===c.v)s.ok++;vfRender()});else $('#vfN').onclick=()=>{s.i++;s.ans=null;vfRender()};
+  $('#vfStats').innerHTML=`<span><b>${s.i+1}</b> / ${s.order.length}</span><span><b>${s.ok}</b> justes</span>`;
+}
+
+/* ---------- DS blanc ---------- */
+const dsState={};let dsT=null;
+function dsIntro(){clearInterval(dsT);dsState.started=false;$('#dsCard').innerHTML='<p class="q">Prêt ? 10 questions, chrono lancé dès le départ.</p><p class="a">Conseil : réponds par écrit sur une feuille, comme au DS.</p>';$('#dsRow').innerHTML='<button class="bt pri" type="button" id="dsGo">Commencer</button>';$('#dsGo').onclick=dsStart;$('#dsStats').innerHTML=''}
+function dsStart(){Object.assign(dsState,{started:true,qs:shuffle(CARDS.map((_,i)=>i)).slice(0,10),i:0,ok:0,miss:[],flip:false,t0:Date.now()});clearInterval(dsT);dsT=setInterval(dsTick,1000);dsRender()}
+function dsTick(){const s=Math.floor((Date.now()-dsState.t0)/1000);const el=$('#dsTimer');if(el)el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function dsRender(){
+  const s=dsState;
+  if(s.i>=10){clearInterval(dsT);const sec=Math.floor((Date.now()-s.t0)/1000);s.miss.forEach(i=>revoir.add(i));saveRev();
+    $('#dsCard').innerHTML=`<p class="big">${s.ok*2} / 20</p><p class="a">en ${Math.floor(sec/60)} min ${sec%60} s</p>`+(s.miss.length?`<p>Ajoutées aux cartes « à revoir » :</p><ul class="miss">${s.miss.map(i=>`<li>${esc(CARDS[i].q)}</li>`).join('')}</ul>`:'<p>Aucune erreur.</p>');
+    $('#dsRow').innerHTML='<button class="bt pri" type="button" id="dsAg">Nouveau DS</button><a class="bt" style="display:inline-flex;align-items:center;text-decoration:none" href="#cartes">Revoir mes erreurs</a>';$('#dsAg').onclick=dsStart;$('#dsStats').innerHTML='';return}
+  const c=CARDS[s.qs[s.i]];
+  $('#dsCard').innerHTML=`<p class="q">${esc(c.q)}</p>`+(s.flip?`<p class="a">${esc(c.a)}</p>`:'');
+  $('#dsRow').innerHTML=s.flip?'<button class="bt okb" type="button" id="dsY">J’avais juste</button><button class="bt kob" type="button" id="dsN">J’avais faux</button>':'<button class="bt pri" type="button" id="dsF">Voir la réponse</button>';
+  if(s.flip){$('#dsY').onclick=()=>{s.ok++;s.i++;s.flip=false;dsRender()};$('#dsN').onclick=()=>{s.miss.push(s.qs[s.i]);s.i++;s.flip=false;dsRender()}}else $('#dsF').onclick=()=>{s.flip=true;dsRender()};
+  $('#dsStats').innerHTML=`<span><b>${s.i+1}</b> / 10</span><span><b>${s.ok*2}</b> points</span><span class="timer" id="dsTimer">00:00</span>`;dsTick();
+}
+
+
+/* ---------- phone: tabs, drawer, swipe ---------- */
+const drawer=$('#drawer');
+$('#tabF').addEventListener('click',()=>{drawer.hidden=false});
+drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('a'))drawer.hidden=true});
+const tabs=()=>{const id=(location.hash||'#accueil').slice(1);$$('.tabbar [data-tab]').forEach(t=>t.classList.toggle('on',t.dataset.tab===id||(t.dataset.tab==='fiche'&&/^f\d$/.test(id))))};
+window.addEventListener('hashchange',tabs);tabs();
+let tx=0,ty=0;
+$$('.fiche').forEach(sec=>{
+  sec.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  sec.addEventListener('touchend',e=>{if(e.target.closest('.widget,.tw,.frise,input,.mapscroll'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>80&&Math.abs(dy)<50){const n=+sec.id.slice(1)+(dx<0?1:-1);if(n>=1&&n<=9)location.hash='f'+n}},{passive:true});
+});
+show();
+}
+</script>
+</body>
+</html>

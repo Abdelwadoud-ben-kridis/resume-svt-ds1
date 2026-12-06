@@ -1,0 +1,958 @@
+{
+ "fiches": [
+  {
+   "n": 1,
+   "title": "La méiose : le point de départ",
+   "minutes": 10,
+   "icon": "<path d=\"M20 12c8 10 16 30 24 40M44 12c-8 10-16 30-24 40\"/><circle cx=\"32\" cy=\"32\" r=\"3\"/>",
+   "old_theme": "fond"
+  },
+  {
+   "n": 2,
+   "title": "Une même commande chez l’homme et la femme",
+   "minutes": 20,
+   "icon": "<rect x=\"18\" y=\"6\" width=\"28\" height=\"12\" rx=\"4\"/><rect x=\"18\" y=\"26\" width=\"28\" height=\"12\" rx=\"4\"/><path d=\"M32 18v8M24 38l-10 12M40 38l10 12\"/><rect x=\"4\" y=\"50\" width=\"20\" height=\"10\" rx=\"3\"/><rect x=\"40\" y=\"50\" width=\"20\" height=\"10\" rx=\"3\"/>",
+   "old_theme": "male"
+  },
+  {
+   "n": 3,
+   "title": "Les gonades fabriquent les gamètes",
+   "minutes": 20,
+   "icon": "<ellipse cx=\"18\" cy=\"32\" rx=\"9\" ry=\"7\"/><path d=\"M27 32c6 0 6-6 12-6s6 6 12 6 6-6 10-6\"/>",
+   "old_theme": "fem"
+  },
+  {
+   "n": 4,
+   "title": "Le cycle : un seul calendrier",
+   "minutes": 25,
+   "icon": "<circle cx=\"32\" cy=\"32\" r=\"22\"/><path d=\"M32 10v6M32 48v6M10 32h6M48 32h6\"/><circle cx=\"32\" cy=\"32\" r=\"6\"/>",
+   "old_theme": "fem"
+  },
+  {
+   "n": 5,
+   "title": "La fécondation : tout se rejoint",
+   "minutes": 20,
+   "icon": "<circle cx=\"38\" cy=\"36\" r=\"18\"/><circle cx=\"38\" cy=\"36\" r=\"13\"/><ellipse cx=\"12\" cy=\"14\" rx=\"5\" ry=\"4\"/><path d=\"M16 17l8 7\"/>",
+   "old_theme": "fec"
+  },
+  {
+   "n": 6,
+   "title": "Après la fécondation : grossesse, pilule, PMA",
+   "minutes": 15,
+   "icon": "<path d=\"M14 54c0-16 8-26 18-26s18 10 18 26\"/><circle cx=\"32\" cy=\"18\" r=\"8\"/><path d=\"M24 40c4 4 12 4 16 0\"/>",
+   "old_theme": "gro"
+  },
+  {
+   "n": 7,
+   "title": "Génétique : méiose et fécondation vues par les allèles",
+   "minutes": 40,
+   "icon": "<path d=\"M20 6c0 13 24 13 24 26s-24 13-24 26M44 6c0 13-24 13-24 26s24 13 24 26M22 14h20M22 50h20M26 32h12\"/>",
+   "old_theme": "gen"
+  },
+  {
+   "n": 8,
+   "title": "Légendes à connaître",
+   "minutes": 10,
+   "icon": "<path d=\"M8 12h30l18 20-18 20H8z\"/><circle cx=\"20\" cy=\"32\" r=\"4\"/>",
+   "old_theme": "rev"
+  },
+  {
+   "n": 9,
+   "title": "Pièges et chiffres",
+   "minutes": 10,
+   "icon": "<path d=\"M32 8l26 46H6z\"/><path d=\"M32 26v14M32 46v2\"/>",
+   "old_theme": "rev"
+  }
+ ],
+ "cards": [
+  {
+   "q": "Combien de chromosomes et de chromatides a un spermatocyte II ? Une spermatide ?",
+   "a": "23 doubles, 46 chromatides ; 23 simples, 23 chromatides."
+  },
+  {
+   "q": "Où a lieu la réduction du nombre de chromosomes ?",
+   "a": "À la division réductionnelle (DR) de la méiose."
+  },
+  {
+   "q": "Quelle hormone, sécrétée par quelles cellules, freine la seule FSH chez l’homme ?",
+   "a": "L’inhibine, cellules de Sertoli."
+  },
+  {
+   "q": "Pourquoi la FSH seule ne rétablit-elle pas la spermatogenèse ?",
+   "a": "Sans LH, pas de testostérone : l’ABP n’a rien à concentrer."
+  },
+  {
+   "q": "À quel stade est bloquée la méiose dans un follicule primordial ? Dans l’ovocyte expulsé ?",
+   "a": "Prophase I ; métaphase II."
+  },
+  {
+   "q": "Quand est émis le 1er globule polaire ? Le 2e ?",
+   "a": "Quelques heures avant l’ovulation ; pendant la fécondation."
+  },
+  {
+   "q": "Cycle de 32 jours : jour de l’ovulation ?",
+   "a": "J18 (32 − 14)."
+  },
+  {
+   "q": "Quel type de rétrocontrôle entre J12 et J14 ? Exercé par quoi ?",
+   "a": "RC (+) d’un taux élevé d’œstradiol (follicule mûr)."
+  },
+  {
+   "q": "Pourquoi pas de 2e ovulation en phase lutéale ?",
+   "a": "La progestérone bloque le RC (+) de l’œstradiol."
+  },
+  {
+   "q": "Qu’est-ce qui déclenche les règles ?",
+   "a": "La chute de E2 et de P due à la régression du corps jaune."
+  },
+  {
+   "q": "Où se fait la capacitation ? La décapacitation ?",
+   "a": "Épididyme ; urètre (levée en traversant la glaire)."
+  },
+  {
+   "q": "Quelles enzymes assurent la monospermie ?",
+   "a": "Celles des granules corticaux (réaction corticale)."
+  },
+  {
+   "q": "Ordre : caryogamie, réaction acrosomique, 2e globule polaire, reconnaissance.",
+   "a": "Reconnaissance → réaction acrosomique → 2e globule polaire → caryogamie."
+  },
+  {
+   "q": "Qui détermine le sexe de l’enfant et pourquoi ?",
+   "a": "Le spermatozoïde : il apporte X ou Y ; l’ovocyte apporte toujours X."
+  },
+  {
+   "q": "Ovariectomie à la 13e semaine de grossesse : conséquence ?",
+   "a": "Aucune : le placenta sécrète E2 + P depuis la 11e semaine."
+  },
+  {
+   "q": "Les 5 étapes de l’analyse de l’ADN ?",
+   "a": "Extraction-fragmentation, électrophorèse, transfert, dénaturation + sonde, autoradiographie."
+  },
+  {
+   "q": "Une fille atteinte a un père sain : quelle hypothèse est rejetée ?",
+   "a": "Récessive liée à X (et liée à Y)."
+  },
+  {
+   "q": "Un homme sain possède deux allèles différents : que conclure ?",
+   "a": "Le gène est autosomal."
+  },
+  {
+   "q": "Risque pour un enfant de deux cousins germains dont un oncle est atteint ?",
+   "a": "1/36."
+  },
+  {
+   "q": "Origine de la trisomie 21 ?",
+   "a": "Non-disjonction des chromosomes 21 lors de la méiose d’un parent."
+  },
+  {
+   "q": "Définis une hormone.",
+   "a": "Substance sécrétée par des cellules endocrines dans le sang, qui agit à distance sur des cellules cibles possédant des récepteurs spécifiques."
+  },
+  {
+   "q": "Qu’est-ce qu’un rétrocontrôle négatif ?",
+   "a": "Le taux élevé d’une hormone diminue l’activité de la glande qui la commande : le taux se stabilise."
+  },
+  {
+   "q": "Qu’est-ce qu’un rétrocontrôle positif ?",
+   "a": "Le taux élevé d’une hormone augmente l’activité de la glande qui la commande : il provoque un pic."
+  },
+  {
+   "q": "Que signifie « levée du rétrocontrôle » ?",
+   "a": "On supprime le frein (castration, ovariectomie, ménopause) : FSH et LH augmentent ; ce n’est pas une stimulation."
+  },
+  {
+   "q": "Pourquoi le testicule est-il une glande mixte ?",
+   "a": "Exocrine : spermatozoïdes (tubes séminifères) ; endocrine : testostérone (cellules de Leydig)."
+  },
+  {
+   "q": "Qu’est-ce que la capacitation ?",
+   "a": "Acquisition du pouvoir fécondant dans l’épididyme : mobilité + antigène de reconnaissance."
+  },
+  {
+   "q": "Définis une sonde moléculaire.",
+   "a": "Séquence de nucléotides marquée radioactivement, complémentaire du gène recherché, qui s’hybride avec lui."
+  },
+  {
+   "q": "Définis une enzyme de restriction.",
+   "a": "Enzyme bactérienne qui coupe l’ADN au niveau de séquences précises."
+  },
+  {
+   "q": "Qu’est-ce qu’un mariage consanguin ?",
+   "a": "Union de deux individus apparentés ayant au moins un ancêtre commun ; il augmente le risque de maladie récessive."
+  },
+  {
+   "q": "Cellule diploïde / haploïde ?",
+   "a": "Diploïde : chromosomes par paires (2n = 46). Haploïde : un chromosome de chaque paire (n = 23)."
+  },
+  {
+   "q": "Rôles de la HCG ?",
+   "a": "Sécrétée par le trophoblaste, action voisine de la LH : maintient le corps jaune, qui continue à sécréter E2 + P."
+  },
+  {
+   "q": "Les 3 rôles du placenta ?",
+   "a": "Nutritif (échanges), protecteur (anticorps ; barrière imparfaite), endocrine (HCG puis E2 + P dès la 11e semaine)."
+  },
+  {
+   "q": "Les 3 difficultés de la génétique humaine ?",
+   "a": "Croisements impossibles à diriger ; longue durée de génération et faible fécondité (pas de statistique) ; garniture chromosomique complexe."
+  },
+  {
+   "q": "Comment surmonte-t-on ces difficultés ?",
+   "a": "Enquêtes familiales (arbre généalogique), caryotypes, analyse de l’ADN."
+  },
+  {
+   "q": "Sur un arbre, quel contre-exemple rejette « lié à Y » ?",
+   "a": "Une femme atteinte, ou un fils atteint dont le père est sain."
+  },
+  {
+   "q": "Quel contre-exemple rejette « récessif lié à X » ?",
+   "a": "Une fille atteinte de père sain, ou une mère atteinte qui a un fils sain."
+  },
+  {
+   "q": "Quel contre-exemple rejette « dominant lié à X » ?",
+   "a": "Un fils atteint de mère saine, ou un père atteint qui a une fille saine."
+  },
+  {
+   "q": "Pourquoi l’arbre seul ne rejette-t-il jamais « récessif autosomal » ?",
+   "a": "Tout sain peut être hétérozygote : il faut une donnée (individu sans l’allèle, électrophorèse)."
+  },
+  {
+   "q": "Un homme possède deux allèles différents d’un gène. Conclusion ?",
+   "a": "Le gène est autosomal (un homme n’a qu’un X et qu’un Y)."
+  },
+  {
+   "q": "Un père homozygote n’a pas transmis son seul allèle à son fils. Conclusion ?",
+   "a": "Le fils a reçu Y : le gène est porté par X."
+  },
+  {
+   "q": "Une fille n’a aucun exemplaire du gène. Conclusion ?",
+   "a": "Le gène est porté par Y."
+  },
+  {
+   "q": "Que porte le 2e globule polaire ?",
+   "a": "Le même allèle que l’ovule fécondé : l’allèle transmis par la mère."
+  },
+  {
+   "q": "D’où vient le risque 1/36 pour des cousins germains ?",
+   "a": "Chaque cousin est porteur avec 2/3 × 1/2 = 1/3 (oncle atteint) ; 1/3 × 1/3 × 1/4 = 1/36."
+  },
+  {
+   "q": "Pourquoi HbA et HbS se séparent-elles à l’électrophorèse ?",
+   "a": "HbA, plus électronégative, migre plus vite que HbS."
+  },
+  {
+   "q": "Quels couples sont dits « à risque » ?",
+   "a": "Femme âgée, mariage consanguin, antécédents familiaux : diagnostic prénatal conseillé."
+  },
+  {
+   "q": "Formule chromosomique d’un garçon trisomique 21 ?",
+   "a": "2n + 1 = 47 = 45 + XY."
+  },
+  {
+   "q": "Signature d’une maladie dominante liée à X ?",
+   "a": "Le père atteint transmet à toutes ses filles et à aucun fils (ex. : hypophosphatémie)."
+  }
+ ],
+ "vf": [
+  {
+   "s": "Après une castration, la LH augmente car le testicule stimule l’hypophyse.",
+   "v": 0,
+   "e": "Faux : la castration lève un rétrocontrôle négatif ; le testicule freinait l’hypophyse."
+  },
+  {
+   "s": "L’ovulation est déclenchée par un pic de LH.",
+   "v": 1,
+   "e": "Vrai : le pic de LH (RC + de l’œstradiol) déclenche l’ovulation ≈ 36 h après."
+  },
+  {
+   "s": "L’œstradiol exerce toujours un rétrocontrôle négatif.",
+   "v": 0,
+   "e": "Faux : RC (−) à faible dose, RC (+) à forte dose sans progestérone."
+  },
+  {
+   "s": "La progestérone est sécrétée par le corps jaune.",
+   "v": 1,
+   "e": "Vrai : par ses cellules lutéiniques, en phase lutéale."
+  },
+  {
+   "s": "FSH et LH agissent directement sur l’utérus.",
+   "v": 0,
+   "e": "Faux : CHH → ovaire → utérus ; ce sont E2 et P qui agissent sur l’utérus."
+  },
+  {
+   "s": "Le spermatocyte II possède 23 chromosomes à deux chromatides.",
+   "v": 1,
+   "e": "Vrai : haploïde, chromosomes encore doubles."
+  },
+  {
+   "s": "La réduction du nombre de chromosomes a lieu à la division équationnelle.",
+   "v": 0,
+   "e": "Faux : elle a lieu à la division réductionnelle (DR)."
+  },
+  {
+   "s": "L’ovocyte expulsé à l’ovulation est bloqué en métaphase II.",
+   "v": 1,
+   "e": "Vrai : c’est un ovocyte II, pas un ovule."
+  },
+  {
+   "s": "La capacitation se fait dans l’urètre.",
+   "v": 0,
+   "e": "Faux : capacitation dans l’épididyme ; décapacitation dans l’urètre."
+  },
+  {
+   "s": "La réaction corticale assure la monospermie.",
+   "v": 1,
+   "e": "Vrai : les enzymes des granules corticaux détruisent les récepteurs de la zone pellucide."
+  },
+  {
+   "s": "Le 1er globule polaire est émis pendant la fécondation.",
+   "v": 0,
+   "e": "Faux : le 1er juste avant l’ovulation (fin de DR) ; le 2e à la fécondation."
+  },
+  {
+   "s": "Une ovariectomie à la 13e semaine de grossesse provoque un avortement.",
+   "v": 0,
+   "e": "Faux : dès la 11e semaine, le placenta sécrète lui-même E2 + P."
+  },
+  {
+   "s": "L’HCG a une action voisine de celle de la LH.",
+   "v": 1,
+   "e": "Vrai : elle maintient le corps jaune gestatif."
+  },
+  {
+   "s": "Un homme sain qui possède deux allèles différents prouve que le gène est autosomal.",
+   "v": 1,
+   "e": "Vrai : un homme n’a qu’un X ; deux allèles = deux exemplaires = autosome."
+  },
+  {
+   "s": "La courbe de température permet de prévoir l’ovulation.",
+   "v": 0,
+   "e": "Faux : elle la confirme après coup (effet thermogène de P)."
+  },
+  {
+   "s": "La pilule empêche l’ovulation par un rétrocontrôle négatif permanent.",
+   "v": 1,
+   "e": "Vrai : pas de croissance folliculaire ni de pic de LH."
+  },
+  {
+   "s": "La trisomie 21 vient d’une non-disjonction pendant la méiose d’un parent.",
+   "v": 1,
+   "e": "Vrai : à la DR ou à la DE → gamète à 2 chromosomes 21."
+  },
+  {
+   "s": "L’œuf subit une méiose en descendant la trompe.",
+   "v": 0,
+   "e": "Faux : ce sont des mitoses (segmentation)."
+  },
+  {
+   "s": "La FSH stimule directement la spermatogenèse.",
+   "v": 0,
+   "e": "Faux : elle agit sur Sertoli (ABP) ; testostérone + ABP agit directement."
+  },
+  {
+   "s": "Le spermatozoïde détermine le sexe de l’enfant.",
+   "v": 1,
+   "e": "Vrai : il apporte X ou Y ; l’ovocyte apporte toujours X."
+  },
+  {
+   "s": "Dans une maladie dominante, les malades sont homozygotes.",
+   "v": 0,
+   "e": "Faux : les malades issus d’un parent sain sont hétérozygotes ; un malade M//M n’aurait pas d’enfant sain."
+  },
+  {
+   "s": "Un homme qui a deux allèles différents d’un gène montre que le gène est autosomal.",
+   "v": 1,
+   "e": "Vrai : pour un gène sur X ou Y, un homme n’a qu’un exemplaire."
+  },
+  {
+   "s": "Une mère atteinte d’une maladie récessive liée à X peut avoir un fils sain.",
+   "v": 0,
+   "e": "Faux : Xᵐ//Xᵐ donne Xᵐ à tous ses fils, qui sont malades."
+  },
+  {
+   "s": "Deux parents atteints avec un enfant sain : la maladie est dominante.",
+   "v": 1,
+   "e": "Vrai : l’enfant a reçu l’allèle normal, masqué chez ses parents malades."
+  },
+  {
+   "s": "Le 2e globule polaire porte un allèle différent de celui de l’ovule fécondé.",
+   "v": 0,
+   "e": "Faux : il porte le même allèle, celui que la mère a transmis."
+  },
+  {
+   "s": "HbS migre plus vite que HbA.",
+   "v": 0,
+   "e": "Faux : HbA, plus électronégative, migre plus vite."
+  },
+  {
+   "s": "La trisomie 21 se discute sur un arbre généalogique comme une maladie récessive.",
+   "v": 0,
+   "e": "Faux : c’est une anomalie du nombre de chromosomes (non-disjonction), vue sur le caryotype."
+  },
+  {
+   "s": "Un individu à moitié moins d’ADN pour un gène que les autres n’en possède qu’un exemplaire.",
+   "v": 1,
+   "e": "Vrai : chez un homme, le gène est alors porté par X (ou Y)."
+  }
+ ],
+ "glossary": {
+  "rétrocontrôle négatif": "Le taux élevé d’une hormone freine la glande qui la commande : le taux se stabilise.",
+  "rétrocontrôle positif": "Le taux élevé d’une hormone stimule la glande qui la commande : pic.",
+  "capacitation": "Acquisition du pouvoir fécondant dans l’épididyme : mobilité + antigène de reconnaissance.",
+  "décapacitation": "Dans l’urètre, un facteur des glandes annexes masque l’antigène ; levée en traversant la glaire.",
+  "corps jaune": "Follicule rompu transformé (cellules lutéiniques) qui sécrète E2 + P en phase lutéale.",
+  "atrésie": "Dégénérescence des follicules recrutés non dominants, par manque de FSH.",
+  "monospermie": "Un seul spermatozoïde pénètre : la réaction corticale bloque les autres.",
+  "caryogamie": "Fusion des pronucléi mâle et femelle : l’œuf devient 2n.",
+  "pronucléus": "Noyau gonflé du spermatozoïde ou de l’ovocyte, juste avant la caryogamie.",
+  "HCG": "Hormone du trophoblaste, voisine de la LH : maintient le corps jaune gestatif.",
+  "GnRH": "Neurohormone hypothalamique, pulsatile (≈ 1 pulse / 90 min), qui stimule FSH et LH.",
+  "inhibine": "Hormone des cellules de Sertoli : rétrocontrôle négatif sur la FSH seulement.",
+  "ABP": "Protéine des cellules de Sertoli qui fixe et concentre la testostérone dans le tube.",
+  "glande mixte": "Glande à la fois exocrine (gamètes) et endocrine (hormones).",
+  "dentelle utérine": "Endomètre épais (≈ 7 mm), vaisseaux spiralés, glandes sinueuses : prêt pour la nidation.",
+  "nidation": "Implantation du blastocyste dans la dentelle utérine, vers le 7e jour.",
+  "non-disjonction": "Deux homologues (ou chromatides) ne se séparent pas en méiose : gamète à un chromosome en trop.",
+  "sonde": "Séquence d’ADN radioactive, complémentaire du gène recherché.",
+  "hétérozygote": "Individu qui porte deux allèles différents d’un gène.",
+  "diploïde": "Cellule à chromosomes par paires (2n = 46).",
+  "haploïde": "Cellule à un chromosome de chaque paire (n = 23).",
+  "amniocentèse": "Prélèvement de liquide amniotique (17e semaine) pour cultiver des cellules fœtales.",
+  "granules corticaux": "Vésicules sous la membrane de l’ovocyte ; leurs enzymes détruisent les récepteurs de la zone pellucide.",
+  "zone pellucide": "Enveloppe glycoprotéique de l’ovocyte, porteuse des récepteurs aux spermatozoïdes.",
+  "autosome": "Chromosome non sexuel (22 paires chez l’Homme).",
+  "allèle": "Version d’un gène, située sur le même locus.",
+  "conductrice": "Femme saine hétérozygote Xᴺ//Xᵐ qui transmet un allèle récessif lié à X.",
+  "électrophorèse": "Séparation de molécules chargées par un champ électrique selon leur charge et leur masse.",
+  "mariage consanguin": "Union de deux individus apparentés ayant au moins un ancêtre commun.",
+  "caryotype": "Ensemble des chromosomes d’une cellule, classés selon la forme, la taille et la position du centromère."
+ },
+ "trous_keywords": [
+  "rétrocontrôle positif",
+  "rétrocontrôle négatif",
+  "complexe hypothalamo-hypophysaire",
+  "décharge ovulatoire",
+  "pic de LH",
+  "36 h",
+  "follicule mûr",
+  "ovocyte II",
+  "œstradiol",
+  "progestérone",
+  "corps jaune",
+  "GnRH",
+  "LH",
+  "FSH",
+  "cellules de Leydig",
+  "cellules de Sertoli",
+  "ABP",
+  "inhibine",
+  "testostérone",
+  "dentelle utérine",
+  "vaisseaux spiralés",
+  "glandes sinueuses",
+  "épididyme",
+  "glaire cervicale",
+  "zone pellucide",
+  "acrosome",
+  "réaction corticale",
+  "monospermie",
+  "2e globule polaire",
+  "caryogamie",
+  "pronucléi",
+  "HCG",
+  "11e semaine",
+  "placenta",
+  "trophoblaste",
+  "anti-ovulatoire",
+  "anti-nidatoire",
+  "hémorragie de privation",
+  "hétérozygotes",
+  "atrésie",
+  "capacités",
+  "diploïde",
+  "contre-exemple",
+  "conductrices",
+  "homozygote",
+  "récessif",
+  "dominant",
+  "HbS",
+  "2 chromosomes 21"
+ ],
+ "map_links": {
+  "hyt": [
+   "hyp",
+   "tes",
+   "ova",
+   "pil"
+  ],
+  "hyp": [
+   "hyt",
+   "tes",
+   "ova",
+   "pil"
+  ],
+  "tes": [
+   "hyp",
+   "hyt",
+   "spg"
+  ],
+  "spg": [
+   "tes",
+   "epi",
+   "gmei"
+  ],
+  "epi": [
+   "spg",
+   "fec",
+   "cond"
+  ],
+  "ova": [
+   "hyp",
+   "hyt",
+   "ovo",
+   "ute",
+   "hcg",
+   "pil",
+   "fiv"
+  ],
+  "ovo": [
+   "ova",
+   "fec"
+  ],
+  "fec": [
+   "epi",
+   "ovo",
+   "oeuf",
+   "cond",
+   "fiv"
+  ],
+  "cond": [
+   "fec",
+   "epi"
+  ],
+  "oeuf": [
+   "fec",
+   "seg",
+   "gfec"
+  ],
+  "seg": [
+   "oeuf",
+   "ute",
+   "hcg"
+  ],
+  "ute": [
+   "ova",
+   "seg"
+  ],
+  "hcg": [
+   "seg",
+   "pla",
+   "ova"
+  ],
+  "pla": [
+   "hcg"
+  ],
+  "pil": [
+   "hyt",
+   "hyp",
+   "ova"
+  ],
+  "fiv": [
+   "fec",
+   "ova"
+  ],
+  "gmei": [
+   "gfec",
+   "spg"
+  ],
+  "gfec": [
+   "gmei",
+   "garb",
+   "oeuf"
+  ],
+  "garb": [
+   "gfec",
+   "gdpn"
+  ],
+  "gdpn": [
+   "garb"
+  ]
+ },
+ "frises": {
+  "ovo": [
+   [
+    "7e mois fœtal",
+    "≈ 7 millions d’ovocytes I, bloqués en prophase I"
+   ],
+   [
+    "Naissance",
+    "≈ 1 million"
+   ],
+   [
+    "Puberté",
+    "≈ 40 000 ; début des cycles"
+   ],
+   [
+    "Chaque cycle",
+    "Pic de LH → DR finie → ovocyte II bloqué en métaphase II"
+   ],
+   [
+    "Fécondation",
+    "Fin de la DE → 2e globule polaire"
+   ],
+   [
+    "Ménopause ≈ 50 ans",
+    "Stock épuisé (≈ 400 ovulations)"
+   ]
+  ],
+  "gro": [
+   [
+    "12–24 h",
+    "Fécondation dans la trompe"
+   ],
+   [
+    "36 h → 60 h",
+    "2, 4, puis 8 cellules"
+   ],
+   [
+    "J4",
+    "Morula ≈ 64 cellules"
+   ],
+   [
+    "J5",
+    "Blastocyste"
+   ],
+   [
+    "J7",
+    "Nidation ; HCG → corps jaune gestatif"
+   ],
+   [
+    "11e semaine",
+    "Le placenta sécrète E2 + P"
+   ]
+  ],
+  "dpn": [
+   [
+    "8–10 sem.",
+    "Villosités choriales (le plus tôt)"
+   ],
+   [
+    "11e sem.",
+    "Relais placentaire"
+   ],
+   [
+    "17 sem.",
+    "Amniocentèse (résultat 3 sem. après)"
+   ],
+   [
+    "18–20 sem.",
+    "Sang fœtal"
+   ]
+  ]
+ },
+ "fec_steps": [
+  [
+   "Rencontre",
+   "L’ovocyte II descend la trompe ; les spermatozoïdes remontent et se prennent dans la corona radiata."
+  ],
+  [
+   "Reconnaissance",
+   "L’antigène du spermatozoïde (acquis à la capacitation) se fixe sur les récepteurs de la zone pellucide."
+  ],
+  [
+   "Réaction acrosomique",
+   "Les enzymes de l’acrosome perforent la zone pellucide."
+  ],
+  [
+   "Fusion",
+   "Les membranes fusionnent : noyau et centriole du spermatozoïde entrent dans l’ovocyte."
+  ],
+  [
+   "Réaction corticale",
+   "Les granules corticaux libèrent leurs enzymes : récepteurs détruits, les autres spermatozoïdes restent dehors (monospermie)."
+  ],
+  [
+   "Fin de la méiose",
+   "L’ovocyte se réveille, achève la DE et expulse le 2e globule polaire."
+  ],
+  [
+   "Pronucléi",
+   "Pronucléus mâle et femelle (n chacun) ; réplication de l’ADN ; rapprochement."
+  ],
+  [
+   "Caryogamie",
+   "Les pronucléi fusionnent : œuf 2n = 46, prêt pour la 1re mitose."
+  ]
+ ],
+ "meiose_steps": {
+  "m": [
+   [
+    "Spermatogonie",
+    "2n = 46 chromosomes simples",
+    "2q",
+    1,
+    "s2"
+   ],
+   [
+    "Spermatocyte I",
+    "Réplication : 2n = 46 chromosomes doubles",
+    "4q",
+    1,
+    "d2"
+   ],
+   [
+    "Spermatocytes II",
+    "DR : les homologues se séparent → n = 23 doubles",
+    "2q",
+    2,
+    "d1"
+   ],
+   [
+    "Spermatides",
+    "DE : les chromatides se séparent → n = 23 simples",
+    "q",
+    4,
+    "s1"
+   ],
+   [
+    "Spermatozoïdes",
+    "Différenciation, sans division : acrosome, flagelle",
+    "q",
+    4,
+    "z"
+   ]
+  ],
+  "f": [
+   [
+    "Ovogonie",
+    "2n = 46 simples (vie fœtale)",
+    "2q",
+    1,
+    "s2"
+   ],
+   [
+    "Ovocyte I",
+    "Réplication puis blocage en prophase I jusqu’à la puberté",
+    "4q",
+    1,
+    "d2"
+   ],
+   [
+    "Ovocyte II + 1er GP",
+    "Pic de LH : DR achevée avant l’ovulation ; blocage en métaphase II",
+    "2q",
+    2,
+    "d1g"
+   ],
+   [
+    "Ovotide + 2e GP",
+    "DE achevée seulement à la fécondation",
+    "q",
+    2,
+    "s1g"
+   ]
+  ]
+ },
+ "cycle_curves": {
+  "LH": [
+   [
+    1,
+    5
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    9,
+    5.5
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    12.5,
+    14
+   ],
+   [
+    13.5,
+    25
+   ],
+   [
+    14.5,
+    12
+   ],
+   [
+    16,
+    6
+   ],
+   [
+    21,
+    4.5
+   ],
+   [
+    26,
+    4
+   ],
+   [
+    28,
+    5
+   ]
+  ],
+  "FSH": [
+   [
+    1,
+    6
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    5,
+    7.5
+   ],
+   [
+    7,
+    5.5
+   ],
+   [
+    10,
+    5.5
+   ],
+   [
+    12.5,
+    8
+   ],
+   [
+    13.5,
+    11
+   ],
+   [
+    14.5,
+    6.5
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    24,
+    3.5
+   ],
+   [
+    26.5,
+    5
+   ],
+   [
+    28,
+    7
+   ]
+  ],
+  "E2": [
+   [
+    1,
+    30
+   ],
+   [
+    5,
+    40
+   ],
+   [
+    8,
+    60
+   ],
+   [
+    10,
+    120
+   ],
+   [
+    12,
+    230
+   ],
+   [
+    12.7,
+    250
+   ],
+   [
+    13.6,
+    160
+   ],
+   [
+    14.5,
+    60
+   ],
+   [
+    16,
+    80
+   ],
+   [
+    19,
+    135
+   ],
+   [
+    21,
+    150
+   ],
+   [
+    24,
+    120
+   ],
+   [
+    27,
+    40
+   ],
+   [
+    28,
+    30
+   ]
+  ],
+  "P": [
+   [
+    1,
+    0.3
+   ],
+   [
+    13,
+    0.3
+   ],
+   [
+    14.5,
+    1
+   ],
+   [
+    17,
+    7
+   ],
+   [
+    21,
+    15
+   ],
+   [
+    24,
+    11
+   ],
+   [
+    27,
+    1.5
+   ],
+   [
+    28,
+    0.3
+   ]
+  ]
+ },
+ "order": [
+  1,
+  2,
+  4,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9
+ ]
+}
