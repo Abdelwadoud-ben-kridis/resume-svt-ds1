@@ -141,18 +141,28 @@ def run(pw, base, w, theme):
     pg.evaluate('location.hash="cartes"'); pg.wait_for_timeout(200)
     pg.click('#fcF'); pg.click('#fcN')
     check(pg.text_content('#fcStats').find('1') >= 0 and pg.locator('#fcF').count() == 1, f'{tag} cartes-mémoire')
-    pg.click('#fcFil [data-f="7"]'); pg.wait_for_timeout(100)
-    n7 = int(pg.text_content('#fcStats span:first-child').split('/')[1])
-    check(n7 == sum(1 for c in DATA['cards'] if c['f'] == 7) and 'Fiche 7' in pg.text_content('#fc'), f'{tag} cartes : filtre fiche 7 ({n7})')
+    pg.click('#fcFil [data-ch="gen"]'); pg.wait_for_timeout(100)
+    ngen = int(pg.text_content('#fcStats span:first-child').split('/')[1])
+    want = sum(1 for c in DATA['cards'] if c.get('ch', 'gen' if c['f'] == 7 else 'rep') == 'gen')
+    check(ngen == want and pg.locator('#fcFil [data-th="2"]').count() == 0, f'{tag} cartes : chapitre génétique ({ngen}/{want})')
+    pg.click('#fcFil [data-ch="all"]'); pg.click('#fcFil [data-th="4"]'); pg.wait_for_timeout(100)
+    n4 = int(pg.text_content('#fcStats span:first-child').split('/')[1])
+    check(n4 == sum(1 for c in DATA['cards'] if c['f'] == 4) and 'Fiche 4' in pg.text_content('#fc'), f'{tag} cartes : thème 4 ({n4})')
     pg.click('#fcFil [data-r]'); pg.wait_for_timeout(100)
     check(pg.locator('#fc').count() == 1, f'{tag} cartes : filtre à revoir')
-    pg.click('#fcFil [data-r]'); pg.click('#fcFil [data-f="0"]')
+    pg.click('#fcFil [data-r]'); pg.click('#fcFil [data-th="0"]')
     # vrai / faux complet
     pg.evaluate('location.hash="vraifaux"'); pg.wait_for_timeout(200)
     nvf = pg.evaluate('DATA.vf.length')
     for _ in range(nvf):
         pg.locator('#vfRow [data-v]').first.click(); pg.click('#vfN')
     check(f'/ {nvf}' in pg.text_content('#vf'), f'{tag} vrai/faux : pas de score final')
+    pg.click('#vfFil [data-ch="gen"]'); pg.wait_for_timeout(100)
+    ng = sum(1 for v in DATA['vf'] if v['f'] == 7)
+    for _ in range(ng):
+        pg.locator('#vfRow [data-v]').first.click(); pg.click('#vfN')
+    check(f'/ {ng}' in pg.text_content('#vf'), f'{tag} vrai/faux : chapitre génétique ({ng})')
+    pg.click('#vfFil [data-ch="all"]')
     # arbres généalogiques : chaque arbre résolu avec la clé doit donner 5 / 5
     pg.evaluate('location.hash="arbres"'); pg.wait_for_timeout(200)
     for k, pd in enumerate(pg.evaluate('DATA.peds')):

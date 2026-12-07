@@ -259,19 +259,33 @@ document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.hidden=t
 /* ---------- cartes-mémoire ---------- */
 const saveRev=()=>{store.set('svt-revoir',[...revoir].join(','));paint()};
 let fcOrder=null,fcI=0,fcFlip=false,fcKnown=0;
-let fcSel=new Set((store.get('svt-fc-f')||'').split(',').filter(Boolean).map(Number)),fcRev=store.get('svt-fc-r')==='1';
-const fcIn=i=>(!fcSel.size||fcSel.has(CARDS[i].f))&&(!fcRev||revoir.has(i));
-function fcFilter(){
-  const n=k=>CARDS.filter(c=>c.f===k).length;
-  $('#fcFil').innerHTML=`<button type="button" data-f="0" aria-pressed="${!fcSel.size}">Toutes (${CARDS.length})</button>`+FICHES.filter(f=>n(f.n)).map(f=>`<button type="button" data-f="${f.n}" aria-pressed="${fcSel.has(f.n)}" title="${esc(f.title)}" style="--c:var(--c${f.n})">F${f.n} · ${n(f.n)}</button>`).join('')+`<button type="button" data-r aria-pressed="${fcRev}">À revoir seulement (${revoir.size})</button>`;
+/* choix du chapitre et du thème (cartes, vrai/faux) */
+const CHAPS=[['rep','Reproduction humaine'],['gen','Génétique humaine']];
+const chOf=x=>x.ch||(x.f===7?'gen':'rep');
+const SHORT=n=>FICHES.find(f=>f.n===n).title.split(':')[0].trim();
+function makePick(key,items,box,onChange,extra){
+  const st={ch:store.get(key+'-ch')||'all',th:new Set((store.get(key+'-th')||'').split(',').filter(Boolean).map(Number)),rev:store.get(key+'-r')==='1'};
+  const themes=()=>FICHES.map(f=>f.n).filter(n=>items.some(x=>x.f===n&&(st.ch==='all'||chOf(x)===st.ch)));
+  st.ok=(x,i)=>(st.ch==='all'||chOf(x)===st.ch)&&(!st.th.size||st.th.has(x.f))&&(!st.rev||!extra||extra.has(i));
+  const save=()=>{store.set(key+'-ch',st.ch);store.set(key+'-th',[...st.th].join(','));store.set(key+'-r',st.rev?'1':'0')};
+  st.paint=()=>{
+    const cnt=f=>items.filter(f).length,tv=themes();
+    box.innerHTML=`<div class="ctl" role="group" aria-label="Chapitre"><span class="plbl">Chapitre</span><button type="button" data-ch="all" aria-pressed="${st.ch==='all'}">Tout (${items.length})</button>${CHAPS.map(([k,t])=>`<button type="button" data-ch="${k}" aria-pressed="${st.ch===k}">${t} (${cnt(x=>chOf(x)===k)})</button>`).join('')}</div>`
+    +`<div class="ctl" role="group" aria-label="Thème"><span class="plbl">Thème</span><button type="button" data-th="0" aria-pressed="${!st.th.size}">Tous</button>${tv.map(n=>`<button type="button" data-th="${n}" aria-pressed="${st.th.has(n)}" style="--c:var(--c${n})">${n} · ${esc(SHORT(n))} (${cnt(x=>x.f===n&&(st.ch==='all'||chOf(x)===st.ch))})</button>`).join('')}${extra?`<button type="button" data-r aria-pressed="${st.rev}">À revoir seulement (${extra.size})</button>`:''}</div>`;
+  };
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ch){st.ch=b.dataset.ch;st.th.clear()}
+    else if(b.hasAttribute('data-r'))st.rev=!st.rev;
+    else{const k=+b.dataset.th;if(!k)st.th.clear();else st.th.has(k)?st.th.delete(k):st.th.add(k)}
+    save();onChange()});
+  return st;
 }
-$('#fcFil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-r'))fcRev=!fcRev;else{const k=+b.dataset.f;if(!k)fcSel.clear();else fcSel.has(k)?fcSel.delete(k):fcSel.add(k)}
-  store.set('svt-fc-f',[...fcSel].join(','));store.set('svt-fc-r',fcRev?'1':'0');fcOrder=null;fcFlip=false;fcRender()});
+const fcP=makePick('svt-fc',CARDS,$('#fcFil'),()=>{fcOrder=null;fcFlip=false;fcRender()},revoir);
+const fcIn=i=>fcP.ok(CARDS[i],i);
 function fcRender(){
-  fcFilter();
+  fcP.paint();
   if(!fcOrder){const all=CARDS.map((_,i)=>i).filter(fcIn),r=all.filter(i=>revoir.has(i)),o=shuffle(all.filter(i=>!revoir.has(i)));fcOrder=shuffle(r).concat(o);fcI=0;fcKnown=0}
-  if(!fcOrder.length){$('#fc').innerHTML=`<p class="q">Aucune carte dans cette sélection.</p><p class="a">${fcRev?'Tu n’as aucune carte « à revoir » ici. ':''}Change de fiche ou choisis « Toutes ».</p>`;$('#fcRow').innerHTML='';$('#fcStats').innerHTML='';return}
+  if(!fcOrder.length){$('#fc').innerHTML=`<p class="q">Aucune carte dans cette sélection.</p><p class="a">${fcP.rev?'Tu n’as aucune carte « à revoir » ici. ':''}Change de thème ou choisis « Tout ».</p>`;$('#fcRow').innerHTML='';$('#fcStats').innerHTML='';return}
   if(fcI>=fcOrder.length){$('#fc').innerHTML=`<p class="q">Paquet terminé.</p><p class="a">${fcKnown} sues sur ${fcOrder.length} · ${revoir.size} à revoir.</p>`;$('#fcRow').innerHTML='<button class="bt pri" type="button" id="fcAgain">Recommencer</button>';$('#fcAgain').onclick=()=>{fcOrder=null;fcRender()};$('#fcStats').innerHTML='';return}
   const c=CARDS[fcOrder[fcI]],fi=FICHES.find(f=>f.n===c.f);
   $('#fc').innerHTML=`${fi?`<p class="fctag" style="--c:var(--c${fi.n})">Fiche ${fi.n} · ${esc(fi.title)}</p>`:''}<p class="q">${esc(c.q)}</p>${fcFlip?`<p class="a">${esc(c.a)}</p>`:''}`;
@@ -284,7 +298,8 @@ document.addEventListener('keydown',e=>{if($('#cartes').hidden||e.target.closest
 
 /* ---------- vrai / faux ---------- */
 const vfState={};
-function vfStart(){vfState.order=shuffle(VF.map((_,i)=>i));vfState.i=0;vfState.ok=0;vfState.ans=null;vfRender()}
+const vfP=makePick('svt-vf',VF,$('#vfFil'),()=>vfStart());
+function vfStart(){vfP.paint();vfState.order=shuffle(VF.map((_,i)=>i).filter(i=>vfP.ok(VF[i],i)));if(!vfState.order.length){$('#vf').innerHTML='<p class="q">Aucune affirmation dans cette sélection.</p>';$('#vfRow').innerHTML='';$('#vfStats').innerHTML='';return}vfState.i=0;vfState.ok=0;vfState.ans=null;vfRender()}
 function vfRender(){
   const s=vfState;if(s.i>=s.order.length){$('#vf').innerHTML=`<p class="big">${s.ok} / ${s.order.length}</p><p class="a">bonnes réponses</p>`;$('#vfRow').innerHTML='<button class="bt pri" type="button" id="vfA">Rejouer</button>';$('#vfA').onclick=vfStart;$('#vfStats').innerHTML='';return}
   const c=VF[s.order[s.i]];

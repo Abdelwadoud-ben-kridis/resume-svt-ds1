@@ -630,5 +630,8 @@ details.case li{margin:6px 0}
 @media print{.fecfig img{max-height:260px}}
 
 /* cartes-mémoire : filtre par fiche */
-.fcfil button{min-height:34px;padding:0 10px;font-size:13px}
+.pick{margin:0 0 14px}
+.pick .ctl{margin:0 0 8px;gap:6px}
+.pick button{min-height:34px;padding:0 10px;font-size:13px}
+.plbl{font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);min-width:68px}
 .fctag{margin:0 0 8px;font:600 12px var(--f-mono);color:var(--c);letter-spacing:.02em}

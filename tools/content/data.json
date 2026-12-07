@@ -1448,7 +1448,8 @@
   {
    "q": "Piège : un homme peut-il être hétérozygote pour un gène lié à X ?",
    "a": "Non : il n’a qu’un X.",
-   "f": 9
+   "f": 9,
+   "ch": "gen"
   },
   {
    "q": "Chiffre : nombre de spermatozoïdes par éjaculat ?",
@@ -1478,149 +1479,178 @@
   {
    "q": "Piège : « dominant » veut-il dire « fréquent » ?",
    "a": "Non : dominance = expression chez l’hétérozygote, sans lien avec la fréquence.",
-   "f": 9
+   "f": 9,
+   "ch": "gen"
   }
  ],
  "vf": [
   {
    "s": "Après une castration, la LH augmente car le testicule stimule l’hypophyse.",
    "v": 0,
-   "e": "Faux : la castration lève un rétrocontrôle négatif ; le testicule freinait l’hypophyse."
+   "e": "Faux : la castration lève un rétrocontrôle négatif ; le testicule freinait l’hypophyse.",
+   "f": 2
   },
   {
    "s": "L’ovulation est déclenchée par un pic de LH.",
    "v": 1,
-   "e": "Vrai : le pic de LH (RC + de l’œstradiol) déclenche l’ovulation ≈ 36 h après."
+   "e": "Vrai : le pic de LH (RC + de l’œstradiol) déclenche l’ovulation ≈ 36 h après.",
+   "f": 4
   },
   {
    "s": "L’œstradiol exerce toujours un rétrocontrôle négatif.",
    "v": 0,
-   "e": "Faux : RC (−) à faible dose, RC (+) à forte dose sans progestérone."
+   "e": "Faux : RC (−) à faible dose, RC (+) à forte dose sans progestérone.",
+   "f": 2
   },
   {
    "s": "La progestérone est sécrétée par le corps jaune.",
    "v": 1,
-   "e": "Vrai : par ses cellules lutéiniques, en phase lutéale."
+   "e": "Vrai : par ses cellules lutéiniques, en phase lutéale.",
+   "f": 4
   },
   {
    "s": "FSH et LH agissent directement sur l’utérus.",
    "v": 0,
-   "e": "Faux : CHH → ovaire → utérus ; ce sont E2 et P qui agissent sur l’utérus."
+   "e": "Faux : CHH → ovaire → utérus ; ce sont E2 et P qui agissent sur l’utérus.",
+   "f": 2
   },
   {
    "s": "Le spermatocyte II possède 23 chromosomes à deux chromatides.",
    "v": 1,
-   "e": "Vrai : haploïde, chromosomes encore doubles."
+   "e": "Vrai : haploïde, chromosomes encore doubles.",
+   "f": 1
   },
   {
    "s": "La réduction du nombre de chromosomes a lieu à la division équationnelle.",
    "v": 0,
-   "e": "Faux : elle a lieu à la division réductionnelle (DR)."
+   "e": "Faux : elle a lieu à la division réductionnelle (DR).",
+   "f": 1
   },
   {
    "s": "L’ovocyte expulsé à l’ovulation est bloqué en métaphase II.",
    "v": 1,
-   "e": "Vrai : c’est un ovocyte II, pas un ovule."
+   "e": "Vrai : c’est un ovocyte II, pas un ovule.",
+   "f": 3
   },
   {
    "s": "La capacitation se fait dans l’urètre.",
    "v": 0,
-   "e": "Faux : capacitation dans l’épididyme ; décapacitation dans l’urètre."
+   "e": "Faux : capacitation dans l’épididyme ; décapacitation dans l’urètre.",
+   "f": 5
   },
   {
    "s": "La réaction corticale assure la monospermie.",
    "v": 1,
-   "e": "Vrai : les enzymes des granules corticaux détruisent les récepteurs de la zone pellucide."
+   "e": "Vrai : les enzymes des granules corticaux détruisent les récepteurs de la zone pellucide.",
+   "f": 5
   },
   {
    "s": "Le 1er globule polaire est émis pendant la fécondation.",
    "v": 0,
-   "e": "Faux : le 1er juste avant l’ovulation (fin de DR) ; le 2e à la fécondation."
+   "e": "Faux : le 1er juste avant l’ovulation (fin de DR) ; le 2e à la fécondation.",
+   "f": 3
   },
   {
    "s": "Une ovariectomie à la 13e semaine de grossesse provoque un avortement.",
    "v": 0,
-   "e": "Faux : dès la 11e semaine, le placenta sécrète lui-même E2 + P."
+   "e": "Faux : dès la 11e semaine, le placenta sécrète lui-même E2 + P.",
+   "f": 6
   },
   {
    "s": "L’HCG a une action voisine de celle de la LH.",
    "v": 1,
-   "e": "Vrai : elle maintient le corps jaune gestatif."
+   "e": "Vrai : elle maintient le corps jaune gestatif.",
+   "f": 6
   },
   {
    "s": "Un homme sain qui possède deux allèles différents prouve que le gène est autosomal.",
    "v": 1,
-   "e": "Vrai : un homme n’a qu’un X ; deux allèles = deux exemplaires = autosome."
+   "e": "Vrai : un homme n’a qu’un X ; deux allèles = deux exemplaires = autosome.",
+   "f": 7
   },
   {
    "s": "La courbe de température permet de prévoir l’ovulation.",
    "v": 0,
-   "e": "Faux : elle la confirme après coup (effet thermogène de P)."
+   "e": "Faux : elle la confirme après coup (effet thermogène de P).",
+   "f": 4
   },
   {
    "s": "La pilule empêche l’ovulation par un rétrocontrôle négatif permanent.",
    "v": 1,
-   "e": "Vrai : pas de croissance folliculaire ni de pic de LH."
+   "e": "Vrai : pas de croissance folliculaire ni de pic de LH.",
+   "f": 6
   },
   {
    "s": "La trisomie 21 vient d’une non-disjonction pendant la méiose d’un parent.",
    "v": 1,
-   "e": "Vrai : à la DR ou à la DE → gamète à 2 chromosomes 21."
+   "e": "Vrai : à la DR ou à la DE → gamète à 2 chromosomes 21.",
+   "f": 7
   },
   {
    "s": "L’œuf subit une méiose en descendant la trompe.",
    "v": 0,
-   "e": "Faux : ce sont des mitoses (segmentation)."
+   "e": "Faux : ce sont des mitoses (segmentation).",
+   "f": 6
   },
   {
    "s": "La FSH stimule directement la spermatogenèse.",
    "v": 0,
-   "e": "Faux : elle agit sur Sertoli (ABP) ; testostérone + ABP agit directement."
+   "e": "Faux : elle agit sur Sertoli (ABP) ; testostérone + ABP agit directement.",
+   "f": 2
   },
   {
    "s": "Le spermatozoïde détermine le sexe de l’enfant.",
    "v": 1,
-   "e": "Vrai : il apporte X ou Y ; l’ovocyte apporte toujours X."
+   "e": "Vrai : il apporte X ou Y ; l’ovocyte apporte toujours X.",
+   "f": 5
   },
   {
    "s": "Dans une maladie dominante, les malades sont homozygotes.",
    "v": 0,
-   "e": "Faux : les malades issus d’un parent sain sont hétérozygotes ; un malade M//M n’aurait pas d’enfant sain."
+   "e": "Faux : les malades issus d’un parent sain sont hétérozygotes ; un malade M//M n’aurait pas d’enfant sain.",
+   "f": 7
   },
   {
    "s": "Un homme qui a deux allèles différents d’un gène montre que le gène est autosomal.",
    "v": 1,
-   "e": "Vrai : pour un gène sur X ou Y, un homme n’a qu’un exemplaire."
+   "e": "Vrai : pour un gène sur X ou Y, un homme n’a qu’un exemplaire.",
+   "f": 7
   },
   {
    "s": "Une mère atteinte d’une maladie récessive liée à X peut avoir un fils sain.",
    "v": 0,
-   "e": "Faux : Xᵐ//Xᵐ donne Xᵐ à tous ses fils, qui sont malades."
+   "e": "Faux : Xᵐ//Xᵐ donne Xᵐ à tous ses fils, qui sont malades.",
+   "f": 7
   },
   {
    "s": "Deux parents atteints avec un enfant sain : la maladie est dominante.",
    "v": 1,
-   "e": "Vrai : l’enfant a reçu l’allèle normal, masqué chez ses parents malades."
+   "e": "Vrai : l’enfant a reçu l’allèle normal, masqué chez ses parents malades.",
+   "f": 7
   },
   {
    "s": "Le 2e globule polaire porte un allèle différent de celui de l’ovule fécondé.",
    "v": 0,
-   "e": "Faux : il porte le même allèle, celui que la mère a transmis."
+   "e": "Faux : il porte le même allèle, celui que la mère a transmis.",
+   "f": 7
   },
   {
    "s": "HbS migre plus vite que HbA.",
    "v": 0,
-   "e": "Faux : HbA, plus électronégative, migre plus vite."
+   "e": "Faux : HbA, plus électronégative, migre plus vite.",
+   "f": 7
   },
   {
    "s": "La trisomie 21 se discute sur un arbre généalogique comme une maladie récessive.",
    "v": 0,
-   "e": "Faux : c’est une anomalie du nombre de chromosomes (non-disjonction), vue sur le caryotype."
+   "e": "Faux : c’est une anomalie du nombre de chromosomes (non-disjonction), vue sur le caryotype.",
+   "f": 7
   },
   {
    "s": "Un individu à moitié moins d’ADN pour un gène que les autres n’en possède qu’un exemplaire.",
    "v": 1,
-   "e": "Vrai : chez un homme, le gène est alors porté par X (ou Y)."
+   "e": "Vrai : chez un homme, le gène est alors porté par X (ou Y).",
+   "f": 7
   }
  ],
  "glossary": {
