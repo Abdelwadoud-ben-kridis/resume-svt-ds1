@@ -11,12 +11,14 @@ import sys
 import time
 
 from playwright.sync_api import sync_playwright
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'work', 'test')
 os.makedirs(OUT, exist_ok=True)
 QCM = json.load(open(os.path.join(ROOT, 'qcm.json'), encoding='utf-8'))
 QBY = {q['n']: q for q in QCM['questions']}
+DATA = json.load(open(Path(__file__).resolve().parent / 'content/data.json', encoding='utf-8'))
 VIEWS = ['accueil'] + [f'f{n}' for n in range(1, 10)] + ['qcm', 'cartes', 'vraifaux']
 fails = []
 
@@ -139,6 +141,12 @@ def run(pw, base, w, theme):
     pg.evaluate('location.hash="cartes"'); pg.wait_for_timeout(200)
     pg.click('#fcF'); pg.click('#fcN')
     check(pg.text_content('#fcStats').find('1') >= 0 and pg.locator('#fcF').count() == 1, f'{tag} cartes-mémoire')
+    pg.click('#fcFil [data-f="7"]'); pg.wait_for_timeout(100)
+    n7 = int(pg.text_content('#fcStats span:first-child').split('/')[1])
+    check(n7 == sum(1 for c in DATA['cards'] if c['f'] == 7) and 'Fiche 7' in pg.text_content('#fc'), f'{tag} cartes : filtre fiche 7 ({n7})')
+    pg.click('#fcFil [data-r]'); pg.wait_for_timeout(100)
+    check(pg.locator('#fc').count() == 1, f'{tag} cartes : filtre à revoir')
+    pg.click('#fcFil [data-r]'); pg.click('#fcFil [data-f="0"]')
     # vrai / faux complet
     pg.evaluate('location.hash="vraifaux"'); pg.wait_for_timeout(200)
     nvf = pg.evaluate('DATA.vf.length')

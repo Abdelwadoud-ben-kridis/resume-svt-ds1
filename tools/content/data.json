@@ -67,191 +67,1418 @@
  "cards": [
   {
    "q": "Combien de chromosomes et de chromatides a un spermatocyte II ? Une spermatide ?",
-   "a": "23 doubles, 46 chromatides ; 23 simples, 23 chromatides."
+   "a": "23 doubles, 46 chromatides ; 23 simples, 23 chromatides.",
+   "f": 1
   },
   {
    "q": "Où a lieu la réduction du nombre de chromosomes ?",
-   "a": "À la division réductionnelle (DR) de la méiose."
+   "a": "À la division réductionnelle (DR) de la méiose.",
+   "f": 1
   },
   {
    "q": "Quelle hormone, sécrétée par quelles cellules, freine la seule FSH chez l’homme ?",
-   "a": "L’inhibine, cellules de Sertoli."
+   "a": "L’inhibine, cellules de Sertoli.",
+   "f": 2
   },
   {
    "q": "Pourquoi la FSH seule ne rétablit-elle pas la spermatogenèse ?",
-   "a": "Sans LH, pas de testostérone : l’ABP n’a rien à concentrer."
+   "a": "Sans LH, pas de testostérone : l’ABP n’a rien à concentrer.",
+   "f": 2
   },
   {
    "q": "À quel stade est bloquée la méiose dans un follicule primordial ? Dans l’ovocyte expulsé ?",
-   "a": "Prophase I ; métaphase II."
+   "a": "Prophase I ; métaphase II.",
+   "f": 3
   },
   {
    "q": "Quand est émis le 1er globule polaire ? Le 2e ?",
-   "a": "Quelques heures avant l’ovulation ; pendant la fécondation."
+   "a": "Quelques heures avant l’ovulation ; pendant la fécondation.",
+   "f": 3
   },
   {
    "q": "Cycle de 32 jours : jour de l’ovulation ?",
-   "a": "J18 (32 − 14)."
+   "a": "J18 (32 − 14).",
+   "f": 4
   },
   {
    "q": "Quel type de rétrocontrôle entre J12 et J14 ? Exercé par quoi ?",
-   "a": "RC (+) d’un taux élevé d’œstradiol (follicule mûr)."
+   "a": "RC (+) d’un taux élevé d’œstradiol (follicule mûr).",
+   "f": 4
   },
   {
    "q": "Pourquoi pas de 2e ovulation en phase lutéale ?",
-   "a": "La progestérone bloque le RC (+) de l’œstradiol."
+   "a": "La progestérone bloque le RC (+) de l’œstradiol.",
+   "f": 4
   },
   {
    "q": "Qu’est-ce qui déclenche les règles ?",
-   "a": "La chute de E2 et de P due à la régression du corps jaune."
+   "a": "La chute de E2 et de P due à la régression du corps jaune.",
+   "f": 4
   },
   {
    "q": "Où se fait la capacitation ? La décapacitation ?",
-   "a": "Épididyme ; urètre (levée en traversant la glaire)."
+   "a": "Épididyme ; urètre (levée en traversant la glaire).",
+   "f": 5
   },
   {
    "q": "Quelles enzymes assurent la monospermie ?",
-   "a": "Celles des granules corticaux (réaction corticale)."
+   "a": "Celles des granules corticaux (réaction corticale).",
+   "f": 5
   },
   {
    "q": "Ordre : caryogamie, réaction acrosomique, 2e globule polaire, reconnaissance.",
-   "a": "Reconnaissance → réaction acrosomique → 2e globule polaire → caryogamie."
+   "a": "Reconnaissance → réaction acrosomique → 2e globule polaire → caryogamie.",
+   "f": 5
   },
   {
    "q": "Qui détermine le sexe de l’enfant et pourquoi ?",
-   "a": "Le spermatozoïde : il apporte X ou Y ; l’ovocyte apporte toujours X."
+   "a": "Le spermatozoïde : il apporte X ou Y ; l’ovocyte apporte toujours X.",
+   "f": 5
   },
   {
    "q": "Ovariectomie à la 13e semaine de grossesse : conséquence ?",
-   "a": "Aucune : le placenta sécrète E2 + P depuis la 11e semaine."
+   "a": "Aucune : le placenta sécrète E2 + P depuis la 11e semaine.",
+   "f": 6
   },
   {
    "q": "Les 5 étapes de l’analyse de l’ADN ?",
-   "a": "Extraction-fragmentation, électrophorèse, transfert, dénaturation + sonde, autoradiographie."
+   "a": "Extraction-fragmentation, électrophorèse, transfert, dénaturation + sonde, autoradiographie.",
+   "f": 7
   },
   {
    "q": "Une fille atteinte a un père sain : quelle hypothèse est rejetée ?",
-   "a": "Récessive liée à X (et liée à Y)."
+   "a": "Récessive liée à X (et liée à Y).",
+   "f": 7
   },
   {
    "q": "Un homme sain possède deux allèles différents : que conclure ?",
-   "a": "Le gène est autosomal."
+   "a": "Le gène est autosomal.",
+   "f": 7
   },
   {
    "q": "Risque pour un enfant de deux cousins germains dont un oncle est atteint ?",
-   "a": "1/36."
+   "a": "1/36.",
+   "f": 7
   },
   {
    "q": "Origine de la trisomie 21 ?",
-   "a": "Non-disjonction des chromosomes 21 lors de la méiose d’un parent."
+   "a": "Non-disjonction des chromosomes 21 lors de la méiose d’un parent.",
+   "f": 7
   },
   {
    "q": "Définis une hormone.",
-   "a": "Substance sécrétée par des cellules endocrines dans le sang, qui agit à distance sur des cellules cibles possédant des récepteurs spécifiques."
+   "a": "Substance sécrétée par des cellules endocrines dans le sang, qui agit à distance sur des cellules cibles possédant des récepteurs spécifiques.",
+   "f": 2
   },
   {
    "q": "Qu’est-ce qu’un rétrocontrôle négatif ?",
-   "a": "Le taux élevé d’une hormone diminue l’activité de la glande qui la commande : le taux se stabilise."
+   "a": "Le taux élevé d’une hormone diminue l’activité de la glande qui la commande : le taux se stabilise.",
+   "f": 2
   },
   {
    "q": "Qu’est-ce qu’un rétrocontrôle positif ?",
-   "a": "Le taux élevé d’une hormone augmente l’activité de la glande qui la commande : il provoque un pic."
+   "a": "Le taux élevé d’une hormone augmente l’activité de la glande qui la commande : il provoque un pic.",
+   "f": 2
   },
   {
    "q": "Que signifie « levée du rétrocontrôle » ?",
-   "a": "On supprime le frein (castration, ovariectomie, ménopause) : FSH et LH augmentent ; ce n’est pas une stimulation."
+   "a": "On supprime le frein (castration, ovariectomie, ménopause) : FSH et LH augmentent ; ce n’est pas une stimulation.",
+   "f": 2
   },
   {
    "q": "Pourquoi le testicule est-il une glande mixte ?",
-   "a": "Exocrine : spermatozoïdes (tubes séminifères) ; endocrine : testostérone (cellules de Leydig)."
+   "a": "Exocrine : spermatozoïdes (tubes séminifères) ; endocrine : testostérone (cellules de Leydig).",
+   "f": 3
   },
   {
    "q": "Qu’est-ce que la capacitation ?",
-   "a": "Acquisition du pouvoir fécondant dans l’épididyme : mobilité + antigène de reconnaissance."
+   "a": "Acquisition du pouvoir fécondant dans l’épididyme : mobilité + antigène de reconnaissance.",
+   "f": 5
   },
   {
    "q": "Définis une sonde moléculaire.",
-   "a": "Séquence de nucléotides marquée radioactivement, complémentaire du gène recherché, qui s’hybride avec lui."
+   "a": "Séquence de nucléotides marquée radioactivement, complémentaire du gène recherché, qui s’hybride avec lui.",
+   "f": 7
   },
   {
    "q": "Définis une enzyme de restriction.",
-   "a": "Enzyme bactérienne qui coupe l’ADN au niveau de séquences précises."
+   "a": "Enzyme bactérienne qui coupe l’ADN au niveau de séquences précises.",
+   "f": 7
   },
   {
    "q": "Qu’est-ce qu’un mariage consanguin ?",
-   "a": "Union de deux individus apparentés ayant au moins un ancêtre commun ; il augmente le risque de maladie récessive."
+   "a": "Union de deux individus apparentés ayant au moins un ancêtre commun ; il augmente le risque de maladie récessive.",
+   "f": 7
   },
   {
    "q": "Cellule diploïde / haploïde ?",
-   "a": "Diploïde : chromosomes par paires (2n = 46). Haploïde : un chromosome de chaque paire (n = 23)."
+   "a": "Diploïde : chromosomes par paires (2n = 46). Haploïde : un chromosome de chaque paire (n = 23).",
+   "f": 1
   },
   {
    "q": "Rôles de la HCG ?",
-   "a": "Sécrétée par le trophoblaste, action voisine de la LH : maintient le corps jaune, qui continue à sécréter E2 + P."
+   "a": "Sécrétée par le trophoblaste, action voisine de la LH : maintient le corps jaune, qui continue à sécréter E2 + P.",
+   "f": 6
   },
   {
    "q": "Les 3 rôles du placenta ?",
-   "a": "Nutritif (échanges), protecteur (anticorps ; barrière imparfaite), endocrine (HCG puis E2 + P dès la 11e semaine)."
+   "a": "Nutritif (échanges), protecteur (anticorps ; barrière imparfaite), endocrine (HCG puis E2 + P dès la 11e semaine).",
+   "f": 6
   },
   {
    "q": "Les 3 difficultés de la génétique humaine ?",
-   "a": "Croisements impossibles à diriger ; longue durée de génération et faible fécondité (pas de statistique) ; garniture chromosomique complexe."
+   "a": "Croisements impossibles à diriger ; longue durée de génération et faible fécondité (pas de statistique) ; garniture chromosomique complexe.",
+   "f": 7
   },
   {
    "q": "Comment surmonte-t-on ces difficultés ?",
-   "a": "Enquêtes familiales (arbre généalogique), caryotypes, analyse de l’ADN."
+   "a": "Enquêtes familiales (arbre généalogique), caryotypes, analyse de l’ADN.",
+   "f": 7
   },
   {
    "q": "Sur un arbre, quel contre-exemple rejette « lié à Y » ?",
-   "a": "Une femme atteinte, ou un fils atteint dont le père est sain."
+   "a": "Une femme atteinte, ou un fils atteint dont le père est sain.",
+   "f": 7
   },
   {
    "q": "Quel contre-exemple rejette « récessif lié à X » ?",
-   "a": "Une fille atteinte de père sain, ou une mère atteinte qui a un fils sain."
+   "a": "Une fille atteinte de père sain, ou une mère atteinte qui a un fils sain.",
+   "f": 7
   },
   {
    "q": "Quel contre-exemple rejette « dominant lié à X » ?",
-   "a": "Un fils atteint de mère saine, ou un père atteint qui a une fille saine."
+   "a": "Un fils atteint de mère saine, ou un père atteint qui a une fille saine.",
+   "f": 7
   },
   {
    "q": "Pourquoi l’arbre seul ne rejette-t-il jamais « récessif autosomal » ?",
-   "a": "Tout sain peut être hétérozygote : il faut une donnée (individu sans l’allèle, électrophorèse)."
+   "a": "Tout sain peut être hétérozygote : il faut une donnée (individu sans l’allèle, électrophorèse).",
+   "f": 7
   },
   {
    "q": "Un homme possède deux allèles différents d’un gène. Conclusion ?",
-   "a": "Le gène est autosomal (un homme n’a qu’un X et qu’un Y)."
+   "a": "Le gène est autosomal (un homme n’a qu’un X et qu’un Y).",
+   "f": 7
   },
   {
    "q": "Un père homozygote n’a pas transmis son seul allèle à son fils. Conclusion ?",
-   "a": "Le fils a reçu Y : le gène est porté par X."
+   "a": "Le fils a reçu Y : le gène est porté par X.",
+   "f": 7
   },
   {
    "q": "Une fille n’a aucun exemplaire du gène. Conclusion ?",
-   "a": "Le gène est porté par Y."
+   "a": "Le gène est porté par Y.",
+   "f": 7
   },
   {
    "q": "Que porte le 2e globule polaire ?",
-   "a": "Le même allèle que l’ovule fécondé : l’allèle transmis par la mère."
+   "a": "Le même allèle que l’ovule fécondé : l’allèle transmis par la mère.",
+   "f": 7
   },
   {
    "q": "D’où vient le risque 1/36 pour des cousins germains ?",
-   "a": "Chaque cousin est porteur avec 2/3 × 1/2 = 1/3 (oncle atteint) ; 1/3 × 1/3 × 1/4 = 1/36."
+   "a": "Chaque cousin est porteur avec 2/3 × 1/2 = 1/3 (oncle atteint) ; 1/3 × 1/3 × 1/4 = 1/36.",
+   "f": 7
   },
   {
    "q": "Pourquoi HbA et HbS se séparent-elles à l’électrophorèse ?",
-   "a": "HbA, plus électronégative, migre plus vite que HbS."
+   "a": "HbA, plus électronégative, migre plus vite que HbS.",
+   "f": 7
   },
   {
    "q": "Quels couples sont dits « à risque » ?",
-   "a": "Femme âgée, mariage consanguin, antécédents familiaux : diagnostic prénatal conseillé."
+   "a": "Femme âgée, mariage consanguin, antécédents familiaux : diagnostic prénatal conseillé.",
+   "f": 7
   },
   {
    "q": "Formule chromosomique d’un garçon trisomique 21 ?",
-   "a": "2n + 1 = 47 = 45 + XY."
+   "a": "2n + 1 = 47 = 45 + XY.",
+   "f": 7
   },
   {
    "q": "Signature d’une maladie dominante liée à X ?",
-   "a": "Le père atteint transmet à toutes ses filles et à aucun fils (ex. : hypophosphatémie)."
+   "a": "Le père atteint transmet à toutes ses filles et à aucun fils (ex. : hypophosphatémie).",
+   "f": 7
+  },
+  {
+   "q": "Définis la méiose.",
+   "a": "Deux divisions successives (DR puis DE) précédées d’une seule réplication : une cellule 2n donne 4 cellules n.",
+   "f": 1
+  },
+  {
+   "q": "Qu’est-ce qu’une division réductionnelle ?",
+   "a": "La 1re division de la méiose : elle sépare les chromosomes homologues, 2n → n chromosomes encore doubles.",
+   "f": 1
+  },
+  {
+   "q": "Qu’est-ce qu’une division équationnelle ?",
+   "a": "La 2e division de la méiose : elle sépare les chromatides sœurs, comme une mitose, sans changer n.",
+   "f": 1
+  },
+  {
+   "q": "Y a-t-il une réplication de l’ADN entre la DR et la DE ?",
+   "a": "Non : l’interphase entre les deux divisions est courte et sans synthèse d’ADN.",
+   "f": 1
+  },
+  {
+   "q": "Quand l’ADN se réplique-t-il avant la méiose ?",
+   "a": "Pendant l’interphase (phase S) qui précède la DR : la quantité passe de 2q à 4q.",
+   "f": 1
+  },
+  {
+   "q": "Qu’est-ce que des chromosomes homologues ?",
+   "a": "Les deux chromosomes d’une même paire : même forme, mêmes gènes, l’un d’origine paternelle, l’autre maternelle.",
+   "f": 1
+  },
+  {
+   "q": "Qu’est-ce qu’une tétrade (bivalent) ?",
+   "a": "Deux chromosomes homologues appariés en prophase I : 4 chromatides.",
+   "f": 1
+  },
+  {
+   "q": "Combien de tétrades en prophase I chez l’humain ?",
+   "a": "23.",
+   "f": 1
+  },
+  {
+   "q": "Que se passe-t-il en prophase I ?",
+   "a": "Condensation des chromosomes, appariement des homologues en tétrades, disparition de l’enveloppe nucléaire, formation du fuseau.",
+   "f": 1
+  },
+  {
+   "q": "Que se passe-t-il en métaphase I ?",
+   "a": "Les tétrades se placent de part et d’autre du plan équatorial (plaque équatoriale).",
+   "f": 1
+  },
+  {
+   "q": "Que se passe-t-il en anaphase I ?",
+   "a": "Les homologues se séparent et migrent vers les pôles opposés ; chaque chromosome reste double.",
+   "f": 1
+  },
+  {
+   "q": "Que se passe-t-il en anaphase II ?",
+   "a": "Les centromères se divisent : les chromatides sœurs se séparent et migrent vers les pôles.",
+   "f": 1
+  },
+  {
+   "q": "Métaphase I ou métaphase II : comment les distinguer sur un schéma ?",
+   "a": "Métaphase I : chromosomes par paires (tétrades) de part et d’autre de l’équateur. Métaphase II : n chromosomes doubles alignés, centromères sur l’équateur.",
+   "f": 1
+  },
+  {
+   "q": "Quantité d’ADN d’une cellule en fin de télophase I ?",
+   "a": "2q (n chromosomes doubles).",
+   "f": 1
+  },
+  {
+   "q": "Quantité d’ADN d’un gamète ?",
+   "a": "q (n chromosomes simples).",
+   "f": 1
+  },
+  {
+   "q": "Sur une courbe d’ADN, que représente le passage de 2q à 4q ?",
+   "a": "La réplication de l’ADN pendant l’interphase.",
+   "f": 1
+  },
+  {
+   "q": "Sur une courbe d’ADN, que représentent les deux chutes successives ?",
+   "a": "4q → 2q à la fin de la DR ; 2q → q à la fin de la DE.",
+   "f": 1
+  },
+  {
+   "q": "Quel est l’intérêt de la méiose ?",
+   "a": "Produire des gamètes haploïdes : la fécondation rétablit la diploïdie et le nombre de chromosomes reste constant d’une génération à l’autre.",
+   "f": 1
+  },
+  {
+   "q": "Différence essentielle entre mitose et méiose ?",
+   "a": "Mitose : 1 division, 2 cellules identiques 2n. Méiose : 2 divisions, 4 cellules n génétiquement différentes.",
+   "f": 1
+  },
+  {
+   "q": "Qu’est-ce qu’une chromatide ?",
+   "a": "Une des deux copies identiques d’un chromosome répliqué, reliées par le centromère.",
+   "f": 1
+  },
+  {
+   "q": "Combien de chromatides dans une cellule 2n en prophase I humaine ?",
+   "a": "92 (46 chromosomes doubles).",
+   "f": 1
+  },
+  {
+   "q": "Qu’est-ce que le brassage interchromosomique ?",
+   "a": "La répartition au hasard des chromosomes homologues de chaque paire à l’anaphase I : 2²³ combinaisons de gamètes.",
+   "f": 1
+  },
+  {
+   "q": "Combien de gamètes différents un humain peut-il produire par le seul brassage interchromosomique ?",
+   "a": "2²³ ≈ 8 millions.",
+   "f": 1
+  },
+  {
+   "q": "Qu’est-ce que la GnRH ?",
+   "a": "La gonadolibérine : neurohormone sécrétée par l’hypothalamus, qui stimule la sécrétion de FSH et de LH par l’antéhypophyse.",
+   "f": 2
+  },
+  {
+   "q": "Comment la GnRH est-elle sécrétée ?",
+   "a": "De façon pulsatile, environ un pulse toutes les 90 minutes.",
+   "f": 2
+  },
+  {
+   "q": "Que se passe-t-il si on injecte de la GnRH en continu ?",
+   "a": "Les cellules de l’hypophyse se désensibilisent : FSH et LH s’effondrent.",
+   "f": 2
+  },
+  {
+   "q": "Par quel chemin la GnRH atteint-elle l’hypophyse ?",
+   "a": "Par le système porte hypothalamo-hypophysaire (sang).",
+   "f": 2
+  },
+  {
+   "q": "Que signifie CHH ?",
+   "a": "Complexe hypothalamo-hypophysaire.",
+   "f": 2
+  },
+  {
+   "q": "Quelles sont les deux gonadostimulines ?",
+   "a": "FSH (hormone folliculo-stimulante) et LH (hormone lutéinisante), sécrétées par l’antéhypophyse.",
+   "f": 2
+  },
+  {
+   "q": "Cible et effet de la LH chez l’homme ?",
+   "a": "Cellules de Leydig : sécrétion de testostérone.",
+   "f": 2
+  },
+  {
+   "q": "Cible et effet de la FSH chez l’homme ?",
+   "a": "Cellules de Sertoli : sécrétion d’ABP et d’inhibine, soutien de la spermatogenèse.",
+   "f": 2
+  },
+  {
+   "q": "Qu’est-ce que l’ABP ?",
+   "a": "Androgen Binding Protein : protéine sécrétée par les cellules de Sertoli, qui fixe et concentre la testostérone dans les tubes séminifères.",
+   "f": 2
+  },
+  {
+   "q": "Rôles de la testostérone ?",
+   "a": "Spermatogenèse (avec l’ABP), développement des caractères sexuels secondaires, fonctionnement des glandes annexes, RC (−) sur le CHH.",
+   "f": 2
+  },
+  {
+   "q": "Taux sanguin normal de testostérone chez l’homme ?",
+   "a": "Environ 7 ng·mL⁻¹, relativement constant.",
+   "f": 2
+  },
+  {
+   "q": "Sur quoi la testostérone exerce-t-elle un rétrocontrôle négatif ?",
+   "a": "Sur l’hypothalamus (GnRH) et l’hypophyse (surtout la LH).",
+   "f": 2
+  },
+  {
+   "q": "Pourquoi le taux de testostérone reste-t-il constant ?",
+   "a": "Grâce au rétrocontrôle négatif qu’elle exerce sur le CHH.",
+   "f": 2
+  },
+  {
+   "q": "Effet d’une castration sur LH et FSH ?",
+   "a": "Elles augmentent : levée du rétrocontrôle négatif de la testostérone et de l’inhibine.",
+   "f": 2
+  },
+  {
+   "q": "Castration puis injection de testostérone : effet sur la LH ?",
+   "a": "La LH redescend : le rétrocontrôle négatif est rétabli.",
+   "f": 2
+  },
+  {
+   "q": "Effet de la destruction de l’hypophyse sur les testicules ?",
+   "a": "Atrophie, arrêt de la spermatogenèse et de la sécrétion de testostérone.",
+   "f": 2
+  },
+  {
+   "q": "Effet d’une lésion de l’hypothalamus sur la sécrétion de FSH et LH ?",
+   "a": "Elle chute : plus de GnRH.",
+   "f": 2
+  },
+  {
+   "q": "Rôle des cellules de Sertoli ?",
+   "a": "Nourrir et soutenir les cellules germinales, sécréter ABP et inhibine, former la barrière hémato-testiculaire.",
+   "f": 2
+  },
+  {
+   "q": "Où sont les cellules de Leydig ?",
+   "a": "Dans le tissu interstitiel, entre les tubes séminifères, près des capillaires.",
+   "f": 2
+  },
+  {
+   "q": "Chez la femme, que fait la FSH ?",
+   "a": "Stimule la croissance des follicules et leur sécrétion d’œstradiol.",
+   "f": 2
+  },
+  {
+   "q": "Chez la femme, que fait la LH ?",
+   "a": "Son pic déclenche l’ovulation et la reprise de la méiose ; elle transforme le follicule rompu en corps jaune.",
+   "f": 2
+  },
+  {
+   "q": "Effet d’un faible taux d’œstradiol sur le CHH ?",
+   "a": "Rétrocontrôle négatif : FSH et LH restent basses.",
+   "f": 2
+  },
+  {
+   "q": "À quelle condition l’œstradiol exerce-t-il un rétrocontrôle positif ?",
+   "a": "Taux élevé (au-dessus d’un seuil, ≈ 200 pg·mL⁻¹) pendant assez longtemps (≈ 2 jours), sans progestérone.",
+   "f": 2
+  },
+  {
+   "q": "Effet de l’association œstradiol + progestérone sur le CHH ?",
+   "a": "Rétrocontrôle négatif fort ; la progestérone empêche le RC (+) de l’œstradiol.",
+   "f": 2
+  },
+  {
+   "q": "Effet de l’ovariectomie sur FSH et LH ?",
+   "a": "Elles augmentent fortement et ne sont plus cycliques : levée du rétrocontrôle.",
+   "f": 2
+  },
+  {
+   "q": "Pourquoi FSH et LH sont-elles élevées après la ménopause ?",
+   "a": "L’ovaire ne sécrète plus d’hormones : le rétrocontrôle négatif est levé.",
+   "f": 2
+  },
+  {
+   "q": "Que montre la greffe d’un ovaire chez une femelle ovariectomisée ?",
+   "a": "Le retour des cycles : l’ovaire agit par voie sanguine (hormones).",
+   "f": 2
+  },
+  {
+   "q": "Qu’est-ce qu’une cellule cible ?",
+   "a": "Une cellule qui possède des récepteurs spécifiques d’une hormone.",
+   "f": 2
+  },
+  {
+   "q": "Quels organes sont des cibles de FSH et LH ?",
+   "a": "Les gonades seulement (testicules, ovaires) : jamais l’utérus.",
+   "f": 2
+  },
+  {
+   "q": "Quelles hormones agissent sur l’utérus ?",
+   "a": "L’œstradiol et la progestérone (puis, pendant la grossesse, celles du placenta).",
+   "f": 2
+  },
+  {
+   "q": "Qu’est-ce que la puberté du point de vue hormonal ?",
+   "a": "Le démarrage de la sécrétion pulsatile de GnRH, qui active FSH, LH et les gonades.",
+   "f": 2
+  },
+  {
+   "q": "Où se déroule la spermatogenèse ?",
+   "a": "Dans les tubes séminifères des testicules, de la périphérie vers la lumière.",
+   "f": 3
+  },
+  {
+   "q": "Durée de la spermatogenèse humaine ?",
+   "a": "Environ 74 jours.",
+   "f": 3
+  },
+  {
+   "q": "Les 4 phases de la spermatogenèse ?",
+   "a": "Multiplication (mitoses des spermatogonies), accroissement (spermatocytes I), maturation (méiose), différenciation (spermiogenèse).",
+   "f": 3
+  },
+  {
+   "q": "Qu’est-ce que la spermiogenèse ?",
+   "a": "La différenciation d’une spermatide en spermatozoïde, sans division : acrosome, flagelle, perte de cytoplasme.",
+   "f": 3
+  },
+  {
+   "q": "Combien de spermatozoïdes donne un spermatocyte I ?",
+   "a": "4.",
+   "f": 3
+  },
+  {
+   "q": "Combien d’ovules (ovotides) donne un ovocyte I ?",
+   "a": "Un seul, plus 2 ou 3 globules polaires.",
+   "f": 3
+  },
+  {
+   "q": "D’où vient l’acrosome ?",
+   "a": "De l’appareil de Golgi de la spermatide.",
+   "f": 3
+  },
+  {
+   "q": "Rôle de l’acrosome ?",
+   "a": "Contenir les enzymes qui digèrent la zone pellucide.",
+   "f": 3
+  },
+  {
+   "q": "Rôle de la pièce intermédiaire du spermatozoïde ?",
+   "a": "Elle contient les mitochondries qui fournissent l’énergie (ATP) au flagelle.",
+   "f": 3
+  },
+  {
+   "q": "Les 3 parties d’un spermatozoïde ?",
+   "a": "Tête (noyau + acrosome), pièce intermédiaire (mitochondries), flagelle.",
+   "f": 3
+  },
+  {
+   "q": "Taille d’un spermatozoïde et d’un ovocyte II ?",
+   "a": "≈ 60 µm ; ≈ 100 à 120 µm.",
+   "f": 3
+  },
+  {
+   "q": "Quand l’ovogenèse commence-t-elle ?",
+   "a": "Avant la naissance, pendant la vie fœtale.",
+   "f": 3
+  },
+  {
+   "q": "Combien d’ovocytes au 7e mois de vie fœtale, à la naissance, à la puberté ?",
+   "a": "≈ 7 millions ; ≈ 1 million ; ≈ 40 000 (chiffres du cours).",
+   "f": 3
+  },
+  {
+   "q": "Combien d’ovocytes seront ovulés pendant la vie ?",
+   "a": "Environ 400 ; les autres dégénèrent (atrésie).",
+   "f": 3
+  },
+  {
+   "q": "Qu’est-ce que l’atrésie folliculaire ?",
+   "a": "La dégénérescence des follicules qui n’arrivent pas à l’ovulation.",
+   "f": 3
+  },
+  {
+   "q": "Quelle différence entre spermatogenèse et ovogenèse pour la durée ?",
+   "a": "Spermatogenèse continue de la puberté à la mort ; ovogenèse : stock fixé avant la naissance, cyclique, s’arrête à la ménopause.",
+   "f": 3
+  },
+  {
+   "q": "Pourquoi l’ovocyte est-il gros ?",
+   "a": "La division du cytoplasme est inégale : l’ovocyte garde les réserves, les globules polaires n’ont presque pas de cytoplasme.",
+   "f": 3
+  },
+  {
+   "q": "Ordre des follicules au cours de leur évolution ?",
+   "a": "Primordial → primaire → secondaire (pré-antral) → tertiaire (cavitaire) → mûr (de De Graaf).",
+   "f": 3
+  },
+  {
+   "q": "Caractéristique d’un follicule primordial ?",
+   "a": "Un ovocyte I entouré d’une seule couche de cellules folliculaires aplaties.",
+   "f": 3
+  },
+  {
+   "q": "Caractéristique d’un follicule cavitaire (tertiaire) ?",
+   "a": "Il possède un antre rempli de liquide folliculaire.",
+   "f": 3
+  },
+  {
+   "q": "Taille d’un follicule mûr ?",
+   "a": "Environ 2 cm ; il fait saillie à la surface de l’ovaire.",
+   "f": 3
+  },
+  {
+   "q": "Que sont les thèques ?",
+   "a": "Les enveloppes du follicule : thèque interne (sécrétrice, avec la granulosa elle produit l’œstradiol) et thèque externe (fibreuse).",
+   "f": 3
+  },
+  {
+   "q": "Qu’est-ce que la granulosa ?",
+   "a": "Les couches de cellules folliculaires qui entourent l’ovocyte dans le follicule.",
+   "f": 3
+  },
+  {
+   "q": "Qu’est-ce que la corona radiata ?",
+   "a": "La couche de cellules folliculaires qui reste autour de l’ovocyte expulsé.",
+   "f": 3
+  },
+  {
+   "q": "Qu’est-ce que la zone pellucide ?",
+   "a": "L’enveloppe glycoprotéique qui entoure l’ovocyte ; elle porte les récepteurs des spermatozoïdes.",
+   "f": 3
+  },
+  {
+   "q": "Qu’est-ce que le cumulus oophorus ?",
+   "a": "L’amas de cellules de la granulosa qui porte l’ovocyte dans l’antre du follicule mûr.",
+   "f": 3
+  },
+  {
+   "q": "Ploïdie et stade d’une spermatogonie ?",
+   "a": "2n, chromosomes simples : cellule souche qui se multiplie par mitoses.",
+   "f": 3
+  },
+  {
+   "q": "Qu’est-ce qu’un globule polaire ?",
+   "a": "Une petite cellule sans réserves issue de la division inégale de l’ovocyte ; elle dégénère.",
+   "f": 3
+  },
+  {
+   "q": "Le spermatozoïde est-il fécondant à la sortie du testicule ?",
+   "a": "Non : il acquiert mobilité et pouvoir fécondant dans l’épididyme, puis la capacitation dans les voies génitales.",
+   "f": 3
+  },
+  {
+   "q": "Rôle des glandes annexes (vésicules séminales, prostate) ?",
+   "a": "Produire le liquide séminal qui nourrit et transporte les spermatozoïdes.",
+   "f": 3
+  },
+  {
+   "q": "Durée moyenne d’un cycle sexuel ?",
+   "a": "28 jours ; il commence le premier jour des règles.",
+   "f": 4
+  },
+  {
+   "q": "Les deux phases du cycle ovarien ?",
+   "a": "Phase folliculaire (avant l’ovulation) et phase lutéale (après, avec le corps jaune).",
+   "f": 4
+  },
+  {
+   "q": "Quelle phase a une durée constante ?",
+   "a": "La phase lutéale : 14 jours.",
+   "f": 4
+  },
+  {
+   "q": "Cycle de 25 jours : jour de l’ovulation ?",
+   "a": "J11 (25 − 14).",
+   "f": 4
+  },
+  {
+   "q": "Cycle de 35 jours : jour de l’ovulation ?",
+   "a": "J21 (35 − 14).",
+   "f": 4
+  },
+  {
+   "q": "Quel est l’intervalle entre le pic de LH et l’ovulation ?",
+   "a": "Environ 36 heures après le début du pic (≈ 24 h après son sommet).",
+   "f": 4
+  },
+  {
+   "q": "Qu’est-ce que le corps jaune ?",
+   "a": "Le follicule rompu après l’ovulation, transformé sous l’effet de la LH ; il sécrète progestérone et œstradiol.",
+   "f": 4
+  },
+  {
+   "q": "Que devient le corps jaune s’il n’y a pas de fécondation ?",
+   "a": "Il régresse vers J26 (corps blanc) : chute de E2 et P.",
+   "f": 4
+  },
+  {
+   "q": "Quand l’œstradiol est-il au maximum ?",
+   "a": "Juste avant l’ovulation (pic ≈ 250 pg·mL⁻¹), avec un 2e pic plus faible en phase lutéale.",
+   "f": 4
+  },
+  {
+   "q": "Quand la progestérone est-elle au maximum ?",
+   "a": "En phase lutéale, vers J21 (≈ 15 ng·mL⁻¹).",
+   "f": 4
+  },
+  {
+   "q": "Qui sécrète l’œstradiol en phase folliculaire ?",
+   "a": "Les cellules de la granulosa et de la thèque interne des follicules en croissance.",
+   "f": 4
+  },
+  {
+   "q": "Effet de l’œstradiol sur l’endomètre ?",
+   "a": "Régénération et prolifération : la muqueuse s’épaissit.",
+   "f": 4
+  },
+  {
+   "q": "Effet de la progestérone sur l’endomètre ?",
+   "a": "Elle le rend sécrétoire : glandes tortueuses, vaisseaux spiralés, « dentelle utérine » prête à la nidation.",
+   "f": 4
+  },
+  {
+   "q": "Épaisseur de l’endomètre en fin de cycle ?",
+   "a": "Environ 7 mm.",
+   "f": 4
+  },
+  {
+   "q": "Effet de l’œstradiol sur la glaire cervicale ?",
+   "a": "Glaire abondante, filante, à mailles lâches : perméable aux spermatozoïdes autour de l’ovulation.",
+   "f": 4
+  },
+  {
+   "q": "Effet de la progestérone sur la glaire cervicale ?",
+   "a": "Glaire épaisse, à mailles serrées : imperméable aux spermatozoïdes.",
+   "f": 4
+  },
+  {
+   "q": "Effet de la progestérone sur le myomètre ?",
+   "a": "Elle diminue sa contractilité (repos utérin, favorable à la nidation).",
+   "f": 4
+  },
+  {
+   "q": "Pourquoi la température monte-t-elle après l’ovulation ?",
+   "a": "La progestérone est thermogène : la température dépasse 37 °C en phase lutéale.",
+   "f": 4
+  },
+  {
+   "q": "À quoi sert la courbe de température ?",
+   "a": "À repérer l’ovulation a posteriori : elle précède la montée de température.",
+   "f": 4
+  },
+  {
+   "q": "Que se passe-t-il pendant les règles ?",
+   "a": "Desquamation de la couche superficielle de l’endomètre avec saignement.",
+   "f": 4
+  },
+  {
+   "q": "Pourquoi la FSH remonte-t-elle en fin de cycle ?",
+   "a": "La chute de E2 et de P lève le rétrocontrôle négatif : un nouveau groupe de follicules est recruté.",
+   "f": 4
+  },
+  {
+   "q": "Qu’est-ce que le follicule dominant ?",
+   "a": "Le seul follicule du groupe recruté qui poursuit sa croissance jusqu’à l’ovulation ; les autres subissent l’atrésie.",
+   "f": 4
+  },
+  {
+   "q": "Que déclenche le pic de LH ?",
+   "a": "L’ovulation, la reprise de la méiose (fin de la DR, 1er globule polaire) et la formation du corps jaune.",
+   "f": 4
+  },
+  {
+   "q": "Que se passe-t-il au niveau de l’ovocyte avant l’ovulation ?",
+   "a": "Il achève la DR, émet le 1er globule polaire et se bloque en métaphase II.",
+   "f": 4
+  },
+  {
+   "q": "Cycle utérin : les 3 phases ?",
+   "a": "Menstruelle (règles), proliférative (E2), sécrétoire (E2 + P).",
+   "f": 4
+  },
+  {
+   "q": "Où a lieu la fécondation ?",
+   "a": "Dans le tiers supérieur de la trompe (ampoule).",
+   "f": 5
+  },
+  {
+   "q": "Durée de survie du spermatozoïde et de l’ovocyte II dans les voies féminines ?",
+   "a": "Spermatozoïde : environ 3 jours ; ovocyte II : 1 à 2 jours.",
+   "f": 5
+  },
+  {
+   "q": "Pendant quelle période un rapport peut-il être fécondant ?",
+   "a": "De J−3 à J+2 par rapport à l’ovulation.",
+   "f": 5
+  },
+  {
+   "q": "Caractéristiques d’un sperme normal ?",
+   "a": "Plus de 60 millions de spermatozoïdes par mL, plus de 50 % mobiles, plus de 60 % de formes normales.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que l’oligospermie ? L’azoospermie ?",
+   "a": "Trop peu de spermatozoïdes ; absence totale de spermatozoïdes.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que la réaction acrosomique ?",
+   "a": "L’exocytose des enzymes de l’acrosome au contact de la zone pellucide, qui permet au spermatozoïde de la traverser.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce qui déclenche la réaction acrosomique ?",
+   "a": "La fixation du spermatozoïde sur les récepteurs spécifiques de la zone pellucide.",
+   "f": 5
+  },
+  {
+   "q": "Pourquoi la fécondation est-elle spécifique de l’espèce ?",
+   "a": "Il faut une reconnaissance entre l’antigène du spermatozoïde et les récepteurs de la zone pellucide propres à l’espèce.",
+   "f": 5
+  },
+  {
+   "q": "Que se passe-t-il au moment de la fusion des gamètes ?",
+   "a": "Les membranes fusionnent : le noyau (et le centriole) du spermatozoïde entrent dans l’ovocyte.",
+   "f": 5
+  },
+  {
+   "q": "Conséquences de la fusion sur l’ovocyte ?",
+   "a": "Réaction corticale (blocage de la polyspermie) et reprise de la DE : émission du 2e globule polaire.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que la réaction corticale ?",
+   "a": "L’exocytose des granules corticaux : leurs enzymes modifient la zone pellucide, qui ne fixe plus d’autres spermatozoïdes.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que la polyspermie ? Pourquoi l’éviter ?",
+   "a": "L’entrée de plusieurs spermatozoïdes : l’œuf serait polyploïde et non viable.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce qu’un pronucléus ?",
+   "a": "Le noyau haploïde d’un gamète dans l’œuf, avant la caryogamie : pronucléus mâle et femelle.",
+   "f": 5
+  },
+  {
+   "q": "Que se passe-t-il dans les pronucléi avant la caryogamie ?",
+   "a": "L’ADN se réplique : chacun passe de q à 2q.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que la caryogamie ?",
+   "a": "La mise en commun des chromosomes des deux pronucléi : formation de l’œuf (zygote) 2n.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que la plasmogamie ?",
+   "a": "La fusion des cytoplasmes (et des membranes) des deux gamètes.",
+   "f": 5
+  },
+  {
+   "q": "Formule chromosomique d’un zygote de sexe masculin ?",
+   "a": "2n = 46 = 44 + XY.",
+   "f": 5
+  },
+  {
+   "q": "Quantité d’ADN de l’œuf juste avant sa 1re mitose ?",
+   "a": "4q (les deux pronucléi ont répliqué leur ADN : 2q + 2q).",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que la capacitation (lieu, effet) ?",
+   "a": "Dans les voies génitales féminines (utérus, trompes) : levée de la décapacitation, le spermatozoïde devient fécondant.",
+   "f": 5
+  },
+  {
+   "q": "Rôle de la fécondation pour la diversité génétique ?",
+   "a": "Elle réunit au hasard deux gamètes déjà différents (brassages de la méiose) : chaque œuf est unique.",
+   "f": 5
+  },
+  {
+   "q": "Pourquoi un seul gamète femelle est-il libéré par cycle en général ?",
+   "a": "Un seul follicule dominant atteint la maturité ; les autres dégénèrent.",
+   "f": 5
+  },
+  {
+   "q": "Que se passe-t-il si l’ovocyte II n’est pas fécondé ?",
+   "a": "Il ne termine pas sa méiose et dégénère en 1 à 2 jours.",
+   "f": 5
+  },
+  {
+   "q": "Qu’est-ce que la segmentation ?",
+   "a": "Les premières mitoses de l’œuf, sans augmentation de taille, pendant la migration dans la trompe.",
+   "f": 6
+  },
+  {
+   "q": "Quand la morula se forme-t-elle ?",
+   "a": "Vers le 4e jour : amas plein d’environ 16 cellules.",
+   "f": 6
+  },
+  {
+   "q": "Qu’est-ce qu’un blastocyste ?",
+   "a": "Embryon creux (J5) : trophoblaste en périphérie, bouton embryonnaire, cavité.",
+   "f": 6
+  },
+  {
+   "q": "Quand a lieu la nidation ?",
+   "a": "Vers le 7e jour après la fécondation.",
+   "f": 6
+  },
+  {
+   "q": "Qu’est-ce que la nidation ?",
+   "a": "L’implantation du blastocyste dans l’endomètre en phase sécrétoire.",
+   "f": 6
+  },
+  {
+   "q": "Que devient le trophoblaste ?",
+   "a": "Il participe à la formation du placenta et sécrète la HCG.",
+   "f": 6
+  },
+  {
+   "q": "Que devient le bouton embryonnaire ?",
+   "a": "L’embryon lui-même.",
+   "f": 6
+  },
+  {
+   "q": "Sur quoi repose un test de grossesse ?",
+   "a": "La détection de la HCG dans l’urine ou le sang.",
+   "f": 6
+  },
+  {
+   "q": "Pourquoi n’y a-t-il pas de règles pendant la grossesse ?",
+   "a": "Le corps jaune (maintenu par la HCG), puis le placenta, sécrètent E2 + P en continu : l’endomètre est maintenu.",
+   "f": 6
+  },
+  {
+   "q": "Qu’est-ce que le corps jaune gestatif ?",
+   "a": "Le corps jaune maintenu et stimulé par la HCG au début de la grossesse.",
+   "f": 6
+  },
+  {
+   "q": "Ovariectomie à la 6e semaine de grossesse : conséquence ?",
+   "a": "Avortement : le corps jaune est encore la source indispensable de progestérone.",
+   "f": 6
+  },
+  {
+   "q": "Composition d’une pilule combinée ?",
+   "a": "Un œstrogène de synthèse et un progestatif, pris 21 jours sur 28.",
+   "f": 6
+  },
+  {
+   "q": "Les 3 modes d’action de la pilule combinée ?",
+   "a": "RC (−) permanent sur le CHH (pas de pic de LH, pas d’ovulation), glaire imperméable, endomètre impropre à la nidation.",
+   "f": 6
+  },
+  {
+   "q": "Bonus : Comment agit la micropilule (progestatif seul) ?",
+   "a": "Surtout sur la glaire cervicale, rendue imperméable, et sur l’endomètre ; l’ovulation n’est pas toujours bloquée.",
+   "f": 6
+  },
+  {
+   "q": "Pourquoi des règles pendant la semaine d’arrêt de la pilule ?",
+   "a": "L’arrêt des hormones de synthèse provoque la desquamation de l’endomètre.",
+   "f": 6
+  },
+  {
+   "q": "Comment agit la pilule du lendemain ?",
+   "a": "Forte dose de progestatif : retarde ou empêche l’ovulation, rend l’endomètre impropre à la nidation.",
+   "f": 6
+  },
+  {
+   "q": "Comment agit le stérilet ?",
+   "a": "Il empêche la nidation (et gêne les spermatozoïdes).",
+   "f": 6
+  },
+  {
+   "q": "Qu’est-ce que la FIVETE ?",
+   "a": "Fécondation in vitro et transfert d’embryon : fécondation dans un tube, puis transfert de l’embryon dans l’utérus.",
+   "f": 6
+  },
+  {
+   "q": "Étapes de la FIVETE ?",
+   "a": "Stimulation ovarienne (hormones), recueil des ovocytes par ponction, fécondation in vitro, culture, transfert d’embryons dans l’utérus.",
+   "f": 6
+  },
+  {
+   "q": "Pourquoi stimuler les ovaires avant une FIVETE ?",
+   "a": "Obtenir plusieurs ovocytes mûrs en un seul cycle.",
+   "f": 6
+  },
+  {
+   "q": "Bonus : Qu’est-ce que l’ICSI ?",
+   "a": "Injection d’un spermatozoïde directement dans le cytoplasme de l’ovocyte : utile en cas d’oligospermie sévère.",
+   "f": 6
+  },
+  {
+   "q": "Qu’est-ce que l’insémination artificielle ?",
+   "a": "Dépôt de spermatozoïdes (du conjoint ou d’un donneur) dans l’utérus ; la fécondation reste naturelle, dans la trompe.",
+   "f": 6
+  },
+  {
+   "q": "Causes de stérilité féminine ?",
+   "a": "Absence d’ovulation, trompes obstruées, glaire hostile, endomètre défectueux.",
+   "f": 6
+  },
+  {
+   "q": "Causes de stérilité masculine ?",
+   "a": "Azoospermie, oligospermie, spermatozoïdes peu mobiles ou anormaux, obstruction des voies.",
+   "f": 6
+  },
+  {
+   "q": "Rôle protecteur du placenta et sa limite ?",
+   "a": "Il laisse passer des anticorps maternels ; mais certains virus, l’alcool, la nicotine et des médicaments le traversent.",
+   "f": 6
+  },
+  {
+   "q": "Bonus : Qu’est-ce que l’accouchement du point de vue hormonal ?",
+   "a": "La chute de la progestérone lève le repos utérin ; l’ocytocine provoque les contractions.",
+   "f": 6
+  },
+  {
+   "q": "Qu’est-ce qu’un gène ?",
+   "a": "Un segment d’ADN, situé à un locus précis d’un chromosome, qui détermine un caractère.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’un allèle ?",
+   "a": "Une des versions d’un même gène.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’un locus ?",
+   "a": "L’emplacement précis d’un gène sur un chromosome.",
+   "f": 7
+  },
+  {
+   "q": "Homozygote / hétérozygote ?",
+   "a": "Homozygote : deux allèles identiques. Hétérozygote : deux allèles différents.",
+   "f": 7
+  },
+  {
+   "q": "Génotype / phénotype ?",
+   "a": "Génotype : les allèles d’un individu. Phénotype : le caractère observable.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’un allèle dominant ?",
+   "a": "Un allèle qui s’exprime même à l’état hétérozygote.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’un allèle récessif ?",
+   "a": "Un allèle qui ne s’exprime qu’à l’état homozygote (ou seul chez l’homme pour X).",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’un conducteur (porteur sain) ?",
+   "a": "Un hétérozygote qui porte l’allèle récessif de la maladie sans être malade.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’un hémizygote ?",
+   "a": "Un individu qui n’a qu’un exemplaire du gène : l’homme pour un gène porté par X.",
+   "f": 7
+  },
+  {
+   "q": "Symboles d’un arbre généalogique ?",
+   "a": "Carré : homme ; rond : femme ; symbole plein : atteint ; trait horizontal : union ; trait vertical : descendance.",
+   "f": 7
+  },
+  {
+   "q": "Deux parents sains ont un enfant malade. Conclusion ?",
+   "a": "L’allèle de la maladie est récessif.",
+   "f": 7
+  },
+  {
+   "q": "Deux parents malades ont un enfant sain. Conclusion ?",
+   "a": "L’allèle de la maladie est dominant.",
+   "f": 7
+  },
+  {
+   "q": "Une maladie touche surtout les garçons et saute des générations. Hypothèse privilégiée ?",
+   "a": "Récessive liée à X (mère conductrice).",
+   "f": 7
+  },
+  {
+   "q": "Pourquoi une maladie récessive liée à X touche-t-elle surtout les garçons ?",
+   "a": "Ils n’ont qu’un X : un seul allèle muté suffit ; les filles doivent en avoir deux.",
+   "f": 7
+  },
+  {
+   "q": "Un père atteint d’une maladie récessive liée à X : génotype de ses filles ?",
+   "a": "Toutes conductrices au moins (elles reçoivent son X).",
+   "f": 7
+  },
+  {
+   "q": "Un père transmet-il un gène lié à X à son fils ?",
+   "a": "Non : il transmet son Y à ses fils.",
+   "f": 7
+  },
+  {
+   "q": "Mère conductrice (Xᴺ//Xᵐ) × père sain : risque pour un garçon ?",
+   "a": "1/2.",
+   "f": 7
+  },
+  {
+   "q": "Mère conductrice × père sain : risque pour un enfant (sexe inconnu) ?",
+   "a": "1/4 (1/2 garçon × 1/2).",
+   "f": 7
+  },
+  {
+   "q": "Deux hétérozygotes N//m (récessif autosomal) : risque d’un enfant malade ?",
+   "a": "1/4.",
+   "f": 7
+  },
+  {
+   "q": "Enfant sain de deux hétérozygotes : probabilité qu’il soit porteur ?",
+   "a": "2/3.",
+   "f": 7
+  },
+  {
+   "q": "Malade dominant hétérozygote × sain : risque pour un enfant ?",
+   "a": "1/2.",
+   "f": 7
+  },
+  {
+   "q": "Fréquence des hétérozygotes utilisée pour un récessif rare dans la population ?",
+   "a": "Celle donnée par l’énoncé, souvent 1/50.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’un caryotype ?",
+   "a": "Le classement des chromosomes d’une cellule en métaphase, par paires, selon taille et position du centromère.",
+   "f": 7
+  },
+  {
+   "q": "Pourquoi utilise-t-on la colchicine pour faire un caryotype ?",
+   "a": "Elle bloque les cellules en métaphase, quand les chromosomes sont les plus condensés.",
+   "f": 7
+  },
+  {
+   "q": "Caryotype humain normal ?",
+   "a": "46 chromosomes : 22 paires d’autosomes + XX ou XY.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’une non-disjonction ?",
+   "a": "Deux homologues (en DR) ou deux chromatides (en DE) qui ne se séparent pas : gamète à n + 1 et gamète à n − 1.",
+   "f": 7
+  },
+  {
+   "q": "Formule chromosomique d’une fille trisomique 21 ?",
+   "a": "2n + 1 = 47 = 45 + XX.",
+   "f": 7
+  },
+  {
+   "q": "Pourquoi l’âge maternel augmente-t-il le risque de trisomie 21 ?",
+   "a": "Les ovocytes sont bloqués en prophase I depuis la vie fœtale : plus ils vieillissent, plus la non-disjonction est fréquente.",
+   "f": 7
+  },
+  {
+   "q": "Bonus : Qu’est-ce que le syndrome de Turner ? De Klinefelter ?",
+   "a": "Turner : 45, X0 (femme). Klinefelter : 47, XXY (homme).",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que l’amniocentèse ?",
+   "a": "Prélèvement de liquide amniotique (vers 17 semaines) contenant des cellules fœtales, pour caryotype ou analyse de l’ADN.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que la choriocentèse ?",
+   "a": "Prélèvement de villosités choriales (8 à 10 semaines) : résultat plus précoce.",
+   "f": 7
+  },
+  {
+   "q": "Avantage de la choriocentèse sur l’amniocentèse ?",
+   "a": "Elle se fait plus tôt et donne le résultat plus vite (cellules en division).",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que l’électrophorèse ?",
+   "a": "Séparation de molécules (protéines, fragments d’ADN) dans un champ électrique, selon leur charge et leur taille.",
+   "f": 7
+  },
+  {
+   "q": "Sur une électrophorèse, une bande unique chez un individu signifie ?",
+   "a": "Un seul type d’allèle : homozygote (ou hémizygote chez l’homme pour X).",
+   "f": 7
+  },
+  {
+   "q": "Sur une électrophorèse, deux bandes chez un individu signifient ?",
+   "a": "Il possède deux allèles différents : hétérozygote.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’une autoradiographie ?",
+   "a": "Révélation, sur un film photographique, des bandes où la sonde radioactive s’est fixée.",
+   "f": 7
+  },
+  {
+   "q": "Pourquoi dénature-t-on l’ADN avant d’ajouter la sonde ?",
+   "a": "Pour séparer les deux brins : la sonde simple brin peut s’hybrider à sa séquence complémentaire.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que l’hybridation moléculaire ?",
+   "a": "L’appariement de deux brins d’ADN complémentaires (ici, la sonde et le gène).",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que la drépanocytose ?",
+   "a": "Maladie récessive autosomale : l’allèle S donne une hémoglobine HbS qui déforme les hématies en faucille.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que la myopathie de Duchenne ?",
+   "a": "Maladie récessive liée à X : dégénérescence progressive des muscles.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que l’hémophilie ?",
+   "a": "Maladie récessive liée à X : défaut de coagulation du sang.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce que l’albinisme ?",
+   "a": "Maladie récessive autosomale : absence de mélanine (peau, cheveux, yeux).",
+   "f": 7
+  },
+  {
+   "q": "Exemple de maladie dominante autosomale ?",
+   "a": "La polydactylie (ou la chorée de Huntington).",
+   "f": 7
+  },
+  {
+   "q": "Exemple de caractère lié à Y ?",
+   "a": "L’hypertrichose des oreilles.",
+   "f": 7
+  },
+  {
+   "q": "Comment écrire le génotype d’un homme pour un gène lié à X ?",
+   "a": "Xᴬ//Y ou Xᵃ//Y : un seul allèle.",
+   "f": 7
+  },
+  {
+   "q": "Génotype d’une femme pour un gène lié à Y ?",
+   "a": "X//X : elle n’a aucun exemplaire du gène.",
+   "f": 7
+  },
+  {
+   "q": "Qu’est-ce qu’une mutation ?",
+   "a": "Une modification de la séquence de l’ADN, à l’origine d’un nouvel allèle.",
+   "f": 7
+  },
+  {
+   "q": "Rôle du conseil génétique ?",
+   "a": "Évaluer le risque d’avoir un enfant atteint et proposer, si besoin, un diagnostic prénatal.",
+   "f": 7
+  },
+  {
+   "q": "Pourquoi un sain d’une famille à maladie dominante n’est-il jamais porteur ?",
+   "a": "Porter l’allèle dominant suffit à être malade : sain = homozygote normal.",
+   "f": 7
+  },
+  {
+   "q": "Étape 1 de la méthode d’analyse d’un arbre ?",
+   "a": "Déterminer la dominance ou la récessivité de l’allèle de la maladie.",
+   "f": 7
+  },
+  {
+   "q": "Étape 2 de la méthode ?",
+   "a": "Localiser le gène : tester Y, puis X, puis autosome, avec un contre-exemple pour rejeter.",
+   "f": 7
+  },
+  {
+   "q": "Légende : canal qui collecte les spermatozoïdes à la sortie du testicule ?",
+   "a": "L’épididyme, puis le canal déférent.",
+   "f": 8
+  },
+  {
+   "q": "Légende : trajet des spermatozoïdes du testicule à l’extérieur ?",
+   "a": "Tubes séminifères → épididyme → canal déférent → urètre.",
+   "f": 8
+  },
+  {
+   "q": "Légende : les 3 parties de la trompe ?",
+   "a": "Pavillon, ampoule (où a lieu la fécondation), isthme.",
+   "f": 8
+  },
+  {
+   "q": "Légende : les deux couches de la paroi utérine ?",
+   "a": "Endomètre (muqueuse) et myomètre (muscle).",
+   "f": 8
+  },
+  {
+   "q": "Légende : dans une coupe de tube séminifère, de la périphérie vers la lumière ?",
+   "a": "Spermatogonies → spermatocytes I → spermatocytes II → spermatides → spermatozoïdes ; cellules de Sertoli de la base à la lumière.",
+   "f": 8
+  },
+  {
+   "q": "Légende : qu’y a-t-il entre les tubes séminifères ?",
+   "a": "Le tissu interstitiel : cellules de Leydig et capillaires sanguins.",
+   "f": 8
+  },
+  {
+   "q": "Légende : éléments d’un follicule mûr ?",
+   "a": "Ovocyte, zone pellucide, corona radiata, cumulus oophorus, antre, granulosa, thèque interne, thèque externe.",
+   "f": 8
+  },
+  {
+   "q": "Légende : éléments de l’ovocyte II expulsé ?",
+   "a": "Cytoplasme, noyau en métaphase II, 1er globule polaire, zone pellucide, corona radiata, granules corticaux.",
+   "f": 8
+  },
+  {
+   "q": "Légende : partie du CHH qui sécrète FSH et LH ?",
+   "a": "L’antéhypophyse (lobe antérieur de l’hypophyse).",
+   "f": 8
+  },
+  {
+   "q": "Légende : vaisseau reliant l’hypothalamus à l’antéhypophyse ?",
+   "a": "Le système porte hypothalamo-hypophysaire.",
+   "f": 8
+  },
+  {
+   "q": "Légende : les parties d’un spermatozoïde de l’avant vers l’arrière ?",
+   "a": "Acrosome, noyau (tête), centriole, pièce intermédiaire (mitochondries), flagelle.",
+   "f": 8
+  },
+  {
+   "q": "Légende : le col de l’utérus produit quoi ?",
+   "a": "La glaire cervicale.",
+   "f": 8
+  },
+  {
+   "q": "Piège : l’ovaire expulse-t-il un ovule ?",
+   "a": "Non, un ovocyte II bloqué en métaphase II ; l’ovule n’existe qu’un instant pendant la fécondation.",
+   "f": 9
+  },
+  {
+   "q": "Piège : la LH chute-t-elle avant l’ovulation ?",
+   "a": "Non : c’est un pic de LH qui déclenche l’ovulation.",
+   "f": 9
+  },
+  {
+   "q": "Piège : la progestérone est-elle sécrétée en phase folliculaire ?",
+   "a": "Très peu : elle vient surtout du corps jaune, en phase lutéale.",
+   "f": 9
+  },
+  {
+   "q": "Piège : l’œuf se divise-t-il par méiose ?",
+   "a": "Non, par mitoses (segmentation).",
+   "f": 9
+  },
+  {
+   "q": "Piège : un spermatocyte II a-t-il 46 chromosomes ?",
+   "a": "Non : 23 chromosomes doubles (46 chromatides).",
+   "f": 9
+  },
+  {
+   "q": "Piège : la FSH agit-elle sur l’endomètre ?",
+   "a": "Non : FSH et LH n’agissent que sur les gonades.",
+   "f": 9
+  },
+  {
+   "q": "Piège : unités de l’œstradiol et de la progestérone ?",
+   "a": "Œstradiol en pg·mL⁻¹, progestérone en ng·mL⁻¹ (1 ng = 1 000 pg).",
+   "f": 9
+  },
+  {
+   "q": "Piège : ovulation toujours à J14 ?",
+   "a": "Non : 14 jours avant les règles suivantes.",
+   "f": 9
+  },
+  {
+   "q": "Piège : la castration stimule-t-elle le CHH ?",
+   "a": "Non, elle lève un frein : levée du rétrocontrôle négatif.",
+   "f": 9
+  },
+  {
+   "q": "Piège : un homme peut-il être hétérozygote pour un gène lié à X ?",
+   "a": "Non : il n’a qu’un X.",
+   "f": 9
+  },
+  {
+   "q": "Chiffre : nombre de spermatozoïdes par éjaculat ?",
+   "a": "Environ 200 à 400 millions (2 à 5 mL de sperme).",
+   "f": 9
+  },
+  {
+   "q": "Chiffre : taux de LH au pic ?",
+   "a": "Plusieurs fois le taux de base (environ 5 à 10 fois).",
+   "f": 9
+  },
+  {
+   "q": "Chiffre : début de la sécrétion d’hormones par le placenta ?",
+   "a": "Il prend le relais du corps jaune vers la 11e – 12e semaine.",
+   "f": 9
+  },
+  {
+   "q": "Chiffre : durée de vie du corps jaune sans fécondation ?",
+   "a": "Environ 12 à 14 jours.",
+   "f": 9
+  },
+  {
+   "q": "Piège : la HCG agit-elle sur l’utérus ?",
+   "a": "Non : elle agit sur le corps jaune, qui agit sur l’utérus.",
+   "f": 9
+  },
+  {
+   "q": "Piège : « dominant » veut-il dire « fréquent » ?",
+   "a": "Non : dominance = expression chez l’hétérozygote, sans lien avec la fréquence.",
+   "f": 9
   }
  ],
  "vf": [

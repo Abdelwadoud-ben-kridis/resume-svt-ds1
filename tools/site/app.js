@@ -259,11 +259,22 @@ document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.hidden=t
 /* ---------- cartes-mémoire ---------- */
 const saveRev=()=>{store.set('svt-revoir',[...revoir].join(','));paint()};
 let fcOrder=null,fcI=0,fcFlip=false,fcKnown=0;
+let fcSel=new Set((store.get('svt-fc-f')||'').split(',').filter(Boolean).map(Number)),fcRev=store.get('svt-fc-r')==='1';
+const fcIn=i=>(!fcSel.size||fcSel.has(CARDS[i].f))&&(!fcRev||revoir.has(i));
+function fcFilter(){
+  const n=k=>CARDS.filter(c=>c.f===k).length;
+  $('#fcFil').innerHTML=`<button type="button" data-f="0" aria-pressed="${!fcSel.size}">Toutes (${CARDS.length})</button>`+FICHES.filter(f=>n(f.n)).map(f=>`<button type="button" data-f="${f.n}" aria-pressed="${fcSel.has(f.n)}" title="${esc(f.title)}" style="--c:var(--c${f.n})">F${f.n} · ${n(f.n)}</button>`).join('')+`<button type="button" data-r aria-pressed="${fcRev}">À revoir seulement (${revoir.size})</button>`;
+}
+$('#fcFil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-r'))fcRev=!fcRev;else{const k=+b.dataset.f;if(!k)fcSel.clear();else fcSel.has(k)?fcSel.delete(k):fcSel.add(k)}
+  store.set('svt-fc-f',[...fcSel].join(','));store.set('svt-fc-r',fcRev?'1':'0');fcOrder=null;fcFlip=false;fcRender()});
 function fcRender(){
-  if(!fcOrder){const r=[...revoir].filter(i=>CARDS[i]),o=shuffle(CARDS.map((_,i)=>i).filter(i=>!revoir.has(i)));fcOrder=shuffle(r).concat(o);fcI=0;fcKnown=0}
+  fcFilter();
+  if(!fcOrder){const all=CARDS.map((_,i)=>i).filter(fcIn),r=all.filter(i=>revoir.has(i)),o=shuffle(all.filter(i=>!revoir.has(i)));fcOrder=shuffle(r).concat(o);fcI=0;fcKnown=0}
+  if(!fcOrder.length){$('#fc').innerHTML=`<p class="q">Aucune carte dans cette sélection.</p><p class="a">${fcRev?'Tu n’as aucune carte « à revoir » ici. ':''}Change de fiche ou choisis « Toutes ».</p>`;$('#fcRow').innerHTML='';$('#fcStats').innerHTML='';return}
   if(fcI>=fcOrder.length){$('#fc').innerHTML=`<p class="q">Paquet terminé.</p><p class="a">${fcKnown} sues sur ${fcOrder.length} · ${revoir.size} à revoir.</p>`;$('#fcRow').innerHTML='<button class="bt pri" type="button" id="fcAgain">Recommencer</button>';$('#fcAgain').onclick=()=>{fcOrder=null;fcRender()};$('#fcStats').innerHTML='';return}
-  const c=CARDS[fcOrder[fcI]];
-  $('#fc').innerHTML=`<p class="q">${esc(c.q)}</p>${fcFlip?`<p class="a">${esc(c.a)}</p>`:''}`;
+  const c=CARDS[fcOrder[fcI]],fi=FICHES.find(f=>f.n===c.f);
+  $('#fc').innerHTML=`${fi?`<p class="fctag" style="--c:var(--c${fi.n})">Fiche ${fi.n} · ${esc(fi.title)}</p>`:''}<p class="q">${esc(c.q)}</p>${fcFlip?`<p class="a">${esc(c.a)}</p>`:''}`;
   $('#fcRow').innerHTML=fcFlip?'<button class="bt okb" type="button" id="fcY">Je savais</button><button class="bt kob" type="button" id="fcN">À revoir</button>':'<button class="bt pri" type="button" id="fcF">Retourner</button>';
   if(fcFlip){$('#fcY').onclick=()=>{revoir.delete(fcOrder[fcI]);fcKnown++;next()};$('#fcN').onclick=()=>{revoir.add(fcOrder[fcI]);next()}}else $('#fcF').onclick=()=>{fcFlip=true;fcRender();$('#fcY')?.focus()};
   $('#fcStats').innerHTML=`<span><b>${fcI+1}</b> / ${fcOrder.length}</span><span><b>${revoir.size}</b> à revoir</span><span class="kbd">Espace : retourner · ← à revoir · → je savais</span>`;

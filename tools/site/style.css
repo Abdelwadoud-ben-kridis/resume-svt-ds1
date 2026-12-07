@@ -628,3 +628,7 @@ details.case li{margin:6px 0}
 .fecfig figcaption a{color:inherit}
 .fecT{font-weight:700;font-size:1.05em;margin:0 0 6px}
 @media print{.fecfig img{max-height:260px}}
+
+/* cartes-mémoire : filtre par fiche */
+.fcfil button{min-height:34px;padding:0 10px;font-size:13px}
+.fctag{margin:0 0 8px;font:600 12px var(--f-mono);color:var(--c);letter-spacing:.02em}
